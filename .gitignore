@@ -1,0 +1,92 @@
+## Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.user
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+*.log
+*.vspscc
+*.vssscc
+*.tmp
+*.csproj.user
+
+## Visual Studio
+.vs/
+*.dbmdl
+*.dbproj.schemaview
+*.psess
+*.vsp
+*.sdf
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## ASP.NET
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+## Rider (JetBrains)
+.idea/
+*.sln.iml
+
+## NuGet
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+*.nuspec
+project.lock.json
+project.assets.json
+PackageLock.json
+*.psmdcp
+*.ps1
+
+## Entity Framework
+Migrations/
+
+## DotCover
+*.dcvr
+
+## Resharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## VS Code
+.vscode/
+
+## Temporary files
+~$*
+*.tmp
+*.bak
+*.swp
+*.swo
+*.orig
+
+## Logs
+*.log
+
+## Test results
+TestResults/
+*.TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+## Others
+*.sqlite
+*.mdf
+*.ldf
+*.db
+*.db-shm
+*.db-wal
+
+## Publish
+publish/
+out/
