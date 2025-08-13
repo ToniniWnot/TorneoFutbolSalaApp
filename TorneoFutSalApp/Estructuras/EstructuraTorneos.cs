@@ -6,177 +6,145 @@ using TorneoFutSalApp.Modelos;
 
 namespace TorneoFutSalApp.Estructuras
 {
-    /// <summary>
-    /// Clase para operaciones directas con la base de datos relacionadas a torneos
-    /// </summary>
     public class EstructuraTorneos
     {
-        /// <summary>
-        /// Obtiene todos los torneos activos de la base de datos
-        /// </summary>
-        /// <returns>DataTable con los torneos o null si hay error</returns>
+        // Método para obtener todos los torneos activos
         public DataTable ListarTorneosSQL()
         {
+            DataTable torneos = new DataTable();
+
             try
             {
-                ConexionBD conex = new ConexionBD();
                 string sql = "SELECT * FROM Torneos WHERE Activo = 1";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
+                ConexionBD conexion = new ConexionBD();
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 SqlDataReader dr = comando.ExecuteReader();
-                DataTable torneos = new DataTable();
                 torneos.Load(dr);
-                conex.Desconectar();
-                return torneos;
+                conexion.Desconectar();
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al listar torneos: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return null;
+                MessageBox.Show("Error al listar torneos: " + ex.Message);
             }
+
+            return torneos;
         }
 
-        /// <summary>
-        /// Verifica si un torneo existe en la base de datos
-        /// </summary>
-        /// <param name="id">ID del torneo a buscar</param>
-        /// <returns>True si existe, False si no existe o hay error</returns>
+        // Método para verificar si un torneo existe
         public bool ExisteTorneoSQL(int id)
         {
+            bool existe = false;
+
             try
             {
-                ConexionBD conex = new ConexionBD();
-                string sql = "SELECT 1 FROM Torneos WHERE TorneoId = @Id";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                comando.Parameters.AddWithValue("@Id", id);
-                bool existe = comando.ExecuteScalar() != null;
-                conex.Desconectar();
-                return existe;
+                string sql = "SELECT 1 FROM Torneos WHERE TorneoId = " + id;
+                ConexionBD conexion = new ConexionBD();
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                existe = comando.ExecuteScalar() != null;
+                conexion.Desconectar();
             }
             catch
             {
-                return false;
+                existe = false;
             }
+
+            return existe;
         }
 
-        /// <summary>
-        /// Verifica si ya existe un torneo con el mismo nombre y año
-        /// </summary>
-        /// <param name="nombre">Nombre del torneo</param>
-        /// <param name="ano">Año de realización</param>
-        /// <param name="torneoIdExcluir">ID a excluir (para ediciones)</param>
-        /// <returns>True si ya existe, False si está disponible</returns>
+        // Método para verificar si existe un torneo con mismo nombre y año
         public bool NombreTorneoExisteSQL(string nombre, int ano, int? torneoIdExcluir = null)
         {
+            bool existe = false;
+
             try
             {
-                ConexionBD conex = new ConexionBD();
-                string sql = @"SELECT 1 FROM Torneos 
-                             WHERE Nombre = @Nombre AND AnoRealizacion = @Ano AND Activo = 1";
+                string sql = "SELECT 1 FROM Torneos WHERE Nombre = '" + nombre +
+                            "' AND AnoRealizacion = " + ano + " AND Activo = 1";
 
                 if (torneoIdExcluir.HasValue)
-                    sql += " AND TorneoId != @TorneoId";
+                {
+                    sql += " AND TorneoId != " + torneoIdExcluir.Value;
+                }
 
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                comando.Parameters.AddWithValue("@Nombre", nombre);
-                comando.Parameters.AddWithValue("@Ano", ano);
-
-                if (torneoIdExcluir.HasValue)
-                    comando.Parameters.AddWithValue("@TorneoId", torneoIdExcluir.Value);
-
-                bool existe = comando.ExecuteScalar() != null;
-                conex.Desconectar();
-                return existe;
+                ConexionBD conexion = new ConexionBD();
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                existe = comando.ExecuteScalar() != null;
+                conexion.Desconectar();
             }
             catch
             {
-                return true; // Por seguridad, asumir que existe si hay error
+                existe = true; // Por seguridad, asumir que existe si hay error
             }
+
+            return existe;
         }
 
-        /// <summary>
-        /// Guarda un torneo en la base de datos (inserta o actualiza)
-        /// </summary>
-        /// <param name="torneo">Datos del torneo</param>
-        /// <returns>True si la operación fue exitosa</returns>
-        public bool GuardarTorneoSQL(Torneo torneo)
+        // Método para guardar torneo (insertar/actualizar)
+        public bool GuardarTorneoSQL(Torneo t)
         {
+            string sql;
+
+            if (ExisteTorneoSQL(t.TorneoId))
+            {
+                // UPDATE
+                sql = "UPDATE Torneos SET " +
+                      "Nombre = '" + t.Nombre + "', " +
+                      "CategoriaEtariaId = " + t.CategoriaEtariaId + ", " +
+                      "CategoriaGeneroId = " + t.CategoriaGeneroId + ", " +
+                      "AnoRealizacion = " + t.AnoRealizacion + ", " +
+                      "FechaInicio = " + (t.FechaInicio.HasValue ? "'" + t.FechaInicio.Value.ToString("yyyy-MM-dd") + "'" : "NULL") + ", " +
+                      "FechaFin = " + (t.FechaFin.HasValue ? "'" + t.FechaFin.Value.ToString("yyyy-MM-dd") + "'" : "NULL") + ", " +
+                      "EstadoId = " + t.EstadoId + " " +
+                      "WHERE TorneoId = " + t.TorneoId;
+            }
+            else
+            {
+                // INSERT
+                sql = "INSERT INTO Torneos (Nombre, CategoriaEtariaId, CategoriaGeneroId, AnoRealizacion, FechaInicio, FechaFin, EstadoId, UsuarioCreadorId, Activo) VALUES (" +
+                      "'" + t.Nombre + "', " +
+                      t.CategoriaEtariaId + ", " +
+                      t.CategoriaGeneroId + ", " +
+                      t.AnoRealizacion + ", " +
+                      (t.FechaInicio.HasValue ? "'" + t.FechaInicio.Value.ToString("yyyy-MM-dd") + "'" : "NULL") + ", " +
+                      (t.FechaFin.HasValue ? "'" + t.FechaFin.Value.ToString("yyyy-MM-dd") + "'" : "NULL") + ", " +
+                      t.EstadoId + ", " +
+                      t.UsuarioCreadorId + ", 1)";
+            }
+
             try
             {
-                ConexionBD conex = new ConexionBD();
-                string sql;
-                bool esNuevo = !ExisteTorneoSQL(torneo.TorneoId);
+                ConexionBD conexion = new ConexionBD();
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                int cantidad = comando.ExecuteNonQuery();
+                conexion.Desconectar();
 
-                if (esNuevo)
-                {
-                    sql = @"INSERT INTO Torneos 
-                          (Nombre, CategoriaEtariaId, CategoriaGeneroId, AnoRealizacion, 
-                           FechaInicio, FechaFin, EstadoId, UsuarioCreadorId, Activo) 
-                          VALUES 
-                          (@Nombre, @CategoriaEtariaId, @CategoriaGeneroId, @AnoRealizacion, 
-                           @FechaInicio, @FechaFin, @EstadoId, @UsuarioCreadorId, 1)";
-                }
-                else
-                {
-                    sql = @"UPDATE Torneos SET 
-                          Nombre = @Nombre,
-                          CategoriaEtariaId = @CategoriaEtariaId,
-                          CategoriaGeneroId = @CategoriaGeneroId,
-                          AnoRealizacion = @AnoRealizacion,
-                          FechaInicio = @FechaInicio,
-                          FechaFin = @FechaFin,
-                          EstadoId = @EstadoId
-                          WHERE TorneoId = @TorneoId";
-                }
-
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-
-                comando.Parameters.AddWithValue("@Nombre", torneo.Nombre);
-                comando.Parameters.AddWithValue("@CategoriaEtariaId", torneo.CategoriaEtariaId);
-                comando.Parameters.AddWithValue("@CategoriaGeneroId", torneo.CategoriaGeneroId);
-                comando.Parameters.AddWithValue("@AnoRealizacion", torneo.AnoRealizacion);
-                comando.Parameters.AddWithValue("@EstadoId", torneo.EstadoId);
-                comando.Parameters.AddWithValue("@UsuarioCreadorId", torneo.UsuarioCreadorId);
-                comando.Parameters.AddWithValue("@FechaInicio", torneo.FechaInicio ?? (object)DBNull.Value);
-                comando.Parameters.AddWithValue("@FechaFin", torneo.FechaFin ?? (object)DBNull.Value);
-
-                if (!esNuevo)
-                {
-                    comando.Parameters.AddWithValue("@TorneoId", torneo.TorneoId);
-                }
-
-                int resultado = comando.ExecuteNonQuery();
-                conex.Desconectar();
-                return resultado > 0;
+                return cantidad == 1;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al guardar torneo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error al guardar torneo: " + ex.Message);
                 return false;
             }
         }
 
-        /// <summary>
-        /// Realiza borrado lógico de un torneo
-        /// </summary>
-        /// <param name="id">ID del torneo a desactivar</param>
-        /// <returns>True si la operación fue exitosa</returns>
+        // Método para eliminar (desactivar) un torneo
         public bool EliminarTorneoSQL(int id)
         {
             try
             {
-                ConexionBD conex = new ConexionBD();
-                string sql = "UPDATE Torneos SET Activo = 0 WHERE TorneoId = @Id";
-                SqlCommand comando = new SqlCommand(sql, conex.Conectar());
-                comando.Parameters.AddWithValue("@Id", id);
+                string sql = "UPDATE Torneos SET Activo = 0 WHERE TorneoId = " + id;
+                ConexionBD conexion = new ConexionBD();
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 int resultado = comando.ExecuteNonQuery();
-                conex.Desconectar();
-                return resultado > 0;
+                conexion.Desconectar();
+
+                return resultado == 1;
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al eliminar torneo: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error al eliminar torneo: " + ex.Message);
                 return false;
             }
         }
     }
-}
+}   
