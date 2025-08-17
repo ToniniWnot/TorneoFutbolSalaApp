@@ -130,7 +130,7 @@ namespace TorneoFutSalApp.Estructuras
         // Método para eliminar usuario (lógico)
         public bool EliminarUsuarioSQL(int id)
         {
-            string sql = "UPDATE Usuarios SET Activo = 0 WHERE UsuarioId = " + id;
+            string sql = "DELETE FROM Usuarios WHERE UsuarioId = " + id;
             try
             {
                 ConexionBD conexion = new ConexionBD();

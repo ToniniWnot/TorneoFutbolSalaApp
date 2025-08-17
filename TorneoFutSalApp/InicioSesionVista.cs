@@ -8,6 +8,7 @@ namespace TorneoFutSalApp
         public InicioSesionVista()
         {
             InitializeComponent();
+            txtUsuario.Focus();
         }
 
         // Cerrar la aplicación al hacer clic en el botón de cerrar
@@ -52,9 +53,14 @@ namespace TorneoFutSalApp
                 // Ocultar formulario de login
                 this.Hide();
 
-                // Mostrar menú principal
-                MenuPrincipalVista menuPrincipal = new MenuPrincipalVista();
-                menuPrincipal.FormClosed += (s, args) => this.Close();
+                // Mostrar menú principal pasando la referencia de este formulario
+                MenuPrincipalVista menuPrincipal = new MenuPrincipalVista(this);
+                menuPrincipal.FormClosed += (s, args) =>
+                {
+                    // Solo cerrar si el formulario de login también fue cerrado
+                    if (this.IsDisposed)
+                        this.Close();
+                };
                 menuPrincipal.Show();
             }
             else

@@ -6,45 +6,56 @@ using System.Threading.Tasks;
 
 namespace TorneoFutSalApp.Modelos
 {
-    /// <summary>
-    /// Modelo que representa un torneo de fútbol sala
-    /// </summary>
     public class Torneo
     {
-        public int TorneoId { get; set; }
+        // Atributos
+        private int torneoId;
+        private string nombre;
+        private int categoriaEtariaId;
+        private int categoriaGeneroId;
+        private int anoRealizacion;
+        private DateTime? fechaInicio;
+        private DateTime? fechaFin;
+        private int estadoId; 
+        private int usuarioCreadorId;
+        private DateTime fechaCreacion;
+        private bool activo;
 
-        /// <summary>Nombre del torneo (máx. 150 caracteres)</summary>
-        public string Nombre { get; set; }
-
-        /// <summary>ID de la categoría etaria (relación con tabla CategoriasEtarias)</summary>
-        public int CategoriaEtariaId { get; set; }
-
-        /// <summary>ID de la categoría de género (relación con tabla CategoriasGenero)</summary>
-        public int CategoriaGeneroId { get; set; }
-
-        /// <summary>Año de realización del torneo</summary>
-        public int AnoRealizacion { get; set; }
-
-        /// <summary>Fecha de inicio (opcional)</summary>
-        public DateTime? FechaInicio { get; set; }
-
-        /// <summary>Fecha de finalización (opcional)</summary>
-        public DateTime? FechaFin { get; set; }
-
-        /// <summary>ID del estado actual (relación con tabla Estados)</summary>
-        public int EstadoId { get; set; }
-
-        /// <summary>ID del usuario creador (relación con tabla Usuarios)</summary>
-        public int UsuarioCreadorId { get; set; }
-
-        /// <summary>Indica si el torneo está activo (borrado lógico)</summary>
-        public bool Activo { get; set; } = true;
-
+        // Constructores
         public Torneo()
         {
-            FechaInicio = null;
-            FechaFin = null;
-            Activo = true;
+            this.activo = true;
+            this.fechaCreacion = DateTime.Now;
         }
+
+        public Torneo(int torneoId, string nombre, int categoriaEtariaId, int categoriaGeneroId,
+                     int anoRealizacion, DateTime? fechaInicio, DateTime? fechaFin,
+                     int estadoId, int usuarioCreadorId, DateTime fechaCreacion, bool activo)
+        {
+            this.torneoId = torneoId;
+            this.nombre = nombre;
+            this.categoriaEtariaId = categoriaEtariaId;
+            this.categoriaGeneroId = categoriaGeneroId;
+            this.anoRealizacion = anoRealizacion;
+            this.fechaInicio = fechaInicio;
+            this.fechaFin = fechaFin;
+            this.estadoId = estadoId; 
+            this.usuarioCreadorId = usuarioCreadorId;
+            this.fechaCreacion = fechaCreacion;
+            this.activo = activo;
+        }
+
+        // Propiedades
+        public int TorneoId { get => torneoId; set => torneoId = value; }
+        public string Nombre { get => nombre; set => nombre = value; }
+        public int CategoriaEtariaId { get => categoriaEtariaId; set => categoriaEtariaId = value; }
+        public int CategoriaGeneroId { get => categoriaGeneroId; set => categoriaGeneroId = value; }
+        public int AnoRealizacion { get => anoRealizacion; set => anoRealizacion = value; }
+        public DateTime? FechaInicio { get => fechaInicio; set => fechaInicio = value; }
+        public DateTime? FechaFin { get => fechaFin; set => fechaFin = value; }
+        public int EstadoId { get => estadoId; set => estadoId = value; } 
+        public int UsuarioCreadorId { get => usuarioCreadorId; set => usuarioCreadorId = value; }
+        public DateTime FechaCreacion { get => fechaCreacion; set => fechaCreacion = value; }
+        public bool Activo { get => activo; set => activo = value; }
     }
 }

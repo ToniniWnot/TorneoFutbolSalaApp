@@ -37,9 +37,9 @@
             btnCerrarVentana = new PictureBox();
             pictureBox4 = new PictureBox();
             txtContrasena = new TextBox();
-            pictureBox5 = new PictureBox();
             pictureBox3 = new PictureBox();
             txtUsuario = new TextBox();
+            pictureBox6 = new PictureBox();
             pictureBox2 = new PictureBox();
             ptbAppNombre = new PictureBox();
             ((System.ComponentModel.ISupportInitialize)btnIniciarSesion).BeginInit();
@@ -47,14 +47,15 @@
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)btnCerrarVentana).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ptbAppNombre).BeginInit();
             SuspendLayout();
             // 
             // btnIniciarSesion
             // 
+            btnIniciarSesion.Cursor = Cursors.Hand;
             btnIniciarSesion.Image = (Image)resources.GetObject("btnIniciarSesion.Image");
             btnIniciarSesion.Location = new Point(124, 366);
             btnIniciarSesion.Name = "btnIniciarSesion";
@@ -67,7 +68,7 @@
             // pictureBox1
             // 
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
-            pictureBox1.Location = new Point(166, 55);
+            pictureBox1.Location = new Point(165, 55);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(105, 105);
             pictureBox1.SizeMode = PictureBoxSizeMode.StretchImage;
@@ -81,12 +82,12 @@
             panel1.Controls.Add(btnCerrarVentana);
             panel1.Controls.Add(pictureBox4);
             panel1.Controls.Add(txtContrasena);
-            panel1.Controls.Add(pictureBox5);
             panel1.Controls.Add(pictureBox3);
             panel1.Controls.Add(txtUsuario);
-            panel1.Controls.Add(pictureBox2);
             panel1.Controls.Add(btnIniciarSesion);
             panel1.Controls.Add(pictureBox1);
+            panel1.Controls.Add(pictureBox6);
+            panel1.Controls.Add(pictureBox2);
             panel1.Location = new Point(401, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(400, 477);
@@ -95,27 +96,28 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Roboto", 11.25F);
+            label2.Font = new Font("Inter Light", 11.25F);
             label2.ForeColor = Color.FromArgb(156, 163, 175);
             label2.Location = new Point(175, 263);
             label2.Name = "label2";
-            label2.Size = new Size(85, 18);
+            label2.Size = new Size(90, 22);
             label2.TabIndex = 11;
             label2.Text = "Contraseña";
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Roboto", 11.25F);
+            label1.Font = new Font("Inter Light", 11.25F);
             label1.ForeColor = Color.FromArgb(156, 163, 175);
             label1.Location = new Point(188, 187);
             label1.Name = "label1";
-            label1.Size = new Size(60, 18);
+            label1.Size = new Size(64, 22);
             label1.TabIndex = 10;
             label1.Text = "Usuario";
             // 
             // btnCerrarVentana
             // 
+            btnCerrarVentana.Cursor = Cursors.Hand;
             btnCerrarVentana.Image = (Image)resources.GetObject("btnCerrarVentana.Image");
             btnCerrarVentana.Location = new Point(367, 12);
             btnCerrarVentana.Name = "btnCerrarVentana";
@@ -145,20 +147,10 @@
             txtContrasena.ForeColor = Color.FromArgb(156, 163, 175);
             txtContrasena.Location = new Point(140, 294);
             txtContrasena.Name = "txtContrasena";
-            txtContrasena.PasswordChar = '*';
+            txtContrasena.PasswordChar = '•';
             txtContrasena.Size = new Size(181, 19);
             txtContrasena.TabIndex = 6;
             txtContrasena.KeyDown += txtContrasena_KeyDown;
-            // 
-            // pictureBox5
-            // 
-            pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
-            pictureBox5.Location = new Point(105, 287);
-            pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(229, 34);
-            pictureBox5.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox5.TabIndex = 7;
-            pictureBox5.TabStop = false;
             // 
             // pictureBox3
             // 
@@ -184,14 +176,24 @@
             txtUsuario.TabIndex = 3;
             txtUsuario.KeyDown += txtUsuario_KeyDown;
             // 
+            // pictureBox6
+            // 
+            pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
+            pictureBox6.Location = new Point(105, 286);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(229, 34);
+            pictureBox6.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox6.TabIndex = 12;
+            pictureBox6.TabStop = false;
+            // 
             // pictureBox2
             // 
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
-            pictureBox2.Location = new Point(105, 211);
+            pictureBox2.Location = new Point(105, 210);
             pictureBox2.Name = "pictureBox2";
             pictureBox2.Size = new Size(229, 34);
             pictureBox2.SizeMode = PictureBoxSizeMode.StretchImage;
-            pictureBox2.TabIndex = 4;
+            pictureBox2.TabIndex = 13;
             pictureBox2.TabStop = false;
             // 
             // ptbAppNombre
@@ -213,6 +215,7 @@
             Controls.Add(ptbAppNombre);
             Controls.Add(panel1);
             FormBorderStyle = FormBorderStyle.None;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "InicioSesionVista";
             StartPosition = FormStartPosition.CenterScreen;
             ((System.ComponentModel.ISupportInitialize)btnIniciarSesion).EndInit();
@@ -221,8 +224,8 @@
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)btnCerrarVentana).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
             ((System.ComponentModel.ISupportInitialize)ptbAppNombre).EndInit();
             ResumeLayout(false);
@@ -233,14 +236,14 @@
         private PictureBox pictureBox1;
         private Panel panel1;
         private TextBox txtUsuario;
-        private PictureBox pictureBox2;
         private PictureBox pictureBox4;
         private TextBox txtContrasena;
-        private PictureBox pictureBox5;
         private PictureBox pictureBox3;
         private PictureBox ptbAppNombre;
         private PictureBox btnCerrarVentana;
         private Label label2;
         private Label label1;
+        private PictureBox pictureBox6;
+        private PictureBox pictureBox2;
     }
 }

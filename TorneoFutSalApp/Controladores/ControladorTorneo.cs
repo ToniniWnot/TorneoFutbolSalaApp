@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Data;
 using System.Windows.Forms;
 using TorneoFutSalApp.Estructuras;
@@ -8,86 +9,160 @@ namespace TorneoFutSalApp.Controladores
 {
     public static class ControladorTorneo
     {
-        private static EstructuraTorneos estructura = new EstructuraTorneos();
+        private static readonly EstructuraTorneos estructuraTorneos = new EstructuraTorneos();
+        private static readonly EstructuraCategorias estructuraCategorias = new EstructuraCategorias();
+        private static readonly EstructuraEstados estructuraEstados = new EstructuraEstados();
 
-        // Obtiene todos los torneos activos
-        public static DataTable ObtenerTodosTorneos()
+        public static DataTable ListarTorneos()
         {
-            return estructura.ListarTorneosSQL();
-        }
-
-        // Guarda un torneo (creación o edición)
-        public static bool GuardarTorneo(Torneo t)
-        {
-            // Validación de nombre único
-            if (estructura.NombreTorneoExisteSQL(t.Nombre, t.AnoRealizacion,
-                t.TorneoId > 0 ? t.TorneoId : (int?)null))
-            {
-                MessageBox.Show("Ya existe un torneo con ese nombre y año");
-                return false;
-            }
-
-            // Validación de fechas
-            if (t.FechaFin.HasValue && t.FechaInicio.HasValue &&
-                t.FechaFin.Value < t.FechaInicio.Value)
-            {
-                MessageBox.Show("La fecha de fin no puede ser anterior a la de inicio");
-                return false;
-            }
-
-            return estructura.GuardarTorneoSQL(t);
-        }
-
-        // Elimina (desactiva) un torneo
-        public static bool EliminarTorneo(int id)
-        {
-            return estructura.EliminarTorneoSQL(id);
-        }
-
-        // Busca un torneo por su ID
-        public static Torneo BuscarTorneo(int id)
-        {
-            DataTable dt = new DataTable();
-            Torneo t = new Torneo();
-
             try
             {
-                string sql = "SELECT * FROM Torneos WHERE TorneoId = " + id + " AND Activo = 1";
-                ConexionBD conexion = new ConexionBD();
-                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
-                SqlDataReader dr = comando.ExecuteReader();
-                dt.Load(dr);
-                conexion.Desconectar();
-
-                if (dt.Rows.Count > 0)
-                {
-                    DataRow row = dt.Rows[0];
-                    t.TorneoId = Convert.ToInt32(row["TorneoId"]);
-                    t.Nombre = row["Nombre"].ToString();
-                    t.CategoriaEtariaId = Convert.ToInt32(row["CategoriaEtariaId"]);
-                    t.CategoriaGeneroId = Convert.ToInt32(row["CategoriaGeneroId"]);
-                    t.AnoRealizacion = Convert.ToInt32(row["AnoRealizacion"]);
-                    t.EstadoId = Convert.ToInt32(row["EstadoId"]);
-                    t.UsuarioCreadorId = Convert.ToInt32(row["UsuarioCreadorId"]);
-                    t.FechaInicio = row["FechaInicio"] != DBNull.Value ? Convert.ToDateTime(row["FechaInicio"]) : (DateTime?)null;
-                    t.FechaFin = row["FechaFin"] != DBNull.Value ? Convert.ToDateTime(row["FechaFin"]) : (DateTime?)null;
-                    t.Activo = Convert.ToBoolean(row["Activo"]);
-
-                    return t;
-                }
+                return estructuraTorneos.ListarTorneosSQL();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al buscar torneo: " + ex.Message);
+                MessageBox.Show("Error al listar torneos: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
             }
-
-            return null;
         }
 
-        // Verifica si un torneo existe
-        public static bool ExisteTorneo(int id)
+        public static Torneo ObtenerTorneo(int torneoId)
         {
-            return estructura.ExisteTorneoSQL(id);
+            try
+            {
+                return estructuraTorneos.BuscarTorneoSQL(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener torneo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+
+        // CORREGIDO: Método de guardado mejorado
+        public static bool GuardarTorneo(Torneo torneo)
+        {
+            try
+            {
+                // Validación básica
+                if (string.IsNullOrWhiteSpace(torneo.Nombre))
+                {
+                    MessageBox.Show("El nombre del torneo es requerido", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                if (torneo.FechaFin.HasValue && torneo.FechaInicio.HasValue &&
+                    torneo.FechaFin.Value < torneo.FechaInicio.Value)
+                {
+                    MessageBox.Show("La fecha de fin no puede ser anterior a la fecha de inicio", "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return false;
+                }
+
+                // CORREGIDO: Asignar ID si es nuevo torneo
+                if (torneo.TorneoId == 0)
+                {
+                    torneo.TorneoId = estructuraTorneos.SiguienteIdTorneo();
+                }
+
+                return estructuraTorneos.GuardarTorneoSQL(torneo);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al guardar torneo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        public static bool EliminarTorneo(int torneoId)
+        {
+            try
+            {
+                return estructuraTorneos.EliminarTorneoSQL(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al eliminar torneo: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+        }
+
+        public static int ObtenerSiguienteId()
+        {
+            try
+            {
+                return estructuraTorneos.SiguienteIdTorneo();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener siguiente ID: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return -1;
+            }
+        }
+
+        public static DataTable ListarCategoriasEtarias()
+        {
+            try
+            {
+                return estructuraCategorias.ListarCategoriasEtariasSQL();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al listar categorías etarias: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+
+        public static DataTable ListarCategoriasGenero()
+        {
+            try
+            {
+                return estructuraCategorias.ListarCategoriasGeneroSQL();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al listar categorías de género: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+
+        // NUEVO: Métodos para manejar estados
+        public static DataTable ListarEstadosTorneo()
+        {
+            try
+            {
+                return estructuraEstados.ListarEstadosTorneoSQL();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al listar estados: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return null;
+            }
+        }
+
+        public static string ObtenerNombreEstado(int estadoId)
+        {
+            try
+            {
+                return estructuraEstados.ObtenerNombreEstadoSQL(estadoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener nombre del estado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return "";
+            }
+        }
+
+        public static int ObtenerIdEstado(string nombreEstado)
+        {
+            try
+            {
+                return estructuraEstados.ObtenerIdEstadoSQL(nombreEstado);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener ID del estado: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 0;
+            }
         }
     }
 }

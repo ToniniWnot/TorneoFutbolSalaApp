@@ -61,8 +61,24 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        public static int ObtenerSiguienteId()
+        {
+            try
+            {
+                return estructura.SiguienteIdUsuario();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener el siguiente ID de usuario: " + ex.Message,
+                              "Error",
+                              MessageBoxButtons.OK,
+                              MessageBoxIcon.Error);
+                return -1; // Valor que indica error
+            }
+        }
+
         // Método para crear nuevo usuario (con parámetros individuales)
-        public static bool CrearUsuario(string nombreUsuario, string contrasena, string nombreCompleto,
+        public static bool CrearUsuario(int idUsuario, string nombreUsuario, string contrasena, string nombreCompleto,
                                       string email, RolUsuario rol, bool activo)
         {
             try
@@ -75,7 +91,7 @@ namespace TorneoFutSalApp.Controladores
 
                 Usuario nuevoUsuario = new Usuario
                 {
-                    UsuarioId = estructura.SiguienteIdUsuario(),
+                    UsuarioId = idUsuario,
                     NombreUsuario = nombreUsuario,
                     Contrasena = contrasena,
                     NombreCompleto = nombreCompleto,
@@ -137,12 +153,6 @@ namespace TorneoFutSalApp.Controladores
                 MessageBox.Show("Error al eliminar usuario: " + ex.Message);
                 return false;
             }
-        }
-
-        // Método para verificar si el usuario actual es administrador
-        public static bool EsAdministrador()
-        {
-            return usuarioActual != null && usuarioActual.RolUsuario == RolUsuario.Administrador;
         }
 
         // Método para obtener usuario actual
