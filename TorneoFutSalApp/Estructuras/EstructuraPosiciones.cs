@@ -50,8 +50,9 @@ namespace TorneoFutSalApp.Estructuras
                                 Convert.ToInt32(reader["PosicionId"]),
                                 reader["Nombre"].ToString(),
                                 reader["Descripcion"].ToString(),
-                                Convert.ToBoolean(reader["Activo"])
-                            );
+                                Convert.ToBoolean(reader["Activo"]
+                                )));
+
                         }
                     }
                 }

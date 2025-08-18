@@ -13,5 +13,18 @@ namespace TorneoFutSalApp.Modelos
         public string Descripcion { get; set; }
         public bool Activo { get; set; }
 
+        // Constructor vacío
+        public Posicion()
+        {
+        }
+
+        // Constructor con parámetros
+        public Posicion(int posicionId, string nombre, string descripcion, bool activo)
+        {
+            PosicionId = posicionId;
+            Nombre = nombre;
+            Descripcion = descripcion;
+            Activo = activo;
+        }
     }
 }

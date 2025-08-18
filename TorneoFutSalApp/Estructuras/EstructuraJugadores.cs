@@ -218,5 +218,41 @@ namespace TorneoFutSalApp.Estructuras
                 return true; // Por seguridad, asumir que existe
             }
         }
+        public int ContarJugadoresActivos(int equipoId)
+        {
+            try
+            {
+                ConexionBD conexion = new ConexionBD();
+                string sql = "SELECT COUNT(*) FROM Jugadores WHERE EquipoId = " + equipoId + " AND Activo = 1";
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                int count = Convert.ToInt32(comando.ExecuteScalar());
+                conexion.Desconectar();
+                return count;
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+        // En EstructuraJugadores.cs
+        public bool EquipoTieneEspacio(int equipoId)
+        {
+            try
+            {
+                ConexionBD conexion = new ConexionBD();
+                string sql = "SELECT COUNT(*) FROM Jugadores WHERE EquipoId = " + equipoId + " AND Activo = 1";
+
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                int cantidad = Convert.ToInt32(comando.ExecuteScalar());
+                conexion.Desconectar();
+
+                return cantidad < 12; // True si hay espacio
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al verificar espacio en equipo: " + ex.Message);
+                return false; // Por seguridad, no permitir agregar si hay error
+            }
+        }
     }
 }

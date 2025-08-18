@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Data.SqlClient;
+using System;
 using System.Data;
 using System.Windows.Forms;
 using TorneoFutSalApp.Estructuras;
@@ -151,6 +152,36 @@ namespace TorneoFutSalApp.Controladores
             {
                 MessageBox.Show("Error al validar edad: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
+            }
+        }
+        public static string ObtenerEspacioEquipo(int equipoId)
+        {
+            try
+            {
+                int jugadoresActivos = estructuraJugadores.ContarJugadoresActivos(equipoId);
+                return $"Jugadores registrados: {jugadoresActivos}/12";
+            }
+            catch
+            {
+                return "No disponible";
+            }
+        }
+
+        // En EstructuraJugadores.cs
+        public static int ContarJugadoresActivos(int equipoId)
+        {
+            try
+            {
+                ConexionBD conexion = new ConexionBD();
+                string sql = "SELECT COUNT(*) FROM Jugadores WHERE EquipoId = " + equipoId + " AND Activo = 1";
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                int count = Convert.ToInt32(comando.ExecuteScalar());
+                conexion.Desconectar();
+                return count;
+            }
+            catch
+            {
+                return -1;
             }
         }
     }

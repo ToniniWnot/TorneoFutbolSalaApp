@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace TorneoFutSalApp.Modelos
 {
-    internal class CategoriaGenero
+    public class CategoriaGenero
     {
         public int CategoriaGeneroId { get; set; }
         public string Nombre { get; set; }

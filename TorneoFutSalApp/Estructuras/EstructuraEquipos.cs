@@ -140,7 +140,7 @@ namespace TorneoFutSalApp.Estructuras
         }
 
         // Método para verificar si un equipo tiene jugadores activos
-        private bool TieneJugadoresActivosSQL(int equipoId)
+        public bool TieneJugadoresActivosSQL(int equipoId)
         {
             try
             {
@@ -207,6 +207,23 @@ namespace TorneoFutSalApp.Estructuras
                 MessageBox.Show("Error al obtener siguiente ID: " + e.Message);
             }
             return numero;
+        }
+        public int ObtenerEdadMaximaCategoria(int categoriaEtariaId)
+        {
+            try
+            {
+                ConexionBD conexion = new ConexionBD();
+                string sql = "SELECT EdadMaxima FROM CategoriasEtarias WHERE CategoriaEtariaId = " + categoriaEtariaId;
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                object result = comando.ExecuteScalar();
+                conexion.Desconectar();
+                return result != null ? Convert.ToInt32(result) : 0; // Retorna 0 si no hay límite
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener edad máxima: " + ex.Message);
+                return 0; // Por defecto, no hay restricción si falla
+            }
         }
     }
 }
