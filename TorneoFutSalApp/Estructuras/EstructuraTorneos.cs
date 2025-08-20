@@ -161,7 +161,7 @@ namespace TorneoFutSalApp.Estructuras
 
                 if (reader.Read())
                 {
-                    if (reader["ID"] != DBNull.Value) // MEJORADO: Verificar DBNull
+                    if (reader["ID"] != DBNull.Value) 
                     {
                         numero = Convert.ToInt32(reader["ID"]) + 1;
                     }
@@ -176,7 +176,7 @@ namespace TorneoFutSalApp.Estructuras
         }
     }
 
-    // NUEVA CLASE: Para manejar estados
+    // Para manejar estados
     public class EstructuraEstados
     {
         public DataTable ListarEstadosTorneoSQL()
@@ -203,7 +203,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // NUEVO: Método para obtener nombre del estado por ID
+        // Método para obtener nombre del estado por ID
         public string ObtenerNombreEstadoSQL(int estadoId)
         {
             try
@@ -230,7 +230,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // NUEVO: Método para obtener ID del estado por nombre
+        // Método para obtener ID del estado por nombre
         public int ObtenerIdEstadoSQL(string nombreEstado)
         {
             try

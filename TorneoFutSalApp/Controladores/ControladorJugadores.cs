@@ -13,19 +13,22 @@ namespace TorneoFutSalApp.Controladores
         private static readonly EstructuraEquipos estructuraEquipos = new EstructuraEquipos();
         private static readonly EstructuraPosiciones estructuraPosiciones = new EstructuraPosiciones();
 
-        public static DataTable ListarJugadoresCompletos(int equipoId)
+        // Método para listar todos los jugadores
+        public static DataTable ListarTodosLosJugadores()
         {
             try
             {
-                return estructuraJugadores.ListarJugadoresCompletosSQL(equipoId);
+                return estructuraJugadores.ListarTodosLosJugadores();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al listar jugadores: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Error al listar todos los jugadores: " + ex.Message,
+                               "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
         }
 
+        // Metodo para obtener jugadores por equipo
         public static Jugador ObtenerJugador(int jugadorId)
         {
             try
@@ -39,6 +42,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para guardar un jugador
         public static bool GuardarJugador(Jugador jugador)
         {
             try
@@ -95,6 +99,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para eliminar un jugador
         public static bool EliminarJugador(int jugadorId)
         {
             try
@@ -108,6 +113,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para obtener el siguiente ID de jugador
         public static int ObtenerSiguienteId()
         {
             try
@@ -121,6 +127,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para listar posiciones
         public static DataTable ListarPosiciones()
         {
             try
@@ -134,6 +141,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para validar la edad del jugador según la categoría
         public static bool ValidarEdadJugador(DateTime fechaNacimiento, int categoriaEtariaId)
         {
             try
@@ -154,6 +162,8 @@ namespace TorneoFutSalApp.Controladores
                 return false;
             }
         }
+
+        // Método para obtener el espacio disponible en un equipo
         public static string ObtenerEspacioEquipo(int equipoId)
         {
             try

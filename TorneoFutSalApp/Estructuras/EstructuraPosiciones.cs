@@ -9,7 +9,7 @@ namespace TorneoFutSalApp.Estructuras
 {
     public class EstructuraPosiciones
     {
-        // Método para listar posiciones como DataTable (manteniendo tu versión original)
+        // Método para listar posiciones como DataTable 
         public DataTable ListarPosicionesSQL()
         {
             try

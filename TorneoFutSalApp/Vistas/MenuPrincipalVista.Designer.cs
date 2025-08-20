@@ -68,6 +68,8 @@
             pictureBox5 = new PictureBox();
             btnCerrarSesion = new PictureBox();
             pnlVistasPrincipales = new Panel();
+            gestionJugadoresVista = new GestionJugadoresVista();
+            gestionEquiposVista = new GestionEquiposVista();
             gestionTorneosVista = new GestionTorneosVista();
             gestionUsuariosVista = new GestionUsuariosVista();
             pnlBarraSuperior.SuspendLayout();
@@ -308,6 +310,7 @@
             btnJugadores.SizeMode = PictureBoxSizeMode.StretchImage;
             btnJugadores.TabIndex = 10;
             btnJugadores.TabStop = false;
+            btnJugadores.Click += btnJugadores_Click;
             // 
             // pnlBoton2
             // 
@@ -355,6 +358,7 @@
             btnEquipos.SizeMode = PictureBoxSizeMode.StretchImage;
             btnEquipos.TabIndex = 10;
             btnEquipos.TabStop = false;
+            btnEquipos.Click += btnEquipos_Click;
             // 
             // pnlBoton1
             // 
@@ -562,6 +566,8 @@
             // 
             // pnlVistasPrincipales
             // 
+            pnlVistasPrincipales.Controls.Add(gestionJugadoresVista);
+            pnlVistasPrincipales.Controls.Add(gestionEquiposVista);
             pnlVistasPrincipales.Controls.Add(gestionTorneosVista);
             pnlVistasPrincipales.Controls.Add(gestionUsuariosVista);
             pnlVistasPrincipales.Dock = DockStyle.Fill;
@@ -569,6 +575,26 @@
             pnlVistasPrincipales.Name = "pnlVistasPrincipales";
             pnlVistasPrincipales.Size = new Size(800, 664);
             pnlVistasPrincipales.TabIndex = 2;
+            // 
+            // gestionJugadoresVista
+            // 
+            gestionJugadoresVista.BackColor = Color.FromArgb(15, 23, 42);
+            gestionJugadoresVista.EquipoIdActual = 0;
+            gestionJugadoresVista.Location = new Point(0, 0);
+            gestionJugadoresVista.Name = "gestionJugadoresVista";
+            gestionJugadoresVista.Size = new Size(800, 664);
+            gestionJugadoresVista.TabIndex = 5;
+            gestionJugadoresVista.Visible = false;
+            // 
+            // gestionEquiposVista
+            // 
+            gestionEquiposVista.BackColor = Color.FromArgb(15, 23, 42);
+            gestionEquiposVista.Location = new Point(0, 0);
+            gestionEquiposVista.Name = "gestionEquiposVista";
+            gestionEquiposVista.Size = new Size(800, 664);
+            gestionEquiposVista.TabIndex = 4;
+            gestionEquiposVista.TorneoIdActual = 0;
+            gestionEquiposVista.Visible = false;
             // 
             // gestionTorneosVista
             // 
@@ -684,5 +710,7 @@
         private Panel pnlVistasPrincipales;
         private GestionUsuariosVista gestionUsuariosVista;
         private GestionTorneosVista gestionTorneosVista;
+        private GestionEquiposVista gestionEquiposVista;
+        private GestionJugadoresVista gestionJugadoresVista;
     }
 }

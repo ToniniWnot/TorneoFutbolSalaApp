@@ -12,20 +12,22 @@ namespace TorneoFutSalApp.Controladores
         private static readonly EstructuraEquipos estructuraEquipos = new EstructuraEquipos();
         private static readonly EstructuraTorneos estructuraTorneos = new EstructuraTorneos();
 
-        public static DataTable ListarEquiposCompletos(int torneoId)
+        // Metodo para listar todos los equipos 
+        public static DataTable ListarTodosLosEquipos()
         {
             try
             {
-                return estructuraEquipos.ListarEquiposCompletosSQL(torneoId);
+                return estructuraEquipos.ListarTodosLosEquiposSQL();
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Error al listar equipos: " + ex.Message,
+                MessageBox.Show("Error al listar todos los equipos: " + ex.Message,
                                "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
         }
 
+        // Metodo para obtener un equipo por su ID
         public static Equipo ObtenerEquipo(int equipoId)
         {
             try
@@ -40,6 +42,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para guardar (insertar o actualizar) un equipo
         public static bool GuardarEquipo(Equipo equipo)
         {
             try
@@ -59,20 +62,19 @@ namespace TorneoFutSalApp.Controladores
                     return false;
                 }
 
-                // Validar nombre único en torneo
+                // Validar nombre único en torneo - mejorar lógica para nuevos equipos
+                bool esNuevoEquipo = equipo.EquipoId <= 0 || estructuraEquipos.BuscarEquipoSQL(equipo.EquipoId) == null;
+
                 if (estructuraEquipos.NombreEquipoExisteSQL(equipo.TorneoId, equipo.Nombre,
-                    equipo.EquipoId > 0 ? equipo.EquipoId : (int?)null))
+                    esNuevoEquipo ? null : equipo.EquipoId))
                 {
                     MessageBox.Show("Ya existe un equipo con ese nombre en el torneo",
                                   "Validación", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
 
-                // Asignar ID si es nuevo equipo
-                if (equipo.EquipoId == 0)
-                {
-                    equipo.EquipoId = estructuraEquipos.SiguienteIdEquipo();
-                }
+                // DEPURACIÓN
+                System.Diagnostics.Debug.WriteLine($"Guardando equipo - ID: {equipo.EquipoId}, Torneo: {equipo.TorneoId}, Nombre: {equipo.Nombre}");
 
                 return estructuraEquipos.GuardarEquipoSQL(equipo);
             }
@@ -80,10 +82,12 @@ namespace TorneoFutSalApp.Controladores
             {
                 MessageBox.Show("Error al guardar equipo: " + ex.Message,
                               "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Diagnostics.Debug.WriteLine($"Error en ControladorEquipos.GuardarEquipo: {ex}");
                 return false;
             }
         }
 
+        // Metodo para eliminar un equipo por su ID
         public static bool EliminarEquipo(int equipoId)
         {
             try
@@ -106,6 +110,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para obtener el siguiente ID disponible para un nuevo equipo
         public static int ObtenerSiguienteId()
         {
             try
@@ -120,6 +125,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para verificar si un equipo puede ser eliminado (sin jugadores)
         public static bool PuedeEliminarEquipo(int equipoId)
         {
             try
@@ -134,6 +140,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para obtener el TorneoId de un equipo
         public static int ObtenerTorneoId(int equipoId)
         {
             try
@@ -149,6 +156,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Metodo para listar equipos activos de un torneo para un ComboBox
         public static DataTable ListarEquiposParaCombo(int torneoId)
         {
             try

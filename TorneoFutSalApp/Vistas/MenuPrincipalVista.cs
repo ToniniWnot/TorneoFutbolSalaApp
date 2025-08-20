@@ -217,9 +217,7 @@ namespace TorneoFutSalApp.Vistas
                 // Verificar que el usuario tenga permisos de árbitro
                 Usuario usuarioActual = ControladorUsuario.ObtenerUsuarioActual();
 
-                if (usuarioActual != null && (usuarioActual.RolUsuario == RolUsuario.Administrador ||
-                    usuarioActual.RolUsuario == RolUsuario.SubAdministrador ||
-                    usuarioActual.RolUsuario == RolUsuario.Arbitro))
+                if (usuarioActual != null && (usuarioActual.RolUsuario == RolUsuario.Administrador))
                 {
                     // Alternar la visibilidad de la gestión de torneos
                     if (gestionTorneosVista != null)
@@ -245,6 +243,86 @@ namespace TorneoFutSalApp.Vistas
             catch (Exception ex)
             {
                 MessageBox.Show("Error al mostrar gestión de torneos: " + ex.Message,
+                              "Error",
+                              MessageBoxButtons.OK,
+                              MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnEquipos_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verificar que el usuario tenga permisos de árbitro
+                Usuario usuarioActual = ControladorUsuario.ObtenerUsuarioActual();
+
+                if (usuarioActual != null && (usuarioActual.RolUsuario == RolUsuario.Administrador ||
+                    usuarioActual.RolUsuario == RolUsuario.SubAdministrador))
+                {
+                    // Alternar la visibilidad de la gestión de torneos
+                    if (gestionEquiposVista != null)
+                    {
+                        gestionEquiposVista.Visible = !gestionEquiposVista.Visible;
+
+                        // Si se está mostrando, asegurar que esté en el frente
+                        if (gestionEquiposVista.Visible)
+                        {
+                            gestionEquiposVista.BringToFront();
+                            gestionEquiposVista.Dock = DockStyle.Fill;
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No tiene permisos para acceder a la gestión de equipos.",
+                                  "Acceso denegado",
+                                  MessageBoxButtons.OK,
+                                  MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al mostrar gestión de equipos: " + ex.Message,
+                              "Error",
+                              MessageBoxButtons.OK,
+                              MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnJugadores_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verificar que el usuario tenga permisos de árbitro
+                Usuario usuarioActual = ControladorUsuario.ObtenerUsuarioActual();
+
+                if (usuarioActual != null && (usuarioActual.RolUsuario == RolUsuario.Administrador ||
+                    usuarioActual.RolUsuario == RolUsuario.SubAdministrador))
+                {
+                    // Alternar la visibilidad de la gestión de torneos
+                    if (gestionJugadoresVista != null)
+                    {
+                        gestionJugadoresVista.Visible = !gestionJugadoresVista.Visible;
+
+                        // Si se está mostrando, asegurar que esté en el frente
+                        if (gestionJugadoresVista.Visible)
+                        {
+                            gestionJugadoresVista.BringToFront();
+                            gestionJugadoresVista.Dock = DockStyle.Fill;
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("No tiene permisos para acceder a la gestión de jugadores.",
+                                  "Acceso denegado",
+                                  MessageBoxButtons.OK,
+                                  MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al mostrar gestión de jugadores: " + ex.Message,
                               "Error",
                               MessageBoxButtons.OK,
                               MessageBoxIcon.Error);
@@ -434,6 +512,5 @@ namespace TorneoFutSalApp.Vistas
         {
             mouseDown = false;
         }
-
     }
 }

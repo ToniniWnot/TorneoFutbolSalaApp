@@ -11,6 +11,8 @@ namespace TorneoFutSalApp.Estructuras
 {
     public class EstructuraCategorias
     {
+
+        // Método para listar categorías etarias desde la base de datos
         public DataTable ListarCategoriasEtariasSQL()
         {
             try
@@ -34,6 +36,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
+        // Método para listar categorías de género desde la base de datos
         public DataTable ListarCategoriasGeneroSQL()
         {
             try
