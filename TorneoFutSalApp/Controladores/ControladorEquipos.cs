@@ -181,5 +181,24 @@ namespace TorneoFutSalApp.Controladores
                 return null;
             }
         }
+        public static DataTable ListarEquiposPorTorneo(int torneoId)
+        {
+            try
+            {
+                ConexionBD conexion = new ConexionBD();
+                string sql = "SELECT EquipoId, Nombre FROM Equipos WHERE TorneoId = " + torneoId + " AND Activo = 1";
+                SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
+                SqlDataReader reader = comando.ExecuteReader();
+                DataTable dt = new DataTable();
+                dt.Load(reader);
+                conexion.Desconectar();
+                return dt;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al listar equipos: " + ex.Message);
+                return null;
+            }
+        }
     }
 }
