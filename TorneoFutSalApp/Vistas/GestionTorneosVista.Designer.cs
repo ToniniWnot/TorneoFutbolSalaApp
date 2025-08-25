@@ -38,23 +38,25 @@
             lblEstado = new Label();
             lblFiltrarPorAno = new Label();
             lblTituloVista = new Label();
-            dgvTorneos = new DataGridView();
             pnlTablaDatos = new Panel();
             pnlBotones = new Panel();
+            btnEliminarJornadas = new PictureBox();
             btnGenerarJornadas = new PictureBox();
             btnEliminar = new PictureBox();
             btnEditarTorneo = new PictureBox();
             btnNuevoTorneo = new PictureBox();
+            dgvTorneos = new DataGridView();
             pnlInformacionVista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)btnRefrescar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnAplicarFiltros).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvTorneos).BeginInit();
             pnlTablaDatos.SuspendLayout();
             pnlBotones.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)btnEliminarJornadas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnGenerarJornadas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnEliminar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnEditarTorneo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnNuevoTorneo).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTorneos).BeginInit();
             SuspendLayout();
             // 
             // pnlInformacionVista
@@ -157,6 +159,93 @@
             lblTituloVista.TabIndex = 3;
             lblTituloVista.Text = "Gestión de Torneos";
             // 
+            // pnlTablaDatos
+            // 
+            pnlTablaDatos.BackColor = Color.FromArgb(30, 41, 59);
+            pnlTablaDatos.Controls.Add(dgvTorneos);
+            pnlTablaDatos.Location = new Point(25, 173);
+            pnlTablaDatos.Name = "pnlTablaDatos";
+            pnlTablaDatos.Size = new Size(740, 355);
+            pnlTablaDatos.TabIndex = 4;
+            // 
+            // pnlBotones
+            // 
+            pnlBotones.BackColor = Color.FromArgb(30, 41, 59);
+            pnlBotones.Controls.Add(btnEliminarJornadas);
+            pnlBotones.Controls.Add(btnGenerarJornadas);
+            pnlBotones.Controls.Add(btnEliminar);
+            pnlBotones.Controls.Add(btnEditarTorneo);
+            pnlBotones.Controls.Add(btnNuevoTorneo);
+            pnlBotones.Location = new Point(25, 549);
+            pnlBotones.Name = "pnlBotones";
+            pnlBotones.Size = new Size(740, 85);
+            pnlBotones.TabIndex = 30;
+            // 
+            // btnEliminarJornadas
+            // 
+            btnEliminarJornadas.BackColor = Color.FromArgb(30, 41, 59);
+            btnEliminarJornadas.Image = (Image)resources.GetObject("btnEliminarJornadas.Image");
+            btnEliminarJornadas.Location = new Point(557, 26);
+            btnEliminarJornadas.Name = "btnEliminarJornadas";
+            btnEliminarJornadas.Padding = new Padding(5, 0, 0, 0);
+            btnEliminarJornadas.Size = new Size(168, 35);
+            btnEliminarJornadas.SizeMode = PictureBoxSizeMode.CenterImage;
+            btnEliminarJornadas.TabIndex = 30;
+            btnEliminarJornadas.TabStop = false;
+            btnEliminarJornadas.Click += btnEliminarJornadas_Click;
+            // 
+            // btnGenerarJornadas
+            // 
+            btnGenerarJornadas.BackColor = Color.FromArgb(30, 41, 59);
+            btnGenerarJornadas.Image = (Image)resources.GetObject("btnGenerarJornadas.Image");
+            btnGenerarJornadas.Location = new Point(389, 26);
+            btnGenerarJornadas.Name = "btnGenerarJornadas";
+            btnGenerarJornadas.Padding = new Padding(5, 0, 0, 0);
+            btnGenerarJornadas.Size = new Size(168, 35);
+            btnGenerarJornadas.SizeMode = PictureBoxSizeMode.CenterImage;
+            btnGenerarJornadas.TabIndex = 29;
+            btnGenerarJornadas.TabStop = false;
+            btnGenerarJornadas.Click += btnGenerarJornadas_Click;
+            // 
+            // btnEliminar
+            // 
+            btnEliminar.BackColor = Color.FromArgb(30, 41, 59);
+            btnEliminar.Image = (Image)resources.GetObject("btnEliminar.Image");
+            btnEliminar.Location = new Point(267, 26);
+            btnEliminar.Name = "btnEliminar";
+            btnEliminar.Padding = new Padding(5, 0, 0, 0);
+            btnEliminar.Size = new Size(126, 35);
+            btnEliminar.SizeMode = PictureBoxSizeMode.CenterImage;
+            btnEliminar.TabIndex = 28;
+            btnEliminar.TabStop = false;
+            btnEliminar.Click += btnEliminar_Click;
+            // 
+            // btnEditarTorneo
+            // 
+            btnEditarTorneo.BackColor = Color.FromArgb(30, 41, 59);
+            btnEditarTorneo.Image = (Image)resources.GetObject("btnEditarTorneo.Image");
+            btnEditarTorneo.Location = new Point(137, 26);
+            btnEditarTorneo.Name = "btnEditarTorneo";
+            btnEditarTorneo.Padding = new Padding(5, 0, 0, 0);
+            btnEditarTorneo.Size = new Size(122, 35);
+            btnEditarTorneo.SizeMode = PictureBoxSizeMode.CenterImage;
+            btnEditarTorneo.TabIndex = 27;
+            btnEditarTorneo.TabStop = false;
+            btnEditarTorneo.Click += btnEditarTorneo_Click;
+            // 
+            // btnNuevoTorneo
+            // 
+            btnNuevoTorneo.BackColor = Color.FromArgb(30, 41, 59);
+            btnNuevoTorneo.Image = (Image)resources.GetObject("btnNuevoTorneo.Image");
+            btnNuevoTorneo.Location = new Point(12, 26);
+            btnNuevoTorneo.Name = "btnNuevoTorneo";
+            btnNuevoTorneo.Padding = new Padding(5, 0, 0, 0);
+            btnNuevoTorneo.Size = new Size(123, 35);
+            btnNuevoTorneo.SizeMode = PictureBoxSizeMode.CenterImage;
+            btnNuevoTorneo.TabIndex = 26;
+            btnNuevoTorneo.TabStop = false;
+            btnNuevoTorneo.Click += btnNuevoTorneo_Click;
+            // 
             // dgvTorneos
             // 
             dgvTorneos.AllowUserToAddRows = false;
@@ -187,79 +276,6 @@
             dgvTorneos.TabIndex = 4;
             dgvTorneos.SelectionChanged += dgvTorneos_SelectionChanged;
             // 
-            // pnlTablaDatos
-            // 
-            pnlTablaDatos.BackColor = Color.FromArgb(30, 41, 59);
-            pnlTablaDatos.Controls.Add(dgvTorneos);
-            pnlTablaDatos.Location = new Point(25, 173);
-            pnlTablaDatos.Name = "pnlTablaDatos";
-            pnlTablaDatos.Size = new Size(740, 355);
-            pnlTablaDatos.TabIndex = 4;
-            // 
-            // pnlBotones
-            // 
-            pnlBotones.BackColor = Color.FromArgb(30, 41, 59);
-            pnlBotones.Controls.Add(btnGenerarJornadas);
-            pnlBotones.Controls.Add(btnEliminar);
-            pnlBotones.Controls.Add(btnEditarTorneo);
-            pnlBotones.Controls.Add(btnNuevoTorneo);
-            pnlBotones.Location = new Point(25, 549);
-            pnlBotones.Name = "pnlBotones";
-            pnlBotones.Size = new Size(740, 85);
-            pnlBotones.TabIndex = 30;
-            // 
-            // btnGenerarJornadas
-            // 
-            btnGenerarJornadas.BackColor = Color.FromArgb(30, 41, 59);
-            btnGenerarJornadas.Image = (Image)resources.GetObject("btnGenerarJornadas.Image");
-            btnGenerarJornadas.Location = new Point(396, 26);
-            btnGenerarJornadas.Name = "btnGenerarJornadas";
-            btnGenerarJornadas.Padding = new Padding(5, 0, 0, 0);
-            btnGenerarJornadas.Size = new Size(185, 35);
-            btnGenerarJornadas.SizeMode = PictureBoxSizeMode.CenterImage;
-            btnGenerarJornadas.TabIndex = 29;
-            btnGenerarJornadas.TabStop = false;
-            btnGenerarJornadas.Click += btnGenerarJornadas_Click;
-            // 
-            // btnEliminar
-            // 
-            btnEliminar.BackColor = Color.FromArgb(30, 41, 59);
-            btnEliminar.Image = (Image)resources.GetObject("btnEliminar.Image");
-            btnEliminar.Location = new Point(274, 26);
-            btnEliminar.Name = "btnEliminar";
-            btnEliminar.Padding = new Padding(5, 0, 0, 0);
-            btnEliminar.Size = new Size(126, 35);
-            btnEliminar.SizeMode = PictureBoxSizeMode.CenterImage;
-            btnEliminar.TabIndex = 28;
-            btnEliminar.TabStop = false;
-            btnEliminar.Click += btnEliminar_Click;
-            // 
-            // btnEditarTorneo
-            // 
-            btnEditarTorneo.BackColor = Color.FromArgb(30, 41, 59);
-            btnEditarTorneo.Image = (Image)resources.GetObject("btnEditarTorneo.Image");
-            btnEditarTorneo.Location = new Point(144, 26);
-            btnEditarTorneo.Name = "btnEditarTorneo";
-            btnEditarTorneo.Padding = new Padding(5, 0, 0, 0);
-            btnEditarTorneo.Size = new Size(122, 35);
-            btnEditarTorneo.SizeMode = PictureBoxSizeMode.CenterImage;
-            btnEditarTorneo.TabIndex = 27;
-            btnEditarTorneo.TabStop = false;
-            btnEditarTorneo.Click += btnEditarTorneo_Click;
-            // 
-            // btnNuevoTorneo
-            // 
-            btnNuevoTorneo.BackColor = Color.FromArgb(30, 41, 59);
-            btnNuevoTorneo.Image = (Image)resources.GetObject("btnNuevoTorneo.Image");
-            btnNuevoTorneo.Location = new Point(19, 26);
-            btnNuevoTorneo.Name = "btnNuevoTorneo";
-            btnNuevoTorneo.Padding = new Padding(5, 0, 0, 0);
-            btnNuevoTorneo.Size = new Size(123, 35);
-            btnNuevoTorneo.SizeMode = PictureBoxSizeMode.CenterImage;
-            btnNuevoTorneo.TabIndex = 26;
-            btnNuevoTorneo.TabStop = false;
-            btnNuevoTorneo.Click += btnNuevoTorneo_Click;
-            // 
             // GestionTorneosVista
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -275,13 +291,14 @@
             pnlInformacionVista.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)btnRefrescar).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnAplicarFiltros).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvTorneos).EndInit();
             pnlTablaDatos.ResumeLayout(false);
             pnlBotones.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)btnEliminarJornadas).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnGenerarJornadas).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnEliminar).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnEditarTorneo).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnNuevoTorneo).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvTorneos).EndInit();
             ResumeLayout(false);
         }
 
@@ -289,7 +306,6 @@
 
         private Panel pnlInformacionVista;
         private Label lblTituloVista;
-        private DataGridView dgvTorneos;
         private Panel pnlTablaDatos;
         private Label lblEstado;
         private Label lblFiltrarPorAno;
@@ -302,5 +318,7 @@
         private PictureBox btnNuevoTorneo;
         private PictureBox btnGenerarJornadas;
         private PictureBox btnEliminar;
+        private PictureBox btnEliminarJornadas;
+        private DataGridView dgvTorneos;
     }
 }

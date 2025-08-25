@@ -38,6 +38,10 @@
             sqlCommand1 = new Microsoft.Data.SqlClient.SqlCommand();
             pnlBarraOpciones = new Panel();
             pnlInformacionMenu = new Panel();
+            pnlBoton5 = new Panel();
+            label1 = new Label();
+            pictureBox6 = new PictureBox();
+            btnEncuentros = new PictureBox();
             pnlBoton4 = new Panel();
             lblUsuarios = new Label();
             ptbUsuarios = new PictureBox();
@@ -68,6 +72,7 @@
             pictureBox5 = new PictureBox();
             btnCerrarSesion = new PictureBox();
             pnlVistasPrincipales = new Panel();
+            gestionEncuentrosVista = new GestionEncuentrosVista();
             gestionJugadoresVista = new GestionJugadoresVista();
             gestionEquiposVista = new GestionEquiposVista();
             gestionTorneosVista = new GestionTorneosVista();
@@ -80,6 +85,9 @@
             ((System.ComponentModel.ISupportInitialize)ptbAcciones).BeginInit();
             pnlBarraOpciones.SuspendLayout();
             pnlInformacionMenu.SuspendLayout();
+            pnlBoton5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)btnEncuentros).BeginInit();
             pnlBoton4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)ptbUsuarios).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnUsuarios).BeginInit();
@@ -204,6 +212,7 @@
             // pnlInformacionMenu
             // 
             pnlInformacionMenu.BackColor = Color.FromArgb(14, 22, 43);
+            pnlInformacionMenu.Controls.Add(pnlBoton5);
             pnlInformacionMenu.Controls.Add(pnlBoton4);
             pnlInformacionMenu.Controls.Add(pnlBoton3);
             pnlInformacionMenu.Controls.Add(pnlBoton2);
@@ -215,6 +224,54 @@
             pnlInformacionMenu.TabIndex = 3;
             pnlInformacionMenu.Paint += pnlOpcionesMenu_Paint;
             pnlInformacionMenu.Resize += pnlOpcionesMenu_Resize;
+            // 
+            // pnlBoton5
+            // 
+            pnlBoton5.Controls.Add(label1);
+            pnlBoton5.Controls.Add(pictureBox6);
+            pnlBoton5.Controls.Add(btnEncuentros);
+            pnlBoton5.Dock = DockStyle.Top;
+            pnlBoton5.Location = new Point(0, 228);
+            pnlBoton5.Name = "pnlBoton5";
+            pnlBoton5.Size = new Size(280, 47);
+            pnlBoton5.TabIndex = 25;
+            pnlBoton5.Paint += pnlBoton5_Paint;
+            pnlBoton5.Resize += pnlBoton5_Resize;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.BackColor = Color.FromArgb(21, 31, 51);
+            label1.Font = new Font("Inter", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.FromArgb(193, 203, 216);
+            label1.Location = new Point(54, 14);
+            label1.Name = "label1";
+            label1.Size = new Size(81, 18);
+            label1.TabIndex = 16;
+            label1.Text = "Encuentros";
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.BackColor = Color.FromArgb(21, 31, 51);
+            pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
+            pictureBox6.Location = new Point(24, 11);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(24, 24);
+            pictureBox6.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox6.TabIndex = 14;
+            pictureBox6.TabStop = false;
+            // 
+            // btnEncuentros
+            // 
+            btnEncuentros.Cursor = Cursors.Hand;
+            btnEncuentros.Image = (Image)resources.GetObject("btnEncuentros.Image");
+            btnEncuentros.Location = new Point(15, 3);
+            btnEncuentros.Name = "btnEncuentros";
+            btnEncuentros.Size = new Size(250, 40);
+            btnEncuentros.SizeMode = PictureBoxSizeMode.StretchImage;
+            btnEncuentros.TabIndex = 10;
+            btnEncuentros.TabStop = false;
+            btnEncuentros.Click += btnEncuentros_Click;
             // 
             // pnlBoton4
             // 
@@ -566,6 +623,7 @@
             // 
             // pnlVistasPrincipales
             // 
+            pnlVistasPrincipales.Controls.Add(gestionEncuentrosVista);
             pnlVistasPrincipales.Controls.Add(gestionJugadoresVista);
             pnlVistasPrincipales.Controls.Add(gestionEquiposVista);
             pnlVistasPrincipales.Controls.Add(gestionTorneosVista);
@@ -575,6 +633,15 @@
             pnlVistasPrincipales.Name = "pnlVistasPrincipales";
             pnlVistasPrincipales.Size = new Size(800, 664);
             pnlVistasPrincipales.TabIndex = 2;
+            // 
+            // gestionEncuentrosVista
+            // 
+            gestionEncuentrosVista.BackColor = Color.FromArgb(15, 23, 42);
+            gestionEncuentrosVista.Location = new Point(0, 0);
+            gestionEncuentrosVista.Name = "gestionEncuentrosVista";
+            gestionEncuentrosVista.Size = new Size(800, 664);
+            gestionEncuentrosVista.TabIndex = 26;
+            gestionEncuentrosVista.Visible = false;
             // 
             // gestionJugadoresVista
             // 
@@ -637,6 +704,10 @@
             ((System.ComponentModel.ISupportInitialize)ptbAcciones).EndInit();
             pnlBarraOpciones.ResumeLayout(false);
             pnlInformacionMenu.ResumeLayout(false);
+            pnlBoton5.ResumeLayout(false);
+            pnlBoton5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
+            ((System.ComponentModel.ISupportInitialize)btnEncuentros).EndInit();
             pnlBoton4.ResumeLayout(false);
             pnlBoton4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)ptbUsuarios).EndInit();
@@ -712,5 +783,10 @@
         private GestionTorneosVista gestionTorneosVista;
         private GestionEquiposVista gestionEquiposVista;
         private GestionJugadoresVista gestionJugadoresVista;
+        private Panel pnlBoton5;
+        private Label label1;
+        private PictureBox pictureBox6;
+        private PictureBox btnEncuentros;
+        private GestionEncuentrosVista gestionEncuentrosVista;
     }
 }

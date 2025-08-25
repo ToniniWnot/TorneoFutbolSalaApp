@@ -69,7 +69,6 @@ namespace TorneoFutSalApp.Vistas
             btnEditarTorneo.Enabled = tieneSeleccion;
             btnEliminar.Enabled = tieneSeleccion;
 
-            // Solo mostrar botón de generar jornadas para torneos en planificación
             if (tieneSeleccion)
             {
                 // Verificar que la celda no sea null
@@ -77,20 +76,78 @@ namespace TorneoFutSalApp.Vistas
                 if (estadoCell.Value != null)
                 {
                     string estado = estadoCell.Value.ToString();
+                    
+                    // Botón generar jornadas: solo para torneos en planificación
                     btnGenerarJornadas.Enabled = estado == "Planificación";
                     btnGenerarJornadas.Visible = estado == "Planificación";
+                    
+                    // MEJORADO: Botón eliminar jornadas con más lógica
+                    bool tieneJornadas = TorneoTieneJornadas();
+                    btnEliminarJornadas.Enabled = tieneJornadas;
+                    btnEliminarJornadas.Visible = tieneJornadas;
+                    
+                    // OPCIONAL: Mostrar cantidad de jornadas en el tooltip del botón
+                    if (tieneJornadas)
+                    {
+                        int cantidadJornadas = ObtenerCantidadJornadas();
+                        btnEliminarJornadas.Text = $"Eliminar Jornadas ({cantidadJornadas})";
+                        
+                        // Tooltip con información adicional
+                        if (btnEliminarJornadas.Tag == null) // Solo crear el tooltip una vez
+                        {
+                            ToolTip tooltip = new ToolTip();
+                            tooltip.SetToolTip(btnEliminarJornadas, 
+                                $"Eliminar todas las jornadas del torneo seleccionado");
+                            btnEliminarJornadas.Tag = tooltip; // Guardar referencia
+                        }
+                    }
+                    else
+                    {
+                        btnEliminarJornadas.Text = "Eliminar Jornadas";
+                    }
                 }
                 else
                 {
                     btnGenerarJornadas.Enabled = false;
                     btnGenerarJornadas.Visible = false;
+                    btnEliminarJornadas.Enabled = false;
+                    btnEliminarJornadas.Visible = false;
                 }
             }
             else
             {
                 btnGenerarJornadas.Enabled = false;
                 btnGenerarJornadas.Visible = false;
+                btnEliminarJornadas.Enabled = false;
+                btnEliminarJornadas.Visible = false;
             }
+        }
+
+        // Método auxiliar para verificar si un torneo tiene jornadas - REFACTORIZADO
+        private bool TorneoTieneJornadas()
+        {
+            if (dgvTorneos.SelectedRows.Count == 0) return false;
+            
+            var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
+            if (torneoIdCell.Value == null) return false;
+            
+            int torneoId = Convert.ToInt32(torneoIdCell.Value);
+            
+            // REFACTORIZADO: Usar el controlador en lugar de acceso directo a BD
+            return ControladorJornadas.TorneoTieneJornadas(torneoId);
+        }
+
+        // Método adicional para obtener información más detallada (opcional)
+        private int ObtenerCantidadJornadas()
+        {
+            if (dgvTorneos.SelectedRows.Count == 0) return 0;
+            
+            var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
+            if (torneoIdCell.Value == null) return 0;
+            
+            int torneoId = Convert.ToInt32(torneoIdCell.Value);
+            
+            return ControladorJornadas.ContarJornadasTorneo(torneoId);
         }
 
         public void RefrescarLista()
@@ -345,34 +402,153 @@ namespace TorneoFutSalApp.Vistas
 
         private void btnGenerarJornadas_Click(object sender, EventArgs e)
         {
-            if (dgvTorneos.SelectedRows.Count == 0) return;
+            if (dgvTorneos.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Debe seleccionar un torneo", "Advertencia",
+                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
 
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
             if (torneoIdCell.Value == null) return;
 
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
+            string nombreTorneo = dgvTorneos.SelectedRows[0].Cells["Nombre"].Value?.ToString() ?? "Torneo";
 
             try
             {
                 Cursor.Current = Cursors.WaitCursor;
 
-                // Lógica para generar jornadas
-                // bool resultado = ControladorTorneo.GenerarJornadas(torneoId);
+                // NUEVO: Preguntar si quiere configurar fechas manualmente
+                var pregunta = MessageBox.Show(
+                    $"¿Desea configurar manualmente las fechas y horarios para el torneo '{nombreTorneo}'?\n\n" +
+                    "Sí: Configurar fechas personalizadas\n" +
+                    "No: Usar configuración automática\n" +
+                    "Cancelar: Cancelar operación",
+                    "Configuración de fechas",
+                    MessageBoxButtons.YesNoCancel,
+                    MessageBoxIcon.Question);
 
-                MessageBox.Show("Funcionalidad de generar jornadas no implementada aún", "Información",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                if (pregunta == DialogResult.Cancel)
+                    return;
 
-                //if (resultado)
-                //{
-                //    MessageBox.Show("Jornadas generadas exitosamente", "Éxito",
-                //        MessageBoxButtons.OK, MessageBoxIcon.Information);
-                //    RefrescarLista();
-                //}
+                bool configuracionManual = pregunta == DialogResult.Yes;
+
+                if (configuracionManual)
+                {
+                    // CORREGIDO: Obtener fecha de inicio del torneo de forma segura
+                    DateTime fechaInicioTorneo = DateTime.Today;
+
+                    var fechaInicioCell = dgvTorneos.SelectedRows[0].Cells["FechaInicio"];
+                    if (fechaInicioCell.Value != null && fechaInicioCell.Value != DBNull.Value)
+                    {
+                        // DEPURACIÓN: Ver qué tipo de valor tenemos
+                        System.Diagnostics.Debug.WriteLine($"FechaInicio cell value: {fechaInicioCell.Value}");
+                        System.Diagnostics.Debug.WriteLine($"FechaInicio cell type: {fechaInicioCell.Value.GetType()}");
+
+                        // CORREGIDO: Manejar diferentes tipos de datos que pueden venir del DataGridView
+                        if (fechaInicioCell.Value is DateTime fechaDirecta)
+                        {
+                            fechaInicioTorneo = fechaDirecta;
+                            System.Diagnostics.Debug.WriteLine($"Fecha obtenida directamente como DateTime: {fechaInicioTorneo}");
+                        }
+                        else if (fechaInicioCell.Value is string fechaTexto)
+                        {
+                            System.Diagnostics.Debug.WriteLine($"Fecha como string: '{fechaTexto}'");
+
+                            // CORREGIDO: Usar DateTime.ParseExact para manejar el formato específico
+                            if (!string.IsNullOrEmpty(fechaTexto))
+                            {
+                                try
+                                {
+                                    // Intentar diferentes formatos comunes
+                                    string[] formatosPosibles = {
+                                "dd/MM/yyyy",
+                                "MM/dd/yyyy",
+                                "yyyy-MM-dd",
+                                "dd/MM/yyyy HH:mm:ss",
+                                "MM/dd/yyyy HH:mm:ss"
+                            };
+
+                                    bool fechaParsed = false;
+                                    foreach (string formato in formatosPosibles)
+                                    {
+                                        if (DateTime.TryParseExact(fechaTexto, formato,
+                                            System.Globalization.CultureInfo.InvariantCulture,
+                                            System.Globalization.DateTimeStyles.None, out fechaInicioTorneo))
+                                        {
+                                            fechaParsed = true;
+                                            System.Diagnostics.Debug.WriteLine($"Fecha parseada con formato {formato}: {fechaInicioTorneo}");
+                                            break;
+                                        }
+                                    }
+
+                                    if (!fechaParsed)
+                                    {
+                                        // Si ningún formato funciona, usar fecha por defecto
+                                        fechaInicioTorneo = DateTime.Today.AddDays(7);
+                                        System.Diagnostics.Debug.WriteLine($"No se pudo parsear la fecha, usando fecha por defecto: {fechaInicioTorneo}");
+                                    }
+                                }
+                                catch (Exception parseEx)
+                                {
+                                    System.Diagnostics.Debug.WriteLine($"Error parseando fecha: {parseEx.Message}");
+                                    fechaInicioTorneo = DateTime.Today.AddDays(7); // Fecha por defecto
+                                }
+                            }
+                        }
+                        else
+                        {
+                            // Tipo desconocido, usar fecha por defecto
+                            fechaInicioTorneo = DateTime.Today.AddDays(7);
+                            System.Diagnostics.Debug.WriteLine($"Tipo de fecha desconocido, usando fecha por defecto: {fechaInicioTorneo}");
+                        }
+                    }
+                    else
+                    {
+                        // No hay fecha en el torneo, usar fecha por defecto
+                        fechaInicioTorneo = DateTime.Today.AddDays(7);
+                        System.Diagnostics.Debug.WriteLine($"No hay fecha en el torneo, usando fecha por defecto: {fechaInicioTorneo}");
+                    }
+
+                    System.Diagnostics.Debug.WriteLine($"Fecha final para ConfiguracionFechasVista: {fechaInicioTorneo}");
+
+                    using (var configForm = new ConfiguracionFechasVista(fechaInicioTorneo))
+                    {
+                        if (configForm.ShowDialog() != DialogResult.OK)
+                            return;
+
+                        // Usar configuración manual
+                        bool resultado = ControladorJornadas.GenerarJornadasConFechas(torneoId,
+                            configForm.FechaInicio, configForm.HoraInicio,
+                            configForm.DiasEntreJornadas, configForm.MinutosEntreEncuentros);
+
+                        if (resultado)
+                        {
+                            MessageBox.Show("Jornadas generadas exitosamente con fechas personalizadas", "Éxito",
+                                          MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            RefrescarLista();
+                        }
+                    }
+                }
+                else
+                {
+                    // Usar configuración automática
+                    bool resultado = ControladorJornadas.GenerarJornadasTorneo(torneoId);
+
+                    if (resultado)
+                    {
+                        MessageBox.Show("Jornadas generadas exitosamente with fechas automáticas", "Éxito",
+                                      MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        RefrescarLista();
+                    }
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al generar jornadas: " + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                               MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Diagnostics.Debug.WriteLine($"Error completo: {ex}");
             }
             finally
             {
@@ -420,7 +596,7 @@ namespace TorneoFutSalApp.Vistas
             ActualizarEstadoBotones();
         }
 
-        // Limpiar filtros y restaurar la lista original
+        // Limpiar filtros y restaurar la lista original - VERSIÓN ROBUSTA
         private void btnRefrescar_Click(object sender, EventArgs e)
         {
             try
@@ -433,12 +609,96 @@ namespace TorneoFutSalApp.Vistas
                     dgvTorneos.DataSource = torneosData;
                 }
 
+                // Limpiar selección de forma robusta
+                dgvTorneos.ClearSelection();
+
+                // Asegurarse de que no hay filas seleccionadas
+                foreach (DataGridViewRow row in dgvTorneos.Rows)
+                {
+                    row.Selected = false;
+                }
+
+                // También limpiar selección de celdas individuales
+                if (dgvTorneos.CurrentCell != null)
+                {
+                    dgvTorneos.CurrentCell = null;
+                }
+
                 ActualizarEstadoBotones();
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al limpiar filtros: " + ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Método para el botón eliminar jornadas
+        private void btnEliminarJornadas_Click(object sender, EventArgs e)
+        {
+            if (dgvTorneos.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Debe seleccionar un torneo", "Advertencia",
+                               MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
+            var nombreCell = dgvTorneos.SelectedRows[0].Cells["Nombre"];
+            
+            if (torneoIdCell.Value == null || nombreCell.Value == null)
+            {
+                MessageBox.Show("Error al obtener información del torneo seleccionado", "Error",
+                               MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            int torneoId = Convert.ToInt32(torneoIdCell.Value);
+            string nombreTorneo = nombreCell.Value.ToString();
+
+            // MEJORADO: Usar el método refactorizado para obtener información
+            int cantidadJornadas = ControladorJornadas.ContarJornadasTorneo(torneoId);
+            
+            if (cantidadJornadas == 0)
+            {
+                MessageBox.Show("El torneo seleccionado no tiene jornadas para eliminar", "Información",
+                               MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            try
+            {
+                Cursor.Current = Cursors.WaitCursor;
+
+                // MEJORADO: Mensaje con cantidad específica
+                string mensajeConfirmacion = $"¿Está seguro de eliminar las {cantidadJornadas} jornadas del torneo '{nombreTorneo}'?\n\n" +
+                                   "Esta acción eliminará:\n" +
+                                   $"• {cantidadJornadas} jornadas del torneo\n" +
+                                   "• Todos los encuentros programados\n" +
+                                   "• Esta acción NO se puede deshacer\n\n" +
+                                   "¿Desea continuar?";
+
+                if (MessageBox.Show(mensajeConfirmacion, "Confirmar eliminación de jornadas",
+                                  MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                {
+                    bool resultado = ControladorJornadas.EliminarTodasLasJornadasTorneo(torneoId);
+
+                    if (resultado)
+                    {
+                        RefrescarLista();
+                        System.Diagnostics.Debug.WriteLine($"Jornadas eliminadas exitosamente para el torneo {torneoId}");
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error inesperado al eliminar jornadas: {ex.Message}", "Error",
+                               MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Diagnostics.Debug.WriteLine($"Error en btnEliminarJornadas_Click: {ex}");
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
             }
         }
     }

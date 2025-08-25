@@ -329,6 +329,48 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        private void btnEncuentros_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Verificar que el usuario tenga permisos de árbitro
+                Usuario usuarioActual = ControladorUsuario.ObtenerUsuarioActual();
+
+                if (usuarioActual != null && (usuarioActual.RolUsuario == RolUsuario.Administrador ||
+                    usuarioActual.RolUsuario == RolUsuario.Arbitro))
+                {
+                    // Alternar la visibilidad de la gestión de torneos
+                    if (gestionEncuentrosVista != null)
+                    {
+                        gestionEncuentrosVista.Visible = !gestionEncuentrosVista.Visible;
+
+                        // Si se está mostrando, asegurar que esté en el frente
+                        if (gestionEncuentrosVista.Visible)
+                        {
+                            gestionEncuentrosVista.BringToFront();
+                            gestionEncuentrosVista.Dock = DockStyle.Fill;
+                        }
+                    }
+                }
+
+                else
+                {
+                    MessageBox.Show("No tiene permisos para acceder a la gestión de encuentros.",
+                                  "Acceso denegado",
+                                  MessageBoxButtons.OK,
+                                  MessageBoxIcon.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al mostrar gestión de encuentros: " + ex.Message,
+                              "Error",
+                              MessageBoxButtons.OK,
+                              MessageBoxIcon.Error);
+            }
+
+        }
+
 
         // Eventos para pintar bordes personalizados y redibujar al cambiar tamaño al redimensionar la ventana
 
@@ -460,6 +502,16 @@ namespace TorneoFutSalApp.Vistas
         private void pnlBoton4_Resize(object sender, EventArgs e)
         {
             pnlBoton4.Invalidate();
+        }
+
+        private void pnlBoton5_Paint(object sender, PaintEventArgs e)
+        {
+            BordesUtilidad.DibujarBordesLaterales((Control)sender, e);
+        }
+
+        private void pnlBoton5_Resize(object sender, EventArgs e)
+        {
+            pnlBoton5.Invalidate();
         }
 
 

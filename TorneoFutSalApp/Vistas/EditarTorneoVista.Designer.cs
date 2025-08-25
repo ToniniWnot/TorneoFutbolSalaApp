@@ -159,6 +159,7 @@
             // dtpFechaFin
             // 
             dtpFechaFin.CalendarFont = new Font("Inter", 9F);
+            dtpFechaFin.Enabled = false;
             dtpFechaFin.Font = new Font("Inter", 9F);
             dtpFechaFin.Format = DateTimePickerFormat.Short;
             dtpFechaFin.Location = new Point(152, 215);
@@ -169,6 +170,7 @@
             // dtpFechaInicio
             // 
             dtpFechaInicio.CalendarFont = new Font("Inter", 9F);
+            dtpFechaInicio.Enabled = false;
             dtpFechaInicio.Font = new Font("Inter", 9F);
             dtpFechaInicio.Format = DateTimePickerFormat.Short;
             dtpFechaInicio.Location = new Point(152, 183);
@@ -325,9 +327,10 @@
             Controls.Add(pnlDatos);
             Controls.Add(pnlTituloVista);
             FormBorderStyle = FormBorderStyle.FixedSingle;
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Name = "EditarTorneoVista";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "EditarTorneoVista";
+            Text = "Formulario para torneo";
             Load += EditarTorneoVista_Load;
             pnlTituloVista.ResumeLayout(false);
             pnlTituloVista.PerformLayout();

@@ -117,15 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="pnlBarraSuperior.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pnlAccionesVentana.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="btnMinimizarVentana.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="btnMinimizarVentana.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
@@ -139,9 +130,6 @@
         zvUaGT6vbo1s57wBANigf9vzqwUNJSCVAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="btnExpandirVentana.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnExpandirVentana.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
@@ -164,9 +152,6 @@
         yewV9cfhNBAAAAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="btnCerrarVentana.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnCerrarVentana.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
@@ -185,9 +170,6 @@
         ZhdFJEQgAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="ptbAcciones.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="ptbAcciones.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAEUAAAAUCAYAAADbX/B7AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -200,21 +182,39 @@
   <metadata name="sqlCommand1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>17, 17</value>
   </metadata>
-  <metadata name="pnlBarraOpciones.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pnlInformacionMenu.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pnlBoton4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblUsuarios.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="ptbUsuarios.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
+  <data name="pictureBox6.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAuZJREFUSEu1lQ1LU1EYx/cR/Ah9C++QaFjdXV+wmWbCdu+WOR2kkoEmidvMVuIr
+        02m+tXQtZ/myqfk2p0unTpc5BTGKxCAiKOgLLPjHvdvd9N7JhumFH+fw/J/z/LnnnHsfiSTyyGSaFIJi
+        jIRc7SXkDM6ClFQHCYpR8zWjD0FpLhFy5ki44D84YmvGDM63OM8RuysSgqI1ccQoqSTNjVV1TRgYHMHA
+        0Aiq9c1hPaKdCskYJFI5ExQJArZ395GWoUarxYr6xk6kUTR29g5EeWJoL7s9cYQYCmU5vL4tbv6wvh3V
+        +hZuvvlhD1S+VpQvJKGB3tQOn/8jvh5+Q0mlEdoKPT59PsSocxamlm5RvhCRQVaBDmubO1hYWsPs4ipC
+        ob9hjaTheufG5MxiNDcUCmF+aQ1u7zo2ArtQKMsSG0xMuwVJNPYPvsAf2EF6ThHSc+5gdWOLewvh2gWP
+        TxQTGcy630NK0dHbw46Zt3RYXt3Ck9YeNJoH4FnxI7vwHlJJVXgdSUOWUwSPdz2xQbvFCn8gGF3Im7Bj
+        6X09dJXGSCxcnNeWV/yw9L5KbGDps8P4rANjrvlYnKTR/WIYnb1D6Hv5BoPDTm7reH1lPQDDUzO6+u3J
+        GXT22kCQKnT3v+ZiUrkSdaYOZN/WQX6zGDXGVlzJLuI0q32MG809NnT1JWnAws7HXXPcyO5vWVUDMvJL
+        kFVQige1TbicGc4fj7yppd+enAGbVNvQjl+//5yIT856UGcyo8bQjOm5pRO/ie8/fuLR47bkDNosVu6+
+        s3P+AHmU2irQupqT8ch83uOD+flgYgPfxjZyVRWi4ixUnhZUXrEozuaya9jDFmoig/GpY7dHwNUbd3Et
+        N3y48XBOCT/SOAZ5TDmGHE4M2EZF2BwuvJ2Ygc3hFOEYm0YeXR7PgD5zi0xEKskEJWxTEArnBsmoJTKF
+        JuWiWuaxpl94AU2/MNb0o0bXaU0yLfR0aC9BqgwymSKFr/kPWYR9sOLoI2AAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnEncuentros.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
+        DAAACwwBP0AiyAAAAiFJREFUeF7t3U1u2kAYgGGOwKZt/iQSoaQESDSmSqAWlcZeowbUKvawSW7AEZIb
+        0JtwlByBI3CEiT4nUGE36tb29470rBjYvRr/SHyNxj+WsdOmsfNFECerIErXQZR6AKW1llaNdQ/5lj9c
+        xt5Pg8htuqOfvtWP/GF76D+1vgEoqePzMGv18naSRf/f4AeR+3M1/uVPvo4LPwag/A7aI3/147cf2PQ5
+        33e2BnH63Atn/vPZTeHLAKrjy9mN74czP4jdci9yY9NHOcmJHKgHiV1OdrkV34Uu1/UH3IsDtSK34EGU
+        bOThenaad24nhU0Aqq87uvPGJouGPJZv9WxhA4Dqk6fxxiarRhC5l6PzsLABQPUdtkfZKze5Py98CKA+
+        pHFCB2qO0AEFCB1QgNABBQgdUIDQAQUIHVCA0AEFCB1QgNABBQgdUIDQAQUIHVCA0AEFCB1QgNABBQgd
+        UIDQAQUIHVCA0AEFCB1QYBv6mompQD0dX4Re/tL9bYBDnwEOQB2dbgc4GDtfyNiW/AYA1Xc5nPhsXrqx
+        j80gchtmogP1spvS8ndsspteMzYZqA0Zm3ydjU12D7vQ32Nf9sIZsQMVJ5H3w5k3Nn3ai3y7TJw+ycnO
+        U3igmk464/eTPFnm+95bMi9drus7w4k/7Vl/dMGkVaDM5GCW8cjd73fyKm1j7P003/WHS4I3sVsZ617k
+        hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
+</value>
+  </data>
   <data name="ptbUsuarios.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -235,9 +235,6 @@
         Wuaypp/6H5p+6o+mLxNpReOvWmh4EN0cry/RaLZFBHN+B6OajjjbSxsFAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="btnUsuarios.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnUsuarios.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -253,15 +250,6 @@
         hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="pnlBoton3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblJugadores.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="ptbJugadores.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="ptbJugadores.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -281,9 +269,6 @@
         u5q/ABuSb0EXWcBAAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="btnJugadores.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnJugadores.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -299,12 +284,6 @@
         hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="pnlBoton2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="ptbEquipos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="ptbEquipos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -323,12 +302,6 @@
         6SeFipjrIC10b7CAIFZ12O2leQbnXzCPs8y7oz34AAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="lblEquipos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="btnEquipos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnEquipos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -344,18 +317,6 @@
         hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="pnlBoton1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="label4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblTorneos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="ptbTorneos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="ptbTorneos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -372,9 +333,6 @@
         MluavucAmr6n2fQbRnZZ69VCd0dOCpLXL4qDFprzD/gdePosUOXdAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="btnTorneos.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnTorneos.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -390,18 +348,6 @@
         hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="pnlOpcionesMenu.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblRolUsuarioLogeado.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblUsuarioLogeado.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pictureBox1.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACgAAAAoCAYAAACM/rhtAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -455,12 +401,6 @@
         AElFTkSuQmCC
 </value>
   </data>
-  <metadata name="lblTituloApp.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pictureBox4.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="pictureBox4.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -479,9 +419,6 @@
         VSDWZswbPN8/XoXrzTSewIsAAAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="pictureBox2.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="pictureBox2.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACIAAAATCAYAAAD1Yd/KAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -495,9 +432,6 @@
         252iHSbZ2OT13wHdrTkubvCvBgAAAABJRU5ErkJggg==
 </value>
   </data>
-  <metadata name="pictureBox3.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="pictureBox3.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAA8CAYAAABPXaeUAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -515,15 +449,6 @@
         RU5ErkJggg==
 </value>
   </data>
-  <metadata name="pnlCerrarSesion.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="lblCerrarSesion.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="pictureBox5.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="pictureBox5.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
@@ -561,9 +486,6 @@
         AXQ60kTaq2PJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="btnCerrarSesion.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <data name="btnCerrarSesion.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAPoAAAAoCAYAAADXGucZAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
@@ -579,15 +501,6 @@
         hTuAcjJRun5rdb4wdtrMtyzrFRzyFR3xa4ZJAAAAAElFTkSuQmCC
 </value>
   </data>
-  <metadata name="pnlVistasPrincipales.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="gestionUsuariosVista.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="$this.Locked" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>82</value>
   </metadata>
