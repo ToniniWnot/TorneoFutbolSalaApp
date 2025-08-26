@@ -1,6 +1,6 @@
-/* ------------------------------------- SCRIPT DE LA APLICACION TORNEOS F⁄TBOL SALA ------------------------------------- */
+Ôªø/* ------------------------------------- SCRIPT DE LA APLICACION TORNEOS F√öTBOL SALA ------------------------------------- */
 
--- CREACI”N BASE DE DATOS
+-- CREACI√ìN BASE DE DATOS
 CREATE DATABASE TorneoFutbolSala;
 
 -- USAR ESTA BASE DE DATOS PARA EJECUTAR COMANDOS
@@ -14,7 +14,7 @@ EXEC sp_addrolemember 'db_owner', 'adminTor';
 /* ------------------------------------------------------- SCRIPTS ------------------------------------------------------- */
 
 
--- CREACI”N TABLA USUARIOS
+-- CREACI√ìN TABLA USUARIOS
 
 CREATE TABLE Usuarios (
     UsuarioId        INT PRIMARY KEY,
@@ -47,25 +47,23 @@ VALUES (
 
 -- Usuario sub admin
 INSERT INTO Usuarios (UsuarioId, NombreUsuario, Contrasena, NombreCompleto, Email, Rol, Activo)
-VALUES (3, 'subadmin01', 'SubAdmin123*', 'Carlos RamÌrez SolÌs', 'carlos.ramirez@torneofutsal.cr', 'SubAdministrador', 1);
+VALUES (3, 'subadmin01', 'SubAdmin123*', 'Carlos Ram√≠rez Sol√≠s', 'carlos.ramirez@torneofutsal.cr', 'SubAdministrador', 1);
 
--- Usuario ¡rbitro
+-- Usuario √Årbitro
 INSERT INTO Usuarios (UsuarioId, NombreUsuario, Contrasena, NombreCompleto, Email, Rol, Activo)
-VALUES (4, 'arbitro01', 'Arbitro123*', 'Luis Fern·ndez JimÈnez', 'luis.fernandez@torneofutsal.cr', 'Arbitro', 1);
+VALUES (4, 'arbitro01', 'Arbitro123*', 'Luis Fern√°ndez Jim√©nez', 'luis.fernandez@torneofutsal.cr', 'Arbitro', 1);
 
 
--- Cambiar contraseÒa de SubAdministrador
+-- Cambiar contrase√±a de SubAdministrador
 UPDATE Usuarios
 SET Contrasena = 'subadmin123'
 WHERE NombreUsuario = 'subadmin01';
 
--- Cambiar contraseÒa de ¡rbitro
+-- Cambiar contrase√±a de √Årbitro
 UPDATE Usuarios
 SET Contrasena = 'arbitro123'
 WHERE NombreUsuario = 'arbitro01';
 
-
--- TABLA DE CATEGORIAS ETARIAS
 CREATE TABLE CategoriasEtarias (
     CategoriaEtariaId INT PRIMARY KEY,
     Nombre VARCHAR(50) NOT NULL UNIQUE,
@@ -74,7 +72,6 @@ CREATE TABLE CategoriasEtarias (
     Activo BIT DEFAULT 1
 );
 
--- TABLA DE CATEGORIAS GENERO
 CREATE TABLE CategoriasGenero (
     CategoriaGeneroId INT PRIMARY KEY,
     Nombre VARCHAR(20) NOT NULL UNIQUE,
@@ -82,7 +79,6 @@ CREATE TABLE CategoriasGenero (
     Activo BIT DEFAULT 1
 );
 
--- TABLA DE ESTADOS
 CREATE TABLE Estados (
     EstadoId INT PRIMARY KEY,
     TipoEntidad VARCHAR(20) NOT NULL,
@@ -92,7 +88,44 @@ CREATE TABLE Estados (
     CONSTRAINT UK_Estados_Tipo_Nombre UNIQUE (TipoEntidad, NombreEstado)
 );
 
--- TABLA DE TORNEOS 
+CREATE TABLE TiposEventos (
+    TipoEventoId INT PRIMARY KEY,
+    Nombre VARCHAR(30) NOT NULL UNIQUE,
+    Descripcion VARCHAR(100),
+    EsSancionable BIT DEFAULT 0,
+    Activo BIT DEFAULT 1
+);
+
+CREATE TABLE TiposSanciones (
+    TipoSancionId INT PRIMARY KEY,
+    TipoEventoId INT NOT NULL,
+    Nombre VARCHAR(50) NOT NULL UNIQUE,
+    Descripcion VARCHAR(200),
+    Activo BIT DEFAULT 1,
+    CONSTRAINT FK_TiposSanciones_TiposEventos FOREIGN KEY (TipoEventoId) REFERENCES TiposEventos(TipoEventoId)
+);
+
+CREATE TABLE MontosSanciones (
+    MontoSancionId INT PRIMARY KEY,
+    TipoSancionId INT NOT NULL,
+    Monto DECIMAL(10,2) NOT NULL,
+    FechaVigenciaInicio DATE NOT NULL,
+    FechaVigenciaFin DATE,
+    Activo BIT DEFAULT 1,
+    CONSTRAINT FK_MontosSanciones_TiposSanciones FOREIGN KEY (TipoSancionId) REFERENCES TiposSanciones(TipoSancionId)
+);
+
+CREATE TABLE Posiciones (
+    PosicionId INT PRIMARY KEY,
+    Nombre VARCHAR(30) NOT NULL UNIQUE,
+    Descripcion VARCHAR(100),
+    Activo BIT DEFAULT 1
+);
+
+-- =============================================
+-- TABLAS PRINCIPALES DEL NEGOCIO
+-- =============================================
+
 CREATE TABLE Torneos (
     TorneoId INT PRIMARY KEY,
     Nombre VARCHAR(150) NOT NULL,
@@ -112,28 +145,6 @@ CREATE TABLE Torneos (
     CONSTRAINT UK_Torneos_Nombre_Ano UNIQUE (Nombre, AnoRealizacion)
 );
 
--- INSERTS A LA TABLAS QUE NO CUENTAS CON CRUD O GESTION DIRECTA EN EL APLICATIVO
-
--- Insertar estados de los torneos
-INSERT INTO Estados (EstadoId, TipoEntidad, NombreEstado, Descripcion, Activo) VALUES
-(1, 'Torneo', 'PlanificaciÛn', 'Torneo en fase de planificaciÛn', 1),
-(2, 'Torneo', 'En Curso', 'Torneo actualmente en desarrollo', 1),
-(3, 'Torneo', 'Finalizado', 'Torneo completado', 1);
-
--- Insertar categorÌas etarias 
-INSERT INTO CategoriasEtarias (CategoriaEtariaId, Nombre, EdadMaxima, Descripcion, Activo) VALUES
-(1, 'Sub-15', 15, 'CategorÌa juvenil hasta 15 aÒos', 1),
-(2, 'Sub-18', 18, 'CategorÌa juvenil hasta 18 aÒos', 1),
-(3, 'Adultos', 99, 'CategorÌa adultos sin lÌmite de edad', 1);
-
--- Insertar categorÌas de gÈnero 
-INSERT INTO CategoriasGenero (CategoriaGeneroId, Nombre, Descripcion, Activo) VALUES
-(1, 'Masculino', 'CategorÌa masculina', 1),
-(2, 'Femenino', 'CategorÌa femenina', 1),
-(3, 'Mixto', 'CategorÌa mixta', 1);
-
-select * from Torneos
-
 CREATE TABLE Equipos (
     EquipoId INT PRIMARY KEY,
     TorneoId INT NOT NULL,
@@ -144,12 +155,6 @@ CREATE TABLE Equipos (
     CONSTRAINT FK_Equipos_Torneos FOREIGN KEY (TorneoId) REFERENCES Torneos(TorneoId),
     CONSTRAINT UK_Equipos_Torneo_Nombre UNIQUE (TorneoId, Nombre)
 );
-
-select * from Equipos
-select * from Jugadores
-
-delete from Jugadores where JugadorId = 1
-delete from Equipos where EquipoId = 2
 
 CREATE TABLE ContactosEquipos (
     ContactoId INT PRIMARY KEY,
@@ -179,19 +184,9 @@ CREATE TABLE Jugadores (
     CONSTRAINT CK_Jugadores_NumeroJugador CHECK (NumeroJugador BETWEEN 1 AND 99)
 );
 
-CREATE TABLE Posiciones (
-    PosicionId INT PRIMARY KEY,
-    Nombre VARCHAR(30) NOT NULL UNIQUE,
-    Descripcion VARCHAR(100),
-    Activo BIT DEFAULT 1
-);
-
-INSERT INTO Posiciones (PosicionId, Nombre, Descripcion, Activo) VALUES
-(1, 'Portero', 'Jugador encargado de custodiar la porterÌa y evitar goles', 1),
-(2, 'Cierre', 'Defensor central, inicia la salida del balÛn y protege la zona defensiva', 1),
-(3, 'Ala Izquierda', 'Jugador por banda izquierda, apoya en defensa y ataque', 1),
-(4, 'Ala Derecha', 'Jugador por banda derecha, apoya en defensa y ataque', 1),
-(5, 'PÌvot', 'Jugador m·s adelantado, recibe de espaldas y genera ocasiones de gol', 1);
+-- =============================================
+-- TABLAS DE JORNADAS Y ENCUENTROS
+-- =============================================
 
 CREATE TABLE FasesTorneo (
     FaseId INT PRIMARY KEY,
@@ -200,17 +195,6 @@ CREATE TABLE FasesTorneo (
     Orden INT NOT NULL,
     Activo BIT DEFAULT 1
 );
-
-select * from FasesTorneo
-SELECT * FROM Jornadas
-SELECT * FROM Encuentros
-
-INSERT INTO FasesTorneo (FaseId, Nombre, Descripcion, Orden, Activo) VALUES 
-(1, 'Regular', 'Fase regular todos contra todos', 1, 1),
-(2, 'Octavos', 'Octavos de final', 2, 1),
-(3, 'Cuartos', 'Cuartos de final', 3, 1),
-(4, 'Semifinal', 'Semifinales', 4, 1),
-(5, 'Final', 'Final del torneo', 5, 1);
 
 CREATE TABLE Jornadas (
     JornadaId INT PRIMARY KEY,
@@ -225,7 +209,6 @@ CREATE TABLE Jornadas (
     CONSTRAINT FK_Jornadas_Estados FOREIGN KEY (EstadoId) REFERENCES Estados(EstadoId),
     CONSTRAINT UK_Jornadas_Torneo_Fase_Numero UNIQUE (TorneoId, FaseId, NumeroJornada)
 );
-
 
 CREATE TABLE Encuentros (
     EncuentroId INT PRIMARY KEY,
@@ -247,60 +230,9 @@ CREATE TABLE Encuentros (
     CONSTRAINT CK_Encuentros_EquiposDiferentes CHECK (EquipoCasaId != EquipoVisitaId)
 );
 
--- Equipo 1
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(1, 1, '10101001', 'Carlos MÈndez', '1995-04-12', 1, 1),
-(2, 1, '10101002', 'Juan RodrÌguez', '1998-07-21', 2, 5),
-(3, 1, '10101003', 'Luis Fern·ndez', '1992-11-03', 3, 8),
-(4, 1, '10101004', 'Pedro JimÈnez', '2000-02-17', 4, 10),
-(5, 1, '10101005', 'AndrÈs Vargas', '1997-06-28', 2, 15);
-
--- Equipo 2
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(6, 2, '20202001', 'Esteban SolÌs', '1996-03-05', 1, 1),
-(7, 2, '20202002', 'Daniel LÛpez', '1994-08-14', 2, 4),
-(8, 2, '20202003', 'Mario Castillo', '1999-12-09', 3, 7),
-(9, 2, '20202004', 'Ricardo Soto', '2001-05-26', 4, 11),
-(10, 2, '20202005', 'Felipe Morales', '1993-09-30', 2, 17);
-
--- Equipo 3
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(11, 3, '30303001', 'Jorge Herrera', '1991-01-22', 1, 1),
-(12, 3, '30303002', 'Gabriel Ruiz', '1997-10-19', 2, 3),
-(13, 3, '30303003', 'Oscar Paniagua', '1996-06-07', 3, 9),
-(14, 3, '30303004', 'HÈctor Salas', '2002-03-15', 4, 12),
-(15, 3, '30303005', 'Cristian Navarro', '1995-07-27', 2, 16);
-
--- Equipo 4
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(16, 4, '40404001', 'Diego CalderÛn', '1990-05-01', 1, 1),
-(17, 4, '40404002', 'MartÌn Araya', '1999-09-18', 2, 6),
-(18, 4, '40404003', 'Pablo ChacÛn', '1998-12-24', 3, 13),
-(19, 4, '40404004', 'Rodrigo Quesada', '1994-02-11', 4, 18),
-(20, 4, '40404005', 'Sergio Mora', '1993-11-06', 2, 20);
-
-select * from Encuentros
-select * from Jornadas
-
-delete from Encuentros
-delete from Jornadas
-delete from Jugadores
-delete from Equipos
-
-
-
-
-INSERT INTO Equipos (EquipoId, TorneoId, Nombre, LugarOrigen) VALUES
-(1, 1, 'Leones del Norte', 'San JosÈ'),
-(2, 1, 'Tiburones del PacÌfico', 'LimÛn'),
-(3, 1, '¡guilas del Valle', 'Alajuela'),
-(4, 1, 'Guerreros del Sur', 'Cartago'),
-(5, 1, 'Raptors de la MontaÒa', 'Heredia'),
-(6, 1, 'Toros del Caribe', 'Puntarenas');
+-- =============================================
+-- TABLAS DE ESTAD√çSTICAS Y EVENTOS
+-- =============================================
 
 CREATE TABLE EventosPartido (
     EventoId INT PRIMARY KEY,
@@ -333,142 +265,66 @@ CREATE TABLE SancionesAplicadas (
     CONSTRAINT CK_EstadoPago CHECK (EstadoPago IN ('Pendiente', 'Pagada', 'Condonada'))
 );
 
-CREATE TABLE TiposEventos (
-    TipoEventoId INT PRIMARY KEY,
-    Nombre VARCHAR(30) NOT NULL UNIQUE,
-    Descripcion VARCHAR(100),
-    EsSancionable BIT DEFAULT 0,
-    Activo BIT DEFAULT 1
+-- =============================================
+-- TABLA PARA POSICIONES Y ESTAD√çSTICAS
+-- =============================================
+
+CREATE TABLE EstadisticasEquipos (
+    EstadisticaId INT PRIMARY KEY,
+    TorneoId INT NOT NULL,
+    EquipoId INT NOT NULL,
+    FaseId INT NOT NULL,
+    PartidosJugados INT DEFAULT 0,
+    PartidosGanados INT DEFAULT 0,
+    PartidosEmpatados INT DEFAULT 0,
+    PartidosPerdidos INT DEFAULT 0,
+    GolesFavor INT DEFAULT 0,
+    GolesContra INT DEFAULT 0,
+    DiferenciaGoles AS (GolesFavor - GolesContra),
+    Puntos INT DEFAULT 0,
+    Posicion INT,
+    FechaActualizacion DATETIME2(3) DEFAULT SYSDATETIME(),
+    CONSTRAINT FK_EstadisticasEquipos_Torneos FOREIGN KEY (TorneoId) REFERENCES Torneos(TorneoId),
+    CONSTRAINT FK_EstadisticasEquipos_Equipos FOREIGN KEY (EquipoId) REFERENCES Equipos(EquipoId),
+    CONSTRAINT FK_EstadisticasEquipos_Fases FOREIGN KEY (FaseId) REFERENCES FasesTorneo(FaseId),
+    CONSTRAINT UK_EstadisticasEquipos_Torneo_Equipo_Fase UNIQUE (TorneoId, EquipoId, FaseId)
 );
 
-CREATE TABLE TiposSanciones (
-    TipoSancionId INT PRIMARY KEY,
-    TipoEventoId INT NOT NULL,
-    Nombre VARCHAR(50) NOT NULL UNIQUE,
-    Descripcion VARCHAR(200),
-    Activo BIT DEFAULT 1,
-    CONSTRAINT FK_TiposSanciones_TiposEventos FOREIGN KEY (TipoEventoId) REFERENCES TiposEventos(TipoEventoId)
-);
+-- üî¥ LIMPIEZA DE DATOS (ORDEN CORRECTO)
 
-CREATE TABLE MontosSanciones (
-    MontoSancionId INT PRIMARY KEY,
-    TipoSancionId INT NOT NULL,
-    Monto DECIMAL(10,2) NOT NULL,
-    FechaVigenciaInicio DATE NOT NULL,
-    FechaVigenciaFin DATE,
-    Activo BIT DEFAULT 1,
-    CONSTRAINT FK_MontosSanciones_TiposSanciones FOREIGN KEY (TipoSancionId) REFERENCES TiposSanciones(TipoSancionId)
-);
+DELETE FROM SancionesAplicadas;
+DELETE FROM EventosPartido;
+DELETE FROM EstadisticasEquipos;
+DELETE FROM Encuentros;
+DELETE FROM Jornadas;
+DELETE FROM Jugadores;
+DELETE FROM ContactosEquipos;
+DELETE FROM Equipos;
+DELETE FROM Torneos;
+DELETE FROM MontosSanciones;
+DELETE FROM TiposSanciones;
+DELETE FROM TiposEventos;
+DELETE FROM Posiciones;
+DELETE FROM FasesTorneo;
+DELETE FROM CategoriasEtarias;
+DELETE FROM CategoriasGenero;
+DELETE FROM Estados;
 
--- Supongamos que en TiposEventos existen: 
--- 1 = Torneo, 2 = Partido, 3 = Entrenamiento
+select * from SancionesAplicadas
 
-INSERT INTO TiposSanciones (TipoSancionId, TipoEventoId, Nombre, Descripcion, Activo)
-VALUES
-(1, 1, 'Tarjeta Amarilla', 'Advertencia al jugador por conducta antideportiva', 1),
-(2, 1, 'Tarjeta Roja', 'ExpulsiÛn inmediata del jugador por conducta grave', 1),
-(3, 2, 'Protesta al ¡rbitro', 'SanciÛn por reclamos excesivos al ·rbitro', 1),
-(4, 3, 'Retraso en Juego', 'SanciÛn por demorar el reinicio del partido', 1),
-(5, 4, 'Conducta Violenta', 'SanciÛn por agresiÛn a un adversario o compaÒero', 1);
+-- Confirmaci√≥n
+SELECT '‚úÖ Limpieza completada en todas las tablas' AS Mensaje;
 
--- ==============================
--- Inserts en MontosSanciones
--- ==============================
-INSERT INTO MontosSanciones (MontoSancionId, TipoSancionId, Monto, FechaVigenciaInicio, FechaVigenciaFin, Activo)
-VALUES
-(1, 1, 5000.00, '2024-01-01', NULL, 1), -- Tarjeta Amarilla
-(2, 2, 15000.00, '2024-01-01', NULL, 1), -- Tarjeta Roja
-(3, 3, 8000.00, '2024-01-01', NULL, 1),  -- Protesta al ¡rbitro
-(4, 4, 6000.00, '2024-01-01', NULL, 1),  -- Retraso en Juego
-(5, 5, 20000.00, '2024-01-01', NULL, 1); -- Conducta Violenta
+select * from Usuarios
 
-INSERT INTO MontosSanciones (MontoSancionId, TipoSancionId, Monto, FechaVigenciaInicio, FechaVigenciaFin, Activo)
-VALUES
-(1, 1, 5000.00, '2025-01-01', NULL, 1), -- Falta acumulada
-(2, 2, 8000.00, '2025-01-01', NULL, 1), -- Mano intencionada
-(3, 3, 6000.00, '2025-01-01', NULL, 1), -- Retardo de juego
-(4, 4, 7000.00, '2025-01-01', NULL, 1), -- Juego brusco amarilla
-(5, 5, 6000.00, '2025-01-01', NULL, 1), -- Protesta
-(6, 6, 6000.00, '2025-01-01', NULL, 1), -- Conducta antideportiva
-(7, 7, 15000.00, '2025-01-01', NULL, 1), -- Roja directa
-(8, 8, 10000.00, '2025-01-01', NULL, 1); -- Roja por doble amarilla
+select * from Encuentros
 
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(1, 1, '10101001', 'Carlos MÈndez', '1991-03-15', 1, 1),
-(2, 1, '10101002', 'AndrÈs SolÌs', '1995-07-20', 2, 4),
-(3, 1, '10101003', 'JosÈ Rojas', '1997-11-02', 3, 8),
-(4, 1, '10101004', 'Luis Vargas', '1993-05-10', 4, 9),
-(5, 1, '10101005', 'David Herrera', '1999-09-28', 2, 5);
-
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(6, 2, '20202001', 'Javier Campos', '1992-04-11', 1, 1),
-(7, 2, '20202002', 'Esteban Mora', '1996-08-30', 2, 3),
-(8, 2, '20202003', 'Felipe GutiÈrrez', '1995-12-19', 3, 10),
-(9, 2, '20202004', 'Ricardo JimÈnez', '1998-06-25', 4, 11),
-(10, 2, '20202005', 'Mauricio Salazar', '2000-10-09', 2, 6);
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(11, 3, '30303001', 'Fernando Castillo', '1990-01-22', 1, 1),
-(12, 3, '30303002', 'Rafael ¡lvarez', '1994-03-17', 2, 2),
-(13, 3, '30303003', 'Iv·n RamÌrez', '1997-09-29', 3, 7),
-(14, 3, '30303004', '”scar Delgado', '1996-02-05', 4, 9),
-(15, 3, '30303005', 'Jonathan PÈrez', '1999-08-14', 2, 13);
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(16, 4, '40404001', 'Diego CalderÛn', '1990-05-01', 1, 1),
-(17, 4, '40404002', 'MartÌn Araya', '1999-09-18', 2, 6),
-(18, 4, '40404003', 'Pablo ChacÛn', '1998-12-24', 3, 13),
-(19, 4, '40404004', 'Rodrigo Quesada', '1994-02-11', 4, 18),
-(20, 4, '40404005', 'Sergio Mora', '1993-11-06', 2, 20);
-
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(21, 5, '50505001', 'Manuel Soto', '1992-07-30', 1, 1),
-(22, 5, '50505002', 'Kevin Rojas', '1998-11-03', 2, 4),
-(23, 5, '50505003', 'Adri·n JimÈnez', '1996-04-27', 3, 8),
-(24, 5, '50505004', 'Cristian Vargas', '1995-10-21', 4, 9),
-(25, 5, '50505005', 'Julio Fern·ndez', '2000-12-12', 2, 5);
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(26, 6, '60606001', 'Alejandro Solano', '1993-01-09', 1, 1),
-(27, 6, '60606002', 'Mario Gonz·lez', '1997-05-15', 2, 2),
-(28, 6, '60606003', 'Daniel Pineda', '1998-09-23', 3, 10),
-(29, 6, '60606004', 'HÈctor Castro', '1994-06-19', 4, 11),
-(30, 6, '60606005', 'Bryan LÛpez', '1999-03-28', 2, 6);
-
-INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador)
-VALUES
-(1, 1, '10101001', 'Carlos MÈndez', '1991-03-15', 1, 1),
-(2, 1, '10101002', 'AndrÈs SolÌs', '1995-07-20', 2, 4),
-(3, 1, '10101003', 'JosÈ Rojas', '1997-11-02', 3, 8),
-(4, 1, '10101004', 'Luis Vargas', '1993-05-10', 4, 9),
-(5, 1, '10101005', 'David Herrera', '1999-09-28', 2, 5);
-
-
--- Insertar tipos de eventos b·sicos
-INSERT INTO TiposEventos (TipoEventoId, Nombre, Descripcion, EsSancionable, Activo) VALUES
-(1, 'Gol', 'Gol anotado', 0, 1),
-(2, 'Tarjeta Amarilla', 'Tarjeta amarilla por falta', 1, 1),
-(3, 'Tarjeta Roja', 'Tarjeta roja por expulsiÛn', 1, 1),
-(4, 'Autogol', 'Gol en propia meta', 0, 1),
-(5, 'Falta', 'Falta cometida', 0, 1);
-
-select * from Jugadores
-select * from Estados
-delete from Estados
-
--- Estados para diferentes entidades
+-- =============================================
+-- 1. Insertar Estados
+-- =============================================
 INSERT INTO Estados (EstadoId, TipoEntidad, NombreEstado, Descripcion, Activo) VALUES
-(1, 'Torneo', 'PlanificaciÛn', 'Torneo en fase de planificaciÛn', 1),
-(2, 'Torneo', 'Activo', 'Torneo en curso', 1),
+(1, 'Torneo', 'Planificaci√≥n', 'Torneo en fase de planificaci√≥n', 1),
+(2, 'Torneo', 'En Curso', 'Torneo actualmente en desarrollo', 1),
 (3, 'Torneo', 'Finalizado', 'Torneo completado', 1),
 (4, 'Encuentro', 'Programado', 'Encuentro programado', 1),
 (5, 'Encuentro', 'En Curso', 'Encuentro en desarrollo', 1),
@@ -477,34 +333,56 @@ INSERT INTO Estados (EstadoId, TipoEntidad, NombreEstado, Descripcion, Activo) V
 (8, 'Jornada', 'En Curso', 'Jornada en desarrollo', 1),
 (9, 'Jornada', 'Finalizada', 'Jornada completada', 1);
 
--- CategorÌas Etarias
+-- =============================================
+-- 2. Categor√≠as Etarias
+-- =============================================
 INSERT INTO CategoriasEtarias (CategoriaEtariaId, Nombre, EdadMaxima, Descripcion, Activo) VALUES
-(1, 'Sub-15', 15, 'CategorÌa para menores de 15 aÒos', 1),
-(2, 'Sub-18', 18, 'CategorÌa para menores de 18 aÒos', 1),
-(3, 'Libre', 99, 'CategorÌa sin lÌmite de edad', 1);
+(1, 'Sub-15', 15, 'Categor√≠a para menores de 15 a√±os', 1),
+(2, 'Sub-18', 18, 'Categor√≠a para menores de 18 a√±os', 1),
+(3, 'Libre', 99, 'Categor√≠a sin l√≠mite de edad', 1);
 
--- CategorÌas de GÈnero
+-- =============================================
+-- 3. Categor√≠as de G√©nero
+-- =============================================
 INSERT INTO CategoriasGenero (CategoriaGeneroId, Nombre, Descripcion, Activo) VALUES
-(1, 'Masculino', 'CategorÌa masculina', 1),
-(2, 'Femenino', 'CategorÌa femenina', 1),
-(3, 'Mixto', 'CategorÌa mixta', 1);
+(1, 'Masculino', 'Categor√≠a masculina', 1),
+(2, 'Femenino', 'Categor√≠a femenina', 1),
+(3, 'Mixto', 'Categor√≠a mixta', 1);
 
--- Posiciones
+-- =============================================
+-- 4. Posiciones de Futbol Sala
+-- =============================================
 INSERT INTO Posiciones (PosicionId, Nombre, Descripcion, Activo) VALUES
-(1, 'Portero', 'Guardameta del equipo', 1),
-(2, 'Defensa', 'Jugador de defensa', 1),
-(3, 'Medio', 'Jugador de medio campo', 1),
-(4, 'Delantero', 'Jugador delantero', 1);
+(1, 'Portero', 'Jugador encargado de custodiar la porter√≠a', 1),
+(2, 'Cierre', 'Defensor central que inicia la salida del bal√≥n y protege la zona defensiva', 1),
+(3, 'Ala Izquierda', 'Jugador por banda izquierda que apoya en defensa y ataque', 1),
+(4, 'Ala Derecha', 'Jugador por banda derecha que apoya en defensa y ataque', 1),
+(5, 'P√≠vot', 'Jugador m√°s adelantado, recibe de espaldas y genera ocasiones de gol', 1);
 
--- Tipos de Eventos
+-- =============================================
+-- 5. Tipos de Eventos
+-- =============================================
 INSERT INTO TiposEventos (TipoEventoId, Nombre, Descripcion, EsSancionable, Activo) VALUES
 (1, 'Gol', 'Gol anotado', 0, 1),
 (2, 'Tarjeta Amarilla', 'Tarjeta amarilla', 1, 1),
 (3, 'Tarjeta Roja', 'Tarjeta roja', 1, 1),
-(4, 'Autogol', 'Gol en contra', 0, 1),
+(4, 'Autogol', 'Gol en propia meta', 0, 1),
 (5, 'Falta', 'Falta cometida', 0, 1);
 
--- Fases del Torneo
+-- =============================================
+-- 6. Tipos de Sanciones y Montos
+-- =============================================
+INSERT INTO TiposSanciones (TipoSancionId, TipoEventoId, Nombre, Descripcion, Activo) VALUES
+(1, 2, 'Multa Tarjeta Amarilla', 'Multa por tarjeta amarilla', 1),
+(2, 3, 'Multa Tarjeta Roja', 'Multa por tarjeta roja', 1);
+
+INSERT INTO MontosSanciones (MontoSancionId, TipoSancionId, Monto, FechaVigenciaInicio, Activo) VALUES
+(1, 1, 5000.00, '2025-01-01', 1),
+(2, 2, 15000.00, '2025-01-01', 1);
+
+-- =============================================
+-- 7. Fases del Torneo
+-- =============================================
 INSERT INTO FasesTorneo (FaseId, Nombre, Descripcion, Orden, Activo) VALUES
 (1, 'Regular', 'Todos contra todos', 1, 1),
 (2, 'Octavos', 'Octavos de final', 2, 1),
@@ -512,89 +390,73 @@ INSERT INTO FasesTorneo (FaseId, Nombre, Descripcion, Orden, Activo) VALUES
 (4, 'Semifinal', 'Semifinales', 4, 1),
 (5, 'Final', 'Final del torneo', 5, 1);
 
--- Tipos de Sanciones
-INSERT INTO TiposSanciones (TipoSancionId, TipoEventoId, Nombre, Descripcion, Activo) VALUES
-(1, 2, 'Multa Tarjeta Amarilla', 'Multa por tarjeta amarilla', 1),
-(2, 3, 'Multa Tarjeta Roja', 'Multa por tarjeta roja', 1);
+-- =============================================
+-- 9. Insertar Torneo
+-- =============================================
+INSERT INTO Torneos (TorneoId, Nombre, CategoriaEtariaId, CategoriaGeneroId, AnoRealizacion, EstadoId, UsuarioCreadorId, FechaInicio, FechaFin) VALUES
+(1, 'Torneo Futsal Costa Rica 2025', 3, 1, 2025, 1, 1, '2025-09-01', '2025-12-01');
 
--- Montos de Sanciones
-INSERT INTO MontosSanciones (MontoSancionId, TipoSancionId, Monto, FechaVigenciaInicio, Activo) VALUES
-(1, 1, 5000.00, '2025-01-01', 1),
-(2, 2, 15000.00, '2025-01-01', 1);
+-- =============================================
+-- 10. Insertar Equipos (5 equipos)
+-- =============================================
+INSERT INTO Equipos (EquipoId, TorneoId, Nombre, LugarOrigen) VALUES
+(1, 1, 'Leones del Norte', 'San Jos√©'),
+(2, 1, 'Tiburones del Pac√≠fico', 'Lim√≥n'),
+(3, 1, '√Åguilas del Valle', 'Alajuela'),
+(4, 1, 'Guerreros del Sur', 'Cartago'),
+(5, 1, 'Raptors de la Monta√±a', 'Heredia');
 
-delete from Estados
-delete from Torneos
-delete from Posiciones
-delete from TiposEventos
-delete from FasesTorneo
-delete from TiposSanciones
-DELETE FROM MontosSanciones
+-- =============================================
+-- 11. Insertar Jugadores (5 por equipo)
+-- =============================================
+-- Equipo 1
+INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador) VALUES
+(1, 1, '10101001', 'Carlos M√©ndez', '2003-03-15', 1, 1),
+(2, 1, '10101002', 'Andr√©s Sol√≠s', '2003-07-20', 2, 2),
+(3, 1, '10101003', 'Jos√© Rojas', '2003-11-02', 3, 3),
+(4, 1, '10101004', 'Luis Vargas', '2003-05-10', 4, 4),
+(5, 1, '10101005', 'David Herrera', '2003-09-28', 5, 5);
 
--- Verificar jugadores del equipo visitante
-SELECT j.JugadorId, j.NombreCompleto, j.NumeroJugador, p.Nombre as Posicion
-FROM Jugadores j
-LEFT JOIN Posiciones p ON j.PosicionId = p.PosicionId
-WHERE j.EquipoId = 5 AND j.Activo = 1
-ORDER BY j.NumeroJugador;
-SELECT 
-    e.EncuentroId,
-    e.EquipoCasaId,
-    e.EquipoVisitaId,
-    ec.Nombre as EquipoCasa,
-    ev.Nombre as EquipoVisita
-FROM Encuentros e
-INNER JOIN Equipos ec ON e.EquipoCasaId = ec.EquipoId
-INNER JOIN Equipos ev ON e.EquipoVisitaId = ev.EquipoId
-WHERE e.EncuentroId = 1;
+-- Equipo 2
+INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador) VALUES
+(6, 2, '20202001', 'Javier Campos', '2002-04-11', 1, 1),
+(7, 2, '20202002', 'Esteban Mora', '2002-08-30', 2, 2),
+(8, 2, '20202003', 'Felipe Guti√©rrez', '2002-12-19', 3, 3),
+(9, 2, '20202004', 'Ricardo Jim√©nez', '2002-06-25', 4, 4),
+(10, 2, '20202005', 'Mauricio Salazar', '2002-10-09', 5, 5);
 
-SELECT EstadoId, NombreEstado FROM Estados WHERE TipoEntidad = 'Encuentro' AND Activo = 1 ORDER BY EstadoId\
+-- Equipo 3
+INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador) VALUES
+(11, 3, '30303001', 'Fernando Castillo', '2001-01-22', 1, 1),
+(12, 3, '30303002', 'Rafael √Ålvarez', '2001-03-17', 2, 2),
+(13, 3, '30303003', 'Iv√°n Ram√≠rez', '2001-09-29', 3, 3),
+(14, 3, '30303004', '√ìscar Delgado', '2001-02-05', 4, 4),
+(15, 3, '30303005', 'Jonathan P√©rez', '2001-08-14', 5, 5);
 
-SELECT 
-                        j.JugadorId,
-                        j.NombreCompleto,
-                        j.NumeroJugador,
-                        p.Nombre as Posicion,
-                        ISNULL(goles.Total, 0) as Goles,
-                        ISNULL(amarillas.Total, 0) as TarjetasAmarillas,
-                        ISNULL(rojas.Total, 0) as TarjetasRojas
-                    FROM Jugadores j
-                    LEFT JOIN Posiciones p ON j.PosicionId = p.PosicionId
-                    LEFT JOIN (
-                        SELECT ep.JugadorId, COUNT(*) as Total
-                        FROM EventosPartido ep
-                        INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                        WHERE ep.EncuentroId = 1 AND te.Nombre = 'Gol'
-                        GROUP BY ep.JugadorId
-                    ) goles ON j.JugadorId = goles.JugadorId
-                    LEFT JOIN (
-                        SELECT ep.JugadorId, COUNT(*) as Total
-                        FROM EventosPartido ep
-                        INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                        WHERE ep.EncuentroId = 1 AND te.Nombre = 'Tarjeta Amarilla'
-                        GROUP BY ep.JugadorId
-                    ) amarillas ON j.JugadorId = amarillas.JugadorId
-                    LEFT JOIN (
-                        SELECT ep.JugadorId, COUNT(*) as Total
-                        FROM EventosPartido ep
-                        INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                        WHERE ep.EncuentroId = 1 AND te.Nombre = 'Tarjeta Roja'
-                        GROUP BY ep.JugadorId
-                    ) rojas ON j.JugadorId = rojas.JugadorId
-                    WHERE j.EquipoId = 1 AND j.Activo = 1
-                    ORDER BY j.NumeroJugador
+-- Equipo 4
+INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador) VALUES
+(16, 4, '40404001', 'Diego Calder√≥n', '2000-05-01', 1, 1),
+(17, 4, '40404002', 'Mart√≠n Araya', '2000-09-18', 2, 2),
+(18, 4, '40404003', 'Pablo Chac√≥n', '2000-12-24', 3, 3),
+(19, 4, '40404004', 'Rodrigo Quesada', '2000-02-11', 4, 4),
+(20, 4, '40404005', 'Sergio Mora', '2000-11-06', 5, 5);
 
-                    -- Actualizar jugadores que tengan NumeroJugador NULL
-UPDATE Jugadores 
-SET NumeroJugador = CASE 
-    WHEN NumeroJugador IS NULL THEN 
-        (SELECT ISNULL(MAX(NumeroJugador), 0) + 1 
-         FROM Jugadores j2 
-         WHERE j2.EquipoId = Jugadores.EquipoId 
-         AND j2.NumeroJugador IS NOT NULL)
-    ELSE NumeroJugador
-END
-WHERE NumeroJugador IS NULL;
+-- Equipo 5
+INSERT INTO Jugadores (JugadorId, EquipoId, Cedula, NombreCompleto, FechaNacimiento, PosicionId, NumeroJugador) VALUES
+(21, 5, '50505001', 'Manuel Soto', '2003-07-30', 1, 1),
+(22, 5, '50505002', 'Kevin Rojas', '2003-11-03', 2, 2),
+(23, 5, '50505003', 'Adri√°n Jim√©nez', '2003-04-27', 3, 3),
+(24, 5, '50505004', 'Cristian Vargas', '2003-10-21', 4, 4),
+(25, 5, '50505005', 'Julio Fern√°ndez', '2003-12-12', 5, 5);
 
-UPDATE Encuentros
-SET EstadoId = 4
-WHERE EstadoId = 1;
+INSERT INTO Usuarios (UsuarioId, NombreUsuario, Contrasena, NombreCompleto, Email, Rol, FechaCreacion, UltimoAcceso, Activo) VALUES
+-- Administrador Principal
+(1, 'admin', 'admin123', 'Administrador Principal', 'admin@futsalcr.com', 'Administrador', SYSDATETIME(), NULL, 1),
+-- Sub-Administrador
+(2, 'subadmin', 'sub123', 'Sub Administrador', 'subadmin@futsalcr.com', 'Sub-Administrador', SYSDATETIME(), NULL, 1),
+
+INSERT INTO Usuarios (UsuarioId, NombreUsuario, Contrasena, NombreCompleto, Email, Rol, FechaCreacion, UltimoAcceso, Activo) VALUES
+-- √Årbitros
+(3, 'jperez', 'pass123', 'Arbitro Juan P√©rez', 'juan.perez@futsalcr.com', 'Arbitro', SYSDATETIME(), NULL, 1),
+(4, 'mgomez', 'pass123', 'Arbitro Mar√≠a G√≥mez', 'maria.gomez@futsalcr.com', 'Arbitro', SYSDATETIME(), NULL, 1),
+(5, 'lsanchez', 'pass123', 'Arbitro Luis S√°nchez', 'luis.sanchez@futsalcr.com', 'Arbitro', SYSDATETIME(), NULL, 1);
