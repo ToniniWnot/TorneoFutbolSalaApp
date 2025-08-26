@@ -222,6 +222,8 @@ namespace TorneoFutSalApp.Estructuras
                 return true;
             }
         }
+
+        // Método para contar jugadores activos en un equipo
         public int ContarJugadoresActivos(int equipoId)
         {
             try

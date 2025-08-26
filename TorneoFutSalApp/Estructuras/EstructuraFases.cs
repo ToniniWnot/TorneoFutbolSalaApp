@@ -7,6 +7,7 @@ namespace TorneoFutSalApp.Estructuras
 {
     public class EstructuraFases
     {
+        // Listar fases activas como DataTable
         public DataTable ListarFasesSQL()
         {
             try
@@ -29,6 +30,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
+        // Obtener el ID de la fase regular
         public int ObtenerIdFaseRegularSQL()
         {
             try
@@ -54,6 +56,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
+        // Verifica si existe una fase regular activa
         public bool ExisteFaseRegularSQL()
         {
             try

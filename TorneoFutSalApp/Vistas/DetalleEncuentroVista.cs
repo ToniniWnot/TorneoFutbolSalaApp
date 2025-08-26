@@ -73,6 +73,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Metodo para cargar estados 
         private void CargarEstados()
         {
             try
@@ -100,15 +101,38 @@ namespace TorneoFutSalApp.Vistas
                 // Limpiar columnas existentes
                 dgv.Columns.Clear();
                 dgv.AutoGenerateColumns = false;
+                dgv.DataSource = null; // Limpiar primero el DataSource
 
-                // Crear columnas manualmente
+                // OCULTAR TODAS LAS COLUMNAS ID POSIBLES
                 dgv.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "JugadorId",
                     DataPropertyName = "JugadorId",
-                    Visible = false
+                    Visible = false // ID OCULTO
                 });
 
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "EquipoId",
+                    DataPropertyName = "EquipoId",
+                    Visible = false // ID OCULTO
+                });
+
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "PosicionId",
+                    DataPropertyName = "PosicionId",
+                    Visible = false // ID OCULTO
+                });
+
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "EncuentroId",
+                    DataPropertyName = "EncuentroId",
+                    Visible = false // ID OCULTO
+                });
+
+                // Configurar columnas visibles
                 dgv.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "NombreCompleto",
@@ -164,11 +188,13 @@ namespace TorneoFutSalApp.Vistas
                 // Asignar DataSource después de crear las columnas
                 dgv.DataSource = dataTable;
                 
-                System.Diagnostics.Debug.WriteLine($"Columnas manuales creadas para {dgv.Name}");
+                // DOBLE VERIFICACIÓN - Asegurar que todos los IDs estén ocultos
+                OcultarTodasLasColumnasId(dgv);
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error creando columnas manuales: {ex.Message}");
+                MessageBox.Show($"Error creando columnas de jugadores: {ex.Message}", "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -179,15 +205,45 @@ namespace TorneoFutSalApp.Vistas
                 // Limpiar columnas existentes
                 dgv.Columns.Clear();
                 dgv.AutoGenerateColumns = false;
+                dgv.DataSource = null;
 
-                // Crear columnas manualmente para eventos
+                // OCULTAR TODAS LAS COLUMNAS ID POSIBLES
                 dgv.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "EventoId",
                     DataPropertyName = "EventoId",
-                    Visible = false
+                    Visible = false // ID OCULTO
                 });
 
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "JugadorId",
+                    DataPropertyName = "JugadorId",
+                    Visible = false // ID OCULTO
+                });
+
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "EncuentroId",
+                    DataPropertyName = "EncuentroId",
+                    Visible = false // ID OCULTO
+                });
+
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "TipoEventoId",
+                    DataPropertyName = "TipoEventoId",
+                    Visible = false // ID OCULTO
+                });
+
+                dgv.Columns.Add(new DataGridViewTextBoxColumn
+                {
+                    Name = "UsuarioRegistroId",
+                    DataPropertyName = "UsuarioRegistroId",
+                    Visible = false // ID OCULTO
+                });
+
+                // Configurar columnas visibles
                 dgv.Columns.Add(new DataGridViewTextBoxColumn
                 {
                     Name = "Minuto",
@@ -234,17 +290,68 @@ namespace TorneoFutSalApp.Vistas
                 {
                     Name = "FechaRegistro",
                     DataPropertyName = "FechaRegistro",
-                    Visible = false
+                    Visible = false // FECHA REGISTRO OCULTA
                 });
 
                 // Asignar DataSource después de crear las columnas
                 dgv.DataSource = dataTable;
-                
-                System.Diagnostics.Debug.WriteLine($"Columnas de eventos creadas para {dgv.Name}");
+        
+                // DOBLE VERIFICACIÓN - Asegurar que todos los IDs estén ocultos
+                OcultarTodasLasColumnasId(dgv);
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error creando columnas de eventos: {ex.Message}");
+                MessageBox.Show($"Error creando columnas de eventos: {ex.Message}", "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        // Método ocultar todas las columnas ID en DetalleEncuentroVista
+        private void OcultarTodasLasColumnasId(DataGridView dgv)
+        {
+            try
+            {
+                // Lista completa de posibles nombres de columnas ID que deben estar ocultas
+                string[] columnasId = {
+                    "Id", "EquipoId", "JugadorId", "TorneoId", "SancionId", 
+                    "TipoSancionId", "EventoId", "EncuentroId", "JornadaId",
+                    "UsuarioId", "ArbitroId", "EstadisticaId", "FaseId",
+                    "CategoriaEtariaId", "CategoriaGeneroId", "PosicionId",
+                    "EstadoId", "TipoEventoId", "MontoSancionId", "ContactoId",
+                    "UsuarioRegistroId", "EquipoCasaId", "EquipoVisitaId"
+                };
+
+                foreach (string nombreColumna in columnasId)
+                {
+                    if (dgv.Columns.Contains(nombreColumna))
+                    {
+                        dgv.Columns[nombreColumna].Visible = false;
+                    }
+                }
+
+                // También ocultar cualquier columna que termine en "Id"
+                foreach (DataGridViewColumn columna in dgv.Columns)
+                {
+                    if (columna.Name.EndsWith("Id", StringComparison.OrdinalIgnoreCase) && columna.Visible)
+                    {
+                        columna.Visible = false;
+                    }
+                }
+
+                // También ocultar fechas de registro por defecto
+                string[] columnasFechaRegistro = { "FechaRegistro", "FechaCreacion", "FechaActualizacion" };
+                foreach (string nombreColumna in columnasFechaRegistro)
+                {
+                    if (dgv.Columns.Contains(nombreColumna))
+                    {
+                        dgv.Columns[nombreColumna].Visible = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Error al ocultar columnas ID: {ex.Message}", "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -287,6 +394,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Método Load actualizado con limpieza de columnas ID
         private void DetalleEncuentroVista_Load(object sender, EventArgs e)
         {
             // Aplicar estilos visuales
@@ -298,6 +406,11 @@ namespace TorneoFutSalApp.Vistas
             ConfigurarEstilosDataGridView(dgvJugadoresLocales);
             ConfigurarEstilosDataGridView(dgvJugadoresVisitantes);
             ConfigurarEstilosDataGridView(dgvEventos);
+
+            // Asegurar que todas las columnas ID estén ocultas al cargar
+            OcultarTodasLasColumnasId(dgvJugadoresLocales);
+            OcultarTodasLasColumnasId(dgvJugadoresVisitantes);
+            OcultarTodasLasColumnasId(dgvEventos);
 
             ActualizarEstadoBotones();
         }
@@ -450,14 +563,7 @@ namespace TorneoFutSalApp.Vistas
                     // Actualizar el encuentro
                     encuentroActual.GolesEquipoCasa = golesCasa;
                     encuentroActual.GolesEquipoVisita = golesVisita;
-                    
-                    System.Diagnostics.Debug.WriteLine($"=== ACTUALIZANDO MARCADOR ===");
-                    System.Diagnostics.Debug.WriteLine($"Goles Casa: {golesCasa}, Goles Visita: {golesVisita}");
-                    
-                    // Buscar TODOS los controles NumericUpDown y listarlos
-                    System.Diagnostics.Debug.WriteLine("=== CONTROLES NUMERICUPDOWN ENCONTRADOS ===");
-                    BuscarControlesNumericUpDown(this);
-                    
+
                     // Actualizar los controles NumericUpDown del marcador
                     bool casaActualizado = false;
                     bool visitaActualizado = false;
@@ -470,7 +576,7 @@ namespace TorneoFutSalApp.Vistas
                         if (control is NumericUpDown nudCasa)
                         {
                             nudCasa.Value = golesCasa;
-                            System.Diagnostics.Debug.WriteLine($"✓ Marcador equipo casa actualizado en {nombre}: {golesCasa}");
+                            // ELIMINAR LÍNEA DE DEBUG
                             casaActualizado = true;
                             break;
                         }
@@ -484,23 +590,13 @@ namespace TorneoFutSalApp.Vistas
                         if (control is NumericUpDown nudVisita)
                         {
                             nudVisita.Value = golesVisita;
-                            System.Diagnostics.Debug.WriteLine($"✓ Marcador equipo visita actualizado en {nombre}: {golesVisita}");
+                            // ELIMINAR LÍNEA DE DEBUG
                             visitaActualizado = true;
                             break;
                         }
                     }
-                    
-                    if (!casaActualizado)
-                    {
-                        System.Diagnostics.Debug.WriteLine("❌ Control de marcador equipo casa NO encontrado");
-                    }
-                    
-                    if (!visitaActualizado)
-                    {
-                        System.Diagnostics.Debug.WriteLine("❌ Control de marcador equipo visita NO encontrado");
-                    }
-                    
-                    // Opcional: También actualizar una etiqueta de marcador si existe
+                   
+                    // También actualizar una etiqueta de marcador si existe
                     string[] nombresEtiqueta = { "lblMarcador", "lblResultado", "lblScore" };
                     foreach (string nombre in nombresEtiqueta)
                     {
@@ -508,7 +604,7 @@ namespace TorneoFutSalApp.Vistas
                         if (control is Label lblMarcador)
                         {
                             lblMarcador.Text = $"{golesCasa} - {golesVisita}";
-                            System.Diagnostics.Debug.WriteLine($"✓ Etiqueta marcador actualizada en {nombre}: {golesCasa} - {golesVisita}");
+                            // ELIMINAR LÍNEA DE DEBUG
                             break;
                         }
                     }
@@ -516,7 +612,8 @@ namespace TorneoFutSalApp.Vistas
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al actualizar goles: {ex.Message}");
+                MessageBox.Show($"Error al actualizar goles del encuentro: {ex.Message}", "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -527,7 +624,7 @@ namespace TorneoFutSalApp.Vistas
             {
                 if (control is NumericUpDown nud)
                 {
-                    System.Diagnostics.Debug.WriteLine($"{indent}NumericUpDown encontrado: {nud.Name} (Value: {nud.Value})");
+                    // ELIMINAR LÍNEA DE DEBUG
                 }
                 
                 // Buscar recursivamente en contenedores
@@ -535,17 +632,22 @@ namespace TorneoFutSalApp.Vistas
                 {
                     if (control is Panel || control is GroupBox || control is TabPage)
                     {
-                        System.Diagnostics.Debug.WriteLine($"{indent}Buscando en contenedor: {control.GetType().Name} - {control.Name}");
+                        // ELIMINAR LÍNEA DE DEBUG
                     }
                     BuscarControlesNumericUpDown(control, indent + "  ");
                 }
             }
         }
 
+        // MEJORAR el método btnGuardar_Click para mejor manejo de errores
+
         private void btnGuardar_Click(object sender, EventArgs e)
         {
             try
             {
+                // Obtener estado anterior del encuentro
+                int estadoAnterior = encuentroActual.EstadoId;
+
                 // Actualizar fecha/hora del encuentro
                 encuentroActual.FechaHora = dtpFechaHoraEncuentro.Value;
 
@@ -558,6 +660,26 @@ namespace TorneoFutSalApp.Vistas
                 // Guardar cambios del encuentro
                 if (ControladorEncuentros.ActualizarEncuentro(encuentroActual))
                 {
+                    System.Diagnostics.Debug.WriteLine($"✅ Encuentro {encuentroActual.EncuentroId} actualizado correctamente");
+
+                    // Si el encuentro se marcó como finalizado, actualizar estadísticas
+                    bool esFinalizacion = EstadoEsFinalizacion(estadoAnterior, encuentroActual.EstadoId);
+
+                    if (esFinalizacion)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"🏆 Encuentro finalizado, actualizando estadísticas...");
+                        bool estadisticasOk = ControladorEstadisticas.ActualizarEstadisticasEncuentro(encuentroActual.EncuentroId);
+
+                        if (estadisticasOk)
+                        {
+                            System.Diagnostics.Debug.WriteLine("📊 Estadísticas actualizadas correctamente");
+                        }
+                        else
+                        {
+                            System.Diagnostics.Debug.WriteLine("⚠️ Problemas al actualizar estadísticas");
+                        }
+                    }
+
                     // Verificar y actualizar el estado del torneo si es necesario
                     ActualizarEstadoTorneo();
 
@@ -575,7 +697,17 @@ namespace TorneoFutSalApp.Vistas
             {
                 MessageBox.Show($"Error al guardar: {ex.Message}", "Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Error);
+                System.Diagnostics.Debug.WriteLine($"❌ Error completo en btnGuardar_Click: {ex}");
             }
+        }
+
+        // MÉTODO HELPER: Determinar si el cambio de estado es una finalización
+        private bool EstadoEsFinalizacion(int estadoAnterior, int estadoNuevo)
+        {
+            // Verificar si el estado cambió a "Finalizado"
+            // Puedes ajustar esto según los IDs de estado en tu base de datos
+            return estadoAnterior != estadoNuevo &&
+                   (estadoNuevo == 3 || estadoNuevo == 6); // Asumiendo que 3 o 6 = Finalizado
         }
 
         private void ActualizarEstadoTorneo()
@@ -601,8 +733,6 @@ namespace TorneoFutSalApp.Vistas
                         int encuentrosFinalizados = Convert.ToInt32(row["EncuentrosFinalizados"]);
                         int encuentrosProgramados = Convert.ToInt32(row["EncuentrosProgramados"]);
 
-                        System.Diagnostics.Debug.WriteLine($"=== ESTADÍSTICAS TORNEO {torneoId} ===");
-                        System.Diagnostics.Debug.WriteLine($"Total: {totalEncuentros}, En Curso: {encuentrosEnCurso}, Finalizados: {encuentrosFinalizados}, Programados: {encuentrosProgramados}");
 
                         int nuevoEstadoTorneo = 0;
                         string razonCambio = "";
@@ -631,27 +761,14 @@ namespace TorneoFutSalApp.Vistas
                         if (nuevoEstadoTorneo > 0 && nuevoEstadoTorneo != torneoActual)
                         {
                             bool actualizado = ControladorEncuentros.ActualizarEstadoTorneo(torneoId, nuevoEstadoTorneo);
-
-                            if (actualizado)
-                            {
-                                System.Diagnostics.Debug.WriteLine($"✓ Estado del torneo actualizado de {torneoActual} a {nuevoEstadoTorneo}: {razonCambio}");
-                            }
-                            else
-                            {
-                                System.Diagnostics.Debug.WriteLine($"❌ Error actualizando estado del torneo");
-                            }
-                        }
-                        else
-                        {
-                            System.Diagnostics.Debug.WriteLine($"ℹ Estado del torneo se mantiene en {torneoActual}");
                         }
                     }
                 }
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error actualizando estado del torneo: {ex.Message}");
-                // No mostrar error al usuario, solo registrar en debug
+                MessageBox.Show($"Error al actualizar estado del torneo: {ex.Message}", "Error",
+                               MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

@@ -293,7 +293,7 @@
   <data name="btnEliminarJornadas.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJ0AAAAjCAYAAACO5gjTAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EQAACxEBf2RfkQAAGV9JREFUeF6lnHuQltV9x/ffCPu+D7vALuy+L3cR2OW6F8yiVRRU1olc4gVmUnY1
+        EAAACxABrSO9dQAAGV9JREFUeF6lnHuQltV9x/ffCPu+D7vALuy+L3cR2OW6F8yiVRRU1olc4gVmUnY1
         Me40AiZOi0ZQmwZM1VHjgGgSTYw7kU4j6jCaSROdaKRWndjgNe1EJGraTNIYURTbzDmd3/13zvNu/aPP
         zG/Oec553ndX/fj93c6zTU0NrmL6GUWl3r+1Oq3vQLXef6RS749gVRhr/SG7xzlarS84g3u0at3mbMl+
         pbM3VDp7QqWzl+e9sVqDOazhOoxyL3veQhXHZaHSsUzmUcZKBxru0TrcLw000pwtVjuW0v3UJXoPz+FI
@@ -407,7 +407,7 @@
   <data name="btnGenerarJornadas.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAAJ0AAAAjCAYAAACO5gjTAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAL
-        EQAACxEBf2RfkQAAGmdJREFUeF6FnHmQ1dWVx/vfCP3eY4fufq9BZGtet02vqC2KLGq3lUEgcbRqIm4V
+        EAAACxABrSO9dQAAGmdJREFUeF6FnHmQ1dWVx/vfCP3eY4fufq9BZGtet02vqC2KLGq3lUEgcbRqIm4V
         2lIgU2PECOKkMqIi4yQ1oODERBY3JmKIMTpuY0Am6EycKIo7gsu4o6hTRPGeqbPec3/v9eRVnbr3d++v
         3+umP3zPdn9dU1PlVRh7aiFX6l6ab+zani9178+VugEtj2OxO2SuaU5W7ArO8JosX4pzsWQ/19AZcg0d
         IdfQKfNOyBdxjmu0jqNe6563kKexPeTq23UOOubqyWiP1/G6LfDIczHI17fxdd00u8b7aOQ9Gae5cRqN

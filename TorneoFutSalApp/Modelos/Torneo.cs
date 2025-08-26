@@ -28,6 +28,7 @@ namespace TorneoFutSalApp.Modelos
             this.fechaCreacion = DateTime.Now;
         }
 
+        // Constructor con parámetros
         public Torneo(int torneoId, string nombre, int categoriaEtariaId, int categoriaGeneroId,
                      int anoRealizacion, DateTime? fechaInicio, DateTime? fechaFin,
                      int estadoId, int usuarioCreadorId, DateTime fechaCreacion, bool activo)

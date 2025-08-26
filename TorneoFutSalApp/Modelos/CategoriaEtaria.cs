@@ -8,6 +8,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class CategoriaEtaria
     {
+        // Atributos / Propiedades
         public int CategoriaEtariaId { get; set; }
         public string Nombre { get; set; }
         public int EdadMaxima { get; set; }

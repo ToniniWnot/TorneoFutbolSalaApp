@@ -39,24 +39,24 @@
             lblFiltrarPorAno = new Label();
             lblTituloVista = new Label();
             pnlTablaDatos = new Panel();
+            dgvTorneos = new DataGridView();
             pnlBotones = new Panel();
             btnEliminarJornadas = new PictureBox();
             btnGenerarJornadas = new PictureBox();
             btnEliminar = new PictureBox();
             btnEditarTorneo = new PictureBox();
             btnNuevoTorneo = new PictureBox();
-            dgvTorneos = new DataGridView();
             pnlInformacionVista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)btnRefrescar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnAplicarFiltros).BeginInit();
             pnlTablaDatos.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvTorneos).BeginInit();
             pnlBotones.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)btnEliminarJornadas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnGenerarJornadas).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnEliminar).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnEditarTorneo).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnNuevoTorneo).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)dgvTorneos).BeginInit();
             SuspendLayout();
             // 
             // pnlInformacionVista
@@ -168,6 +168,36 @@
             pnlTablaDatos.Size = new Size(740, 355);
             pnlTablaDatos.TabIndex = 4;
             // 
+            // dgvTorneos
+            // 
+            dgvTorneos.AllowUserToAddRows = false;
+            dgvTorneos.AllowUserToDeleteRows = false;
+            dgvTorneos.AllowUserToResizeColumns = false;
+            dgvTorneos.AllowUserToResizeRows = false;
+            dgvTorneos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvTorneos.BackgroundColor = Color.FromArgb(15, 23, 42);
+            dgvTorneos.BorderStyle = BorderStyle.None;
+            dgvTorneos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvTorneos.EnableHeadersVisualStyles = false;
+            dgvTorneos.GridColor = Color.FromArgb(29, 41, 61);
+            dgvTorneos.Location = new Point(19, 24);
+            dgvTorneos.MultiSelect = false;
+            dgvTorneos.Name = "dgvTorneos";
+            dgvTorneos.ReadOnly = true;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(29, 41, 61);
+            dataGridViewCellStyle1.Font = new Font("Inter", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.FromArgb(230, 230, 230);
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvTorneos.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dgvTorneos.RowHeadersVisible = false;
+            dgvTorneos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvTorneos.Size = new Size(696, 308);
+            dgvTorneos.TabIndex = 4;
+            dgvTorneos.SelectionChanged += dgvTorneos_SelectionChanged;
+            // 
             // pnlBotones
             // 
             pnlBotones.BackColor = Color.FromArgb(30, 41, 59);
@@ -246,36 +276,6 @@
             btnNuevoTorneo.TabStop = false;
             btnNuevoTorneo.Click += btnNuevoTorneo_Click;
             // 
-            // dgvTorneos
-            // 
-            dgvTorneos.AllowUserToAddRows = false;
-            dgvTorneos.AllowUserToDeleteRows = false;
-            dgvTorneos.AllowUserToResizeColumns = false;
-            dgvTorneos.AllowUserToResizeRows = false;
-            dgvTorneos.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-            dgvTorneos.BackgroundColor = Color.FromArgb(15, 23, 42);
-            dgvTorneos.BorderStyle = BorderStyle.None;
-            dgvTorneos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTorneos.EnableHeadersVisualStyles = false;
-            dgvTorneos.GridColor = Color.FromArgb(29, 41, 61);
-            dgvTorneos.Location = new Point(19, 24);
-            dgvTorneos.MultiSelect = false;
-            dgvTorneos.Name = "dgvTorneos";
-            dgvTorneos.ReadOnly = true;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FromArgb(29, 41, 61);
-            dataGridViewCellStyle1.Font = new Font("Inter", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = Color.FromArgb(230, 230, 230);
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dgvTorneos.RowHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dgvTorneos.RowHeadersVisible = false;
-            dgvTorneos.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvTorneos.Size = new Size(696, 308);
-            dgvTorneos.TabIndex = 4;
-            dgvTorneos.SelectionChanged += dgvTorneos_SelectionChanged;
-            // 
             // GestionTorneosVista
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -292,13 +292,13 @@
             ((System.ComponentModel.ISupportInitialize)btnRefrescar).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnAplicarFiltros).EndInit();
             pnlTablaDatos.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dgvTorneos).EndInit();
             pnlBotones.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)btnEliminarJornadas).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnGenerarJornadas).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnEliminar).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnEditarTorneo).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnNuevoTorneo).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dgvTorneos).EndInit();
             ResumeLayout(false);
         }
 

@@ -211,11 +211,12 @@
             lblNombreEquipoCasa.AutoSize = true;
             lblNombreEquipoCasa.Font = new Font("Inter", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNombreEquipoCasa.ForeColor = Color.White;
-            lblNombreEquipoCasa.Location = new Point(88, 60);
+            lblNombreEquipoCasa.Location = new Point(40, 61);
             lblNombreEquipoCasa.Name = "lblNombreEquipoCasa";
             lblNombreEquipoCasa.Size = new Size(69, 22);
             lblNombreEquipoCasa.TabIndex = 4;
             lblNombreEquipoCasa.Text = "Equipo1:";
+            lblNombreEquipoCasa.TextAlign = ContentAlignment.TopRight;
             // 
             // lblTitulo
             // 

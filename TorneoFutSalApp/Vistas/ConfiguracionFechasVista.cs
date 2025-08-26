@@ -20,31 +20,22 @@ namespace TorneoFutSalApp.Vistas
 
         private void EstablecerValoresPorDefecto(DateTime fechaInicioTorneo)
         {
-            // DEPURACIÓN
-            System.Diagnostics.Debug.WriteLine($"=== EstablecerValoresPorDefecto ===");
-            System.Diagnostics.Debug.WriteLine($"fechaInicioTorneo recibida: {fechaInicioTorneo}");
-            System.Diagnostics.Debug.WriteLine($"fechaInicioTorneo tipo: {fechaInicioTorneo.GetType()}");
 
             // Establecer fecha de inicio
             if (fechaInicioTorneo > DateTime.Today)
             {
                 dtpFechaInicio.Value = fechaInicioTorneo.Date; // Solo la fecha
-                System.Diagnostics.Debug.WriteLine($"Usando fecha del torneo: {fechaInicioTorneo.Date}");
             }
             else
             {
                 // Si la fecha del torneo ya pasó o no está definida, usar la próxima semana
                 DateTime proximaSemana = DateTime.Today.AddDays(7);
                 dtpFechaInicio.Value = proximaSemana;
-                System.Diagnostics.Debug.WriteLine($"Usando próxima semana: {proximaSemana}");
             }
 
             // Hora por defecto: 3:00 PM
             DateTime horaDefecto = DateTime.Today.AddHours(15);
             dtpHoraInicio.Value = horaDefecto;
-
-            System.Diagnostics.Debug.WriteLine($"dtpFechaInicio.Value: {dtpFechaInicio.Value}");
-            System.Diagnostics.Debug.WriteLine($"dtpHoraInicio.Value: {dtpHoraInicio.Value}");
 
             // Días entre jornadas: 7 (una semana)
             numDiasEntreJornadas.Value = 7;
@@ -68,13 +59,6 @@ namespace TorneoFutSalApp.Vistas
             HoraInicio = dtpHoraInicio.Value.TimeOfDay; // Solo la hora como TimeSpan
             DiasEntreJornadas = (int)numDiasEntreJornadas.Value;
             MinutosEntreEncuentros = (int)numMinutosEntreEncuentros.Value;
-
-            // DEPURACIÓN COMPLETA
-            System.Diagnostics.Debug.WriteLine($"=== VALORES FINALES ConfiguracionFechasVista ===");
-            System.Diagnostics.Debug.WriteLine($"FechaInicio: {FechaInicio} (tipo: {FechaInicio.GetType()})");
-            System.Diagnostics.Debug.WriteLine($"HoraInicio: {HoraInicio} (tipo: {HoraInicio.GetType()})");
-            System.Diagnostics.Debug.WriteLine($"DiasEntreJornadas: {DiasEntreJornadas}");
-            System.Diagnostics.Debug.WriteLine($"MinutosEntreEncuentros: {MinutosEntreEncuentros}");
 
             DialogResult = DialogResult.OK;
             Close();

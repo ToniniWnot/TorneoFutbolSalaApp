@@ -4,6 +4,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class EventoPartido
     {
+        // Atributos
         public int EventoId { get; set; }
         public int EncuentroId { get; set; }
         public int JugadorId { get; set; }
@@ -13,12 +14,14 @@ namespace TorneoFutSalApp.Modelos
         public DateTime FechaRegistro { get; set; }
         public int UsuarioRegistroId { get; set; }
 
+        // Constructor vacío
         public EventoPartido()
         {
             FechaRegistro = DateTime.Now;
             Descripcion = "";
         }
 
+        // Constructor con parámetros
         public EventoPartido(int eventoId, int encuentroId, int jugadorId, int tipoEventoId, 
                            int minuto, string descripcion, int usuarioRegistroId)
         {

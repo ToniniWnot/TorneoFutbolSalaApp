@@ -8,6 +8,8 @@ namespace TorneoFutSalApp.Modelos
 {
     public class FaseTorneo
     {
+
+        // Atributos
         public int FaseId { get; set; }
         public string Nombre { get; set; }
         public string Descripcion { get; set; }

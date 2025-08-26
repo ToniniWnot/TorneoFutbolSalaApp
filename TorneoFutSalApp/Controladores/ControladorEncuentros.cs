@@ -19,7 +19,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al listar encuentros del árbitro: {ex.Message}", "Error",
+                MessageBox.Show("Error al listar encuentros del árbitro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
@@ -34,7 +34,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al listar estados de encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al listar estados de encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
@@ -49,7 +49,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al obtener encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al obtener encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
@@ -64,7 +64,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al actualizar encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al actualizar encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
@@ -79,7 +79,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al verificar permisos del encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al verificar permisos del encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
@@ -94,7 +94,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al obtener información extendida del encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al obtener información extendida del encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
@@ -110,7 +110,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al validar permisos del árbitro: {ex.Message}", "Error",
+                MessageBox.Show("Error al validar permisos del árbitro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
@@ -131,7 +131,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Error al cambiar estado del encuentro: {ex.Message}", "Error",
+                MessageBox.Show("Error al cambiar estado del encuentro: " + ex.Message, "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
@@ -147,7 +147,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al obtener torneo por encuentro: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine("Error al obtener torneo por encuentro: " + ex.Message);
                 return 0;
             }
         }
@@ -160,7 +160,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al obtener estadísticas de encuentros: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine("Error al obtener estadísticas de encuentros: " + ex.Message);
                 return null;
             }
         }
@@ -173,7 +173,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al actualizar estado del torneo: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine("Error al actualizar estado del torneo: " + ex.Message);
                 return false;
             }
         }
@@ -188,7 +188,7 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al obtener estado del torneo: {ex.Message}");
+                System.Diagnostics.Debug.WriteLine("Error al obtener estado del torneo: " + ex.Message);
                 return 0;
             }
         }

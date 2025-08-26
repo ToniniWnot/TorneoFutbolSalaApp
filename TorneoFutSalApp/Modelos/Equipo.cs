@@ -23,6 +23,7 @@ namespace TorneoFutSalApp.Modelos
             this.activo = true;
         }
 
+        // Constructor con parámetros
         public Equipo(int equipoId, int torneoId, string nombre,
                      string lugarOrigen, DateTime fechaInscripcion, bool activo)
         {

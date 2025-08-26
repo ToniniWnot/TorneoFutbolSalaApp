@@ -8,7 +8,7 @@ namespace TorneoFutSalApp.Estructuras
 {
     public class EstructuraTorneos
     {
-        // CORREGIDO: Query actualizada para usar EstadoId con JOIN a Estados
+        // Metodo para listar torneos con JOINs para obtener nombres de categorías y estados
         public DataTable ListarTorneosSQL()
         {
             try
@@ -44,7 +44,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // CORREGIDO: Buscar torneo con EstadoId
+        // Buscar torneo con EstadoId
         public Torneo BuscarTorneoSQL(int id)
         {
             Torneo torneo = null;
@@ -66,7 +66,7 @@ namespace TorneoFutSalApp.Estructuras
                         Convert.ToInt32(reader["AnoRealizacion"]),
                         reader["FechaInicio"] != DBNull.Value ? Convert.ToDateTime(reader["FechaInicio"]) : (DateTime?)null,
                         reader["FechaFin"] != DBNull.Value ? Convert.ToDateTime(reader["FechaFin"]) : (DateTime?)null,
-                        Convert.ToInt32(reader["EstadoId"]), // CORREGIDO: Usar EstadoId
+                        Convert.ToInt32(reader["EstadoId"]), // Usar EstadoId
                         Convert.ToInt32(reader["UsuarioCreadorId"]),
                         Convert.ToDateTime(reader["FechaCreacion"]),
                         Convert.ToBoolean(reader["Activo"])
@@ -81,7 +81,7 @@ namespace TorneoFutSalApp.Estructuras
             return torneo;
         }
 
-        // CORREGIDO: Método de guardado con EstadoId y manejo de comillas
+        // Método de guardado con EstadoId y manejo de comillas
         public bool GuardarTorneoSQL(Torneo torneo)
         {
             string sql;
@@ -128,7 +128,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // Método para eliminar torneo (este ya estaba bien)
+        // Método para eliminar torneo 
         public bool EliminarTorneoSQL(int id)
         {
             string sql = "UPDATE Torneos SET Activo = 0 WHERE TorneoId = " + id;
@@ -148,7 +148,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // Método para obtener el siguiente ID de torneo (este ya estaba bien)
+        // Método para obtener el siguiente ID de torneo 
         public int SiguienteIdTorneo()
         {
             int numero = 1;

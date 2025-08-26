@@ -8,6 +8,8 @@ namespace TorneoFutSalApp.Modelos
 {
     public class Sancion
     {
+        // Atributos / Propiedades
+
         public string Cedula { get; set; }
         public string NombreJugador { get; set; }
         public string NombreEquipo { get; set; }

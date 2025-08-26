@@ -30,7 +30,7 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // Nuevo método para listar posiciones como List<Posicion>
+        // Método para listar posiciones como List<Posicion>
         public List<Posicion> ListarPosicionesComoModelo()
         {
             List<Posicion> posiciones = new List<Posicion>();
@@ -71,7 +71,7 @@ namespace TorneoFutSalApp.Estructuras
             try
             {
                 ConexionBD conexion = new ConexionBD();
-                string sql = $"SELECT PosicionId, Nombre, Descripcion, Activo FROM Posiciones WHERE PosicionId = {posicionId}";
+                string sql = "SELECT PosicionId, Nombre, Descripcion, Activo FROM Posiciones WHERE PosicionId = " + posicionId;
 
                 using (SqlCommand comando = new SqlCommand(sql, conexion.Conectar()))
                 {

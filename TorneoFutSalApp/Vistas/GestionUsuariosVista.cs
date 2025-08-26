@@ -17,7 +17,7 @@ namespace TorneoFutSalApp.Vistas
     {
         private DataTable usuariosTable;
         private Usuario usuarioSeleccionado = null;
-        private bool esNuevoUsuario = false; // Cambiamos modoEdicion por esNuevoUsuario
+        private bool esNuevoUsuario = false; 
 
         public GestionUsuariosVista()
         {
@@ -361,6 +361,7 @@ namespace TorneoFutSalApp.Vistas
             RefrescarVista();
         }
 
+        // Evento de la tabla al seleccionar un usuario
         private void dgvUsuarios_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)

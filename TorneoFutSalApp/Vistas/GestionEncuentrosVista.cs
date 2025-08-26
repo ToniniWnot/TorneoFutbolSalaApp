@@ -442,7 +442,7 @@ namespace TorneoFutSalApp.Vistas
                 ConfigurarColumnasDataGridView();
                 ActualizarEstadoBotones();
 
-                // REMOVIDO: El MessageBox informativo sobre filtros aplicados
+                // El MessageBox informativo sobre filtros aplicados
             }
             catch (Exception ex)
             {

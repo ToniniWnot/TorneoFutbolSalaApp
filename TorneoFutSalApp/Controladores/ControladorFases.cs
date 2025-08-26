@@ -11,6 +11,7 @@ namespace TorneoFutSalApp.Controladores
     {
         private static readonly EstructuraFases estructuraFases = new EstructuraFases();
 
+        // Método para listar fases
         public static DataTable ListarFasesTorneo()
         {
             try
@@ -25,6 +26,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para obtener el ID de la fase regular
         public static int ObtenerIdFaseRegular()
         {
             try
@@ -39,6 +41,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para verificar si existe una fase regular
         public static bool ExisteFaseRegular()
         {
             try

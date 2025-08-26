@@ -107,13 +107,11 @@ namespace TorneoFutSalApp.Estructuras
                 int resultado = comando.ExecuteNonQuery();
                 conexion.Desconectar();
 
-                System.Diagnostics.Debug.WriteLine($"Filas afectadas: {resultado}");
                 return resultado > 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al guardar equipo: " + ex.Message);
-                System.Diagnostics.Debug.WriteLine($"Error en GuardarEquipoSQL: {ex}");
                 return false;
             }
         }
@@ -179,7 +177,7 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch
             {
-                return true; // Por seguridad, asumir que tiene jugadores si hay error
+                return true; 
             }
         }
 
@@ -244,12 +242,12 @@ namespace TorneoFutSalApp.Estructuras
                 SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 object result = comando.ExecuteScalar();
                 conexion.Desconectar();
-                return result != null ? Convert.ToInt32(result) : 0; // Retorna 0 si no hay límite
+                return result != null ? Convert.ToInt32(result) : 0; 
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al obtener edad máxima: " + ex.Message);
-                return 0; // Por defecto, no hay restricción si falla
+                return 0; 
             }
         }
     }

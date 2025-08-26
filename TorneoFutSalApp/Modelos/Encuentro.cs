@@ -8,6 +8,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class Encuentro
     {
+        // Atributos
         private int encuentroId;
         private int jornadaId;
         private int equipoCasaId;
@@ -47,6 +48,8 @@ namespace TorneoFutSalApp.Modelos
             Observaciones = observaciones ?? "";
             FechaRegistro = fechaRegistro;
         }
+
+        // Propiedades
 
         public int EncuentroId { get => encuentroId; set => encuentroId = value; }
         public int JornadaId { get => jornadaId; set => jornadaId = value; }

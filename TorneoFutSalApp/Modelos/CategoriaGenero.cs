@@ -8,6 +8,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class CategoriaGenero
     {
+        // Atributos / Propiedades
         public int CategoriaGeneroId { get; set; }
         public string Nombre { get; set; }
         public string Descripcion { get; set; }

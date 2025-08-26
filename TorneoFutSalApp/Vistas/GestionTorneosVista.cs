@@ -16,7 +16,7 @@ namespace TorneoFutSalApp.Vistas
 {
     public partial class GestionTorneosVista : UserControl
     {
-        private DataTable torneosData;
+        private DataTable? torneosData;
 
         public GestionTorneosVista()
         {
@@ -48,7 +48,11 @@ namespace TorneoFutSalApp.Vistas
                 {
                     foreach (DataRow row in estadosData.Rows)
                     {
-                        cmbFiltroEstado.Items.Add(row["NombreEstado"].ToString());
+                        string? nombreEstado = row["NombreEstado"]?.ToString();
+                        if (!string.IsNullOrEmpty(nombreEstado))
+                        {
+                            cmbFiltroEstado.Items.Add(nombreEstado);
+                        }
                     }
                 }
             }
@@ -63,6 +67,111 @@ namespace TorneoFutSalApp.Vistas
             cmbFiltroEstado.SelectedIndex = 0;
         }
 
+        // SOLUCIÓN SIMPLE: Refrescar lista sin complicaciones
+        public void RefrescarLista()
+        {
+            try
+            {
+                Cursor.Current = Cursors.WaitCursor;
+
+                // Obtener datos actualizados del controlador
+                torneosData = ControladorTorneo.ListarTorneos();
+
+                // SÚPER SIMPLE: Solo asignar datos, dejar que el DataGridView maneje las columnas automáticamente
+                dgvTorneos.DataSource = torneosData;
+
+                // Configurar solo lo esencial DESPUÉS de asignar datos
+                ConfigurarColumnasSimple();
+
+                ActualizarEstadoBotones();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar torneos: " + ex.Message, "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            finally
+            {
+                Cursor.Current = Cursors.Default;
+            }
+        }
+
+        // MÉTODO SIMPLE: Configurar solo lo básico
+        private void ConfigurarColumnasSimple()
+        {
+            try
+            {
+                if (dgvTorneos.Columns.Count == 0) return;
+
+                // Ocultar columnas que no queremos mostrar
+                OcultarColumnaSegura("TorneoId");
+                OcultarColumnaSegura("UsuarioCreadorId");
+                OcultarColumnaSegura("EstadoId");
+                OcultarColumnaSegura("Activo");
+                OcultarColumnaSegura("EstadoActivo");
+
+                // Cambiar algunos nombres de encabezados básicos
+                CambiarEncabezadoSeguro("Nombre", "Nombre del Torneo");
+                CambiarEncabezadoSeguro("CategoriaEtaria", "Categoría Edad");
+                CambiarEncabezadoSeguro("CategoriaGenero", "Categoría Género");
+                CambiarEncabezadoSeguro("AnoRealizacion", "Año");
+                CambiarEncabezadoSeguro("FechaInicio", "Inicio");
+                CambiarEncabezadoSeguro("FechaFin", "Fin");
+                CambiarEncabezadoSeguro("FechaCreacion", "Fecha Creación");
+
+                // Formato básico para fechas
+                FormatearFechaSegura("FechaInicio", "dd/MM/yyyy");
+                FormatearFechaSegura("FechaFin", "dd/MM/yyyy");
+                FormatearFechaSegura("FechaCreacion", "dd/MM/yyyy HH:mm");
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"❌ Error configurando columnas simple: {ex.Message}");
+            }
+        }
+
+        // MÉTODOS HELPER SÚPER SIMPLES
+        private void OcultarColumnaSegura(string nombre)
+        {
+            try
+            {
+                if (dgvTorneos.Columns.Contains(nombre))
+                {
+                    dgvTorneos.Columns[nombre]!.Visible = false;
+                }
+            }
+            catch { }
+        }
+
+        private void CambiarEncabezadoSeguro(string nombre, string nuevoTexto)
+        {
+            try
+            {
+                if (dgvTorneos.Columns.Contains(nombre))
+                {
+                    dgvTorneos.Columns[nombre]!.HeaderText = nuevoTexto;
+                }
+            }
+            catch { }
+        }
+
+        private void FormatearFechaSegura(string nombre, string formato)
+        {
+            try
+            {
+                if (dgvTorneos.Columns.Contains(nombre))
+                {
+                    var columna = dgvTorneos.Columns[nombre];
+                    if (columna != null && columna.DefaultCellStyle != null)
+                    {
+                        columna.DefaultCellStyle.Format = formato;
+                    }
+                }
+            }
+            catch { }
+        }
+
+        // Actualizar el estado de los botones según la selección y el estado del torneo
         private void ActualizarEstadoBotones()
         {
             bool tieneSeleccion = dgvTorneos.SelectedRows.Count > 0;
@@ -71,39 +180,37 @@ namespace TorneoFutSalApp.Vistas
 
             if (tieneSeleccion)
             {
-                // Verificar que la celda no sea null
                 var estadoCell = dgvTorneos.SelectedRows[0].Cells["Estado"];
-                if (estadoCell.Value != null)
+                if (estadoCell?.Value != null)
                 {
-                    string estado = estadoCell.Value.ToString();
-                    
-                    // Botón generar jornadas: solo para torneos en planificación
-                    btnGenerarJornadas.Enabled = estado == "Planificación";
-                    btnGenerarJornadas.Visible = estado == "Planificación";
-                    
-                    // MEJORADO: Botón eliminar jornadas con más lógica
-                    bool tieneJornadas = TorneoTieneJornadas();
-                    btnEliminarJornadas.Enabled = tieneJornadas;
-                    btnEliminarJornadas.Visible = tieneJornadas;
-                    
-                    // OPCIONAL: Mostrar cantidad de jornadas en el tooltip del botón
-                    if (tieneJornadas)
+                    string? estado = estadoCell.Value.ToString();
+                    if (!string.IsNullOrEmpty(estado))
                     {
-                        int cantidadJornadas = ObtenerCantidadJornadas();
-                        btnEliminarJornadas.Text = $"Eliminar Jornadas ({cantidadJornadas})";
+                        // Botón generar jornadas: solo para torneos en planificación
+                        btnGenerarJornadas.Enabled = estado == "Planificación";
+                        btnGenerarJornadas.Visible = estado == "Planificación";
                         
-                        // Tooltip con información adicional
-                        if (btnEliminarJornadas.Tag == null) // Solo crear el tooltip una vez
+                        // Botón eliminar jornadas con más lógica
+                        bool tieneJornadas = TorneoTieneJornadas();
+                        btnEliminarJornadas.Enabled = tieneJornadas;
+                        btnEliminarJornadas.Visible = tieneJornadas;
+                        
+                        if (tieneJornadas)
                         {
-                            ToolTip tooltip = new ToolTip();
-                            tooltip.SetToolTip(btnEliminarJornadas, 
-                                $"Eliminar todas las jornadas del torneo seleccionado");
-                            btnEliminarJornadas.Tag = tooltip; // Guardar referencia
+                            int cantidadJornadas = ObtenerCantidadJornadas();
+                            btnEliminarJornadas.Text = $"Eliminar Jornadas ({cantidadJornadas})";
+                        }
+                        else
+                        {
+                            btnEliminarJornadas.Text = "Eliminar Jornadas";
                         }
                     }
                     else
                     {
-                        btnEliminarJornadas.Text = "Eliminar Jornadas";
+                        btnGenerarJornadas.Enabled = false;
+                        btnGenerarJornadas.Visible = false;
+                        btnEliminarJornadas.Enabled = false;
+                        btnEliminarJornadas.Visible = false;
                     }
                 }
                 else
@@ -123,204 +230,33 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
-        // Método auxiliar para verificar si un torneo tiene jornadas - REFACTORIZADO
+        // Método auxiliar para verificar si un torneo tiene jornadas
         private bool TorneoTieneJornadas()
         {
             if (dgvTorneos.SelectedRows.Count == 0) return false;
             
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
-            if (torneoIdCell.Value == null) return false;
+            if (torneoIdCell?.Value == null) return false;
             
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
             
-            // REFACTORIZADO: Usar el controlador en lugar de acceso directo a BD
             return ControladorJornadas.TorneoTieneJornadas(torneoId);
         }
 
-        // Método adicional para obtener información más detallada (opcional)
+        // Método adicional para obtener información más detallada
         private int ObtenerCantidadJornadas()
         {
             if (dgvTorneos.SelectedRows.Count == 0) return 0;
             
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
-            if (torneoIdCell.Value == null) return 0;
+            if (torneoIdCell?.Value == null) return 0;
             
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
             
             return ControladorJornadas.ContarJornadasTorneo(torneoId);
         }
 
-        public void RefrescarLista()
-        {
-            try
-            {
-                Cursor.Current = Cursors.WaitCursor;
-
-                // Obtener datos actualizados del controlador
-                torneosData = ControladorTorneo.ListarTorneos();
-
-                // Limpiar el DataGridView antes de asignar nuevos datos
-                dgvTorneos.DataSource = null;
-                dgvTorneos.Columns.Clear();
-
-                // Asignar datos al DataGridView
-                dgvTorneos.DataSource = torneosData;
-
-                // Configurar las columnas si hay datos
-                if (torneosData != null && torneosData.Rows.Count > 0)
-                {
-                    // Verificar que las columnas existan antes de configurarlas
-                    if (dgvTorneos.Columns.Contains("TorneoId"))
-                        dgvTorneos.Columns["TorneoId"].Visible = false;
-
-                    // Esta columna podría no existir en el SELECT
-                    if (dgvTorneos.Columns.Contains("UsuarioCreadorId"))
-                        dgvTorneos.Columns["UsuarioCreadorId"].Visible = false;
-
-                    if (dgvTorneos.Columns.Contains("Activo"))
-                        dgvTorneos.Columns["Activo"].Visible = false;
-
-                    // Ocultar EstadoActivo si existe
-                    if (dgvTorneos.Columns.Contains("EstadoActivo"))
-                        dgvTorneos.Columns["EstadoActivo"].Visible = false;
-
-                    // Configurar formato de fechas: Verificar existencia
-                    if (dgvTorneos.Columns.Contains("FechaInicio"))
-                        dgvTorneos.Columns["FechaInicio"].DefaultCellStyle.Format = "dd/MM/yyyy";
-
-                    if (dgvTorneos.Columns.Contains("FechaFin"))
-                        dgvTorneos.Columns["FechaFin"].DefaultCellStyle.Format = "dd/MM/yyyy";
-
-                    if (dgvTorneos.Columns.Contains("FechaCreacion"))
-                        dgvTorneos.Columns["FechaCreacion"].DefaultCellStyle.Format = "dd/MM/yyyy HH:mm";
-
-                    // Ajustar textos de cabecera - Verificar existencia
-                    if (dgvTorneos.Columns.Contains("Nombre"))
-                        dgvTorneos.Columns["Nombre"].HeaderText = "Nombre del Torneo";
-
-                    if (dgvTorneos.Columns.Contains("CategoriaEtaria"))
-                        dgvTorneos.Columns["CategoriaEtaria"].HeaderText = "Categoría Edad";
-
-                    if (dgvTorneos.Columns.Contains("CategoriaGenero"))
-                        dgvTorneos.Columns["CategoriaGenero"].HeaderText = "Categoría Género";
-
-                    if (dgvTorneos.Columns.Contains("AnoRealizacion"))
-                        dgvTorneos.Columns["AnoRealizacion"].HeaderText = "Año";
-
-                    if (dgvTorneos.Columns.Contains("FechaInicio"))
-                        dgvTorneos.Columns["FechaInicio"].HeaderText = "Inicio";
-
-                    if (dgvTorneos.Columns.Contains("FechaFin"))
-                        dgvTorneos.Columns["FechaFin"].HeaderText = "Fin";
-
-                    if (dgvTorneos.Columns.Contains("FechaCreacion"))
-                        dgvTorneos.Columns["FechaCreacion"].HeaderText = "Fecha Creación";
-
-                    // Configurar anchos relativos - Verificar existencia
-                    if (dgvTorneos.Columns.Contains("Nombre"))
-                        dgvTorneos.Columns["Nombre"].FillWeight = 25;
-                    if (dgvTorneos.Columns.Contains("CategoriaEtaria"))
-                        dgvTorneos.Columns["CategoriaEtaria"].FillWeight = 12;
-                    if (dgvTorneos.Columns.Contains("CategoriaGenero"))
-                        dgvTorneos.Columns["CategoriaGenero"].FillWeight = 12;
-                    if (dgvTorneos.Columns.Contains("AnoRealizacion"))
-                        dgvTorneos.Columns["AnoRealizacion"].FillWeight = 8;
-                    if (dgvTorneos.Columns.Contains("Estado"))
-                        dgvTorneos.Columns["Estado"].FillWeight = 12;
-                    if (dgvTorneos.Columns.Contains("Creador"))
-                        dgvTorneos.Columns["Creador"].FillWeight = 10;
-                    if (dgvTorneos.Columns.Contains("FechaInicio"))
-                        dgvTorneos.Columns["FechaInicio"].FillWeight = 10;
-                    if (dgvTorneos.Columns.Contains("FechaFin"))
-                        dgvTorneos.Columns["FechaFin"].FillWeight = 10;
-                    if (dgvTorneos.Columns.Contains("FechaCreacion"))
-                        dgvTorneos.Columns["FechaCreacion"].FillWeight = 11;
-
-                    // Configurar alineación de columnas - CORREGIDO: Verificar existencia
-                    if (dgvTorneos.Columns.Contains("AnoRealizacion"))
-                        dgvTorneos.Columns["AnoRealizacion"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-                    if (dgvTorneos.Columns.Contains("Estado"))
-                        dgvTorneos.Columns["Estado"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-
-                    // Formato condicional para estado
-                    foreach (DataGridViewRow row in dgvTorneos.Rows)
-                    {
-                        if (row.Cells["Estado"] != null && row.Cells["Estado"].Value != null)
-                        {
-                            var estado = row.Cells["Estado"].Value.ToString();
-                            row.Cells["Estado"].Style.BackColor = estado switch
-                            {
-                                "Planificación" => Color.LightGray,
-                                "En Curso" => Color.LightGreen,
-                                "Finalizado" => Color.LightCoral,
-                                _ => Color.White
-                            };
-                        }
-                    }
-
-                    // Autoajustar altura de filas
-                    dgvTorneos.AutoResizeRows(DataGridViewAutoSizeRowsMode.AllCellsExceptHeaders);
-                }
-                else
-                {
-                    // Mensaje cuando no hay datos
-                    dgvTorneos.Columns.Add("Mensaje", "No hay torneos registrados");
-                    dgvTorneos.Columns["Mensaje"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-                }
-
-                ActualizarEstadoBotones();
-            }
-            catch (SqlException sqlEx)
-            {
-                MessageBox.Show("Error de base de datos al cargar torneos: " + sqlEx.Message,
-                              "Error de BD",
-                              MessageBoxButtons.OK,
-                              MessageBoxIcon.Error);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error inesperado al cargar torneos: " + ex.Message,
-                              "Error",
-                              MessageBoxButtons.OK,
-                              MessageBoxIcon.Error);
-            }
-            finally
-            {
-                Cursor.Current = Cursors.Default;
-
-                // Restaurar selección si es necesario
-                if (dgvTorneos.Rows.Count > 0 && dgvTorneos.SelectedRows.Count == 0)
-                {
-                    dgvTorneos.Rows[0].Selected = true;
-                }
-            }
-        }
-
-        private void GestionTorneosVista_Load(object sender, EventArgs e)
-        {
-            BordesUtilidad.HacerEsquinasRedondeadas(pnlInformacionVista, 20);
-            BordesUtilidad.HacerEsquinasRedondeadas(pnlTablaDatos, 20);
-            BordesUtilidad.HacerEsquinasRedondeadas(pnlBotones, 20);
-
-            // Fondo del DataGridView
-            dgvTorneos.BackgroundColor = Color.FromArgb(30, 41, 59);
-
-            // Color de celdas
-            dgvTorneos.DefaultCellStyle.BackColor = Color.FromArgb(45, 55, 72); // gris oscuro azulado
-            dgvTorneos.DefaultCellStyle.ForeColor = Color.White; // texto blanco
-
-            // Filas alternas (para un efecto de contraste suave)
-            dgvTorneos.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(55, 65, 85);
-
-            // Encabezados
-            dgvTorneos.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(71, 85, 105);
-            dgvTorneos.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgvTorneos.EnableHeadersVisualStyles = false; // necesario para aplicar color a encabezados
-
-            // bordes de las celdas
-            dgvTorneos.GridColor = Color.FromArgb(100, 116, 139); // gris intermedio
-        }
-
+        // Evento de boton nuevo torneo
         private void btnNuevoTorneo_Click(object sender, EventArgs e)
         {
             using (var formEdicion = new EditarTorneoVista())
@@ -332,18 +268,18 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Evento de boton editar torneo
         private void btnEditarTorneo_Click(object sender, EventArgs e)
         {
             if (dgvTorneos.SelectedRows.Count == 0) return;
 
-            // Verificar que la celda existe y no es null
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
-            if (torneoIdCell.Value == null) return;
+            if (torneoIdCell?.Value == null) return;
 
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
             var torneo = ControladorTorneo.ObtenerTorneo(torneoId);
 
-            if (torneo != null) // Verificar que se obtuvo el torneo
+            if (torneo != null)
             {
                 using (var formEdicion = new EditarTorneoVista(torneo))
                 {
@@ -360,18 +296,20 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Evento de boton eliminar torneo
         private void btnEliminar_Click(object sender, EventArgs e)
         {
             if (dgvTorneos.SelectedRows.Count == 0) return;
 
-            // Verificar que las celdas existen y no son null
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
             var nombreCell = dgvTorneos.SelectedRows[0].Cells["Nombre"];
 
-            if (torneoIdCell.Value == null || nombreCell.Value == null) return;
+            if (torneoIdCell?.Value == null || nombreCell?.Value == null) return;
 
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
-            string nombreTorneo = nombreCell.Value.ToString();
+            string? nombreTorneo = nombreCell.Value.ToString();
+
+            if (string.IsNullOrEmpty(nombreTorneo)) return;
 
             if (MessageBox.Show("¿Está seguro de eliminar el torneo " + nombreTorneo + "?",
                 "Confirmar eliminación",
@@ -400,6 +338,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Método para el botón generar jornadas
         private void btnGenerarJornadas_Click(object sender, EventArgs e)
         {
             if (dgvTorneos.SelectedRows.Count == 0)
@@ -410,16 +349,16 @@ namespace TorneoFutSalApp.Vistas
             }
 
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
-            if (torneoIdCell.Value == null) return;
+            if (torneoIdCell?.Value == null) return;
 
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
-            string nombreTorneo = dgvTorneos.SelectedRows[0].Cells["Nombre"].Value?.ToString() ?? "Torneo";
+            string nombreTorneo = dgvTorneos.SelectedRows[0].Cells["Nombre"]?.Value?.ToString() ?? "Torneo";
 
             try
             {
                 Cursor.Current = Cursors.WaitCursor;
 
-                // NUEVO: Preguntar si quiere configurar fechas manualmente
+                // Preguntar si quiere configurar fechas manualmente
                 var pregunta = MessageBox.Show(
                     $"¿Desea configurar manualmente las fechas y horarios para el torneo '{nombreTorneo}'?\n\n" +
                     "Sí: Configurar fechas personalizadas\n" +
@@ -436,89 +375,32 @@ namespace TorneoFutSalApp.Vistas
 
                 if (configuracionManual)
                 {
-                    // CORREGIDO: Obtener fecha de inicio del torneo de forma segura
-                    DateTime fechaInicioTorneo = DateTime.Today;
+                    DateTime fechaInicioTorneo = DateTime.Today.AddDays(7);
 
                     var fechaInicioCell = dgvTorneos.SelectedRows[0].Cells["FechaInicio"];
-                    if (fechaInicioCell.Value != null && fechaInicioCell.Value != DBNull.Value)
+                    if (fechaInicioCell?.Value != null && fechaInicioCell.Value != DBNull.Value)
                     {
-                        // DEPURACIÓN: Ver qué tipo de valor tenemos
-                        System.Diagnostics.Debug.WriteLine($"FechaInicio cell value: {fechaInicioCell.Value}");
-                        System.Diagnostics.Debug.WriteLine($"FechaInicio cell type: {fechaInicioCell.Value.GetType()}");
-
-                        // CORREGIDO: Manejar diferentes tipos de datos que pueden venir del DataGridView
                         if (fechaInicioCell.Value is DateTime fechaDirecta)
                         {
                             fechaInicioTorneo = fechaDirecta;
-                            System.Diagnostics.Debug.WriteLine($"Fecha obtenida directamente como DateTime: {fechaInicioTorneo}");
                         }
                         else if (fechaInicioCell.Value is string fechaTexto)
                         {
-                            System.Diagnostics.Debug.WriteLine($"Fecha como string: '{fechaTexto}'");
-
-                            // CORREGIDO: Usar DateTime.ParseExact para manejar el formato específico
                             if (!string.IsNullOrEmpty(fechaTexto))
                             {
-                                try
+                                if (DateTime.TryParse(fechaTexto, out DateTime fechaParseada))
                                 {
-                                    // Intentar diferentes formatos comunes
-                                    string[] formatosPosibles = {
-                                "dd/MM/yyyy",
-                                "MM/dd/yyyy",
-                                "yyyy-MM-dd",
-                                "dd/MM/yyyy HH:mm:ss",
-                                "MM/dd/yyyy HH:mm:ss"
-                            };
-
-                                    bool fechaParsed = false;
-                                    foreach (string formato in formatosPosibles)
-                                    {
-                                        if (DateTime.TryParseExact(fechaTexto, formato,
-                                            System.Globalization.CultureInfo.InvariantCulture,
-                                            System.Globalization.DateTimeStyles.None, out fechaInicioTorneo))
-                                        {
-                                            fechaParsed = true;
-                                            System.Diagnostics.Debug.WriteLine($"Fecha parseada con formato {formato}: {fechaInicioTorneo}");
-                                            break;
-                                        }
-                                    }
-
-                                    if (!fechaParsed)
-                                    {
-                                        // Si ningún formato funciona, usar fecha por defecto
-                                        fechaInicioTorneo = DateTime.Today.AddDays(7);
-                                        System.Diagnostics.Debug.WriteLine($"No se pudo parsear la fecha, usando fecha por defecto: {fechaInicioTorneo}");
-                                    }
-                                }
-                                catch (Exception parseEx)
-                                {
-                                    System.Diagnostics.Debug.WriteLine($"Error parseando fecha: {parseEx.Message}");
-                                    fechaInicioTorneo = DateTime.Today.AddDays(7); // Fecha por defecto
+                                    fechaInicioTorneo = fechaParseada;
                                 }
                             }
                         }
-                        else
-                        {
-                            // Tipo desconocido, usar fecha por defecto
-                            fechaInicioTorneo = DateTime.Today.AddDays(7);
-                            System.Diagnostics.Debug.WriteLine($"Tipo de fecha desconocido, usando fecha por defecto: {fechaInicioTorneo}");
-                        }
                     }
-                    else
-                    {
-                        // No hay fecha en el torneo, usar fecha por defecto
-                        fechaInicioTorneo = DateTime.Today.AddDays(7);
-                        System.Diagnostics.Debug.WriteLine($"No hay fecha en el torneo, usando fecha por defecto: {fechaInicioTorneo}");
-                    }
-
-                    System.Diagnostics.Debug.WriteLine($"Fecha final para ConfiguracionFechasVista: {fechaInicioTorneo}");
 
                     using (var configForm = new ConfiguracionFechasVista(fechaInicioTorneo))
                     {
                         if (configForm.ShowDialog() != DialogResult.OK)
                             return;
 
-                        // Usar configuración manual
                         bool resultado = ControladorJornadas.GenerarJornadasConFechas(torneoId,
                             configForm.FechaInicio, configForm.HoraInicio,
                             configForm.DiasEntreJornadas, configForm.MinutosEntreEncuentros);
@@ -533,12 +415,11 @@ namespace TorneoFutSalApp.Vistas
                 }
                 else
                 {
-                    // Usar configuración automática
                     bool resultado = ControladorJornadas.GenerarJornadasTorneo(torneoId);
 
                     if (resultado)
                     {
-                        MessageBox.Show("Jornadas generadas exitosamente with fechas automáticas", "Éxito",
+                        MessageBox.Show("Jornadas generadas exitosamente con fechas automáticas", "Éxito",
                                       MessageBoxButtons.OK, MessageBoxIcon.Information);
                         RefrescarLista();
                     }
@@ -548,7 +429,6 @@ namespace TorneoFutSalApp.Vistas
             {
                 MessageBox.Show("Error al generar jornadas: " + ex.Message, "Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"Error completo: {ex}");
             }
             finally
             {
@@ -556,6 +436,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Aplicar filtros de forma robusta
         private void btnAplicarFiltros_Click(object sender, EventArgs e)
         {
             try
@@ -570,11 +451,15 @@ namespace TorneoFutSalApp.Vistas
                     filtro = "AnoRealizacion = " + cmbFiltroAnio.SelectedItem;
                 }
 
-                // Filtrar por estado - CORREGIDO: Usar comillas para strings
+                // Filtrar por estado
                 if (cmbFiltroEstado.SelectedIndex > 0)
                 {
-                    if (!string.IsNullOrEmpty(filtro)) filtro += " AND ";
-                    filtro += "Estado = '" + cmbFiltroEstado.SelectedItem.ToString().Replace("'", "''") + "'";
+                    string? estadoSeleccionado = cmbFiltroEstado.SelectedItem?.ToString();
+                    if (!string.IsNullOrEmpty(estadoSeleccionado))
+                    {
+                        if (!string.IsNullOrEmpty(filtro)) filtro += " AND ";
+                        filtro += "Estado = '" + estadoSeleccionado.Replace("'", "''") + "'";
+                    }
                 }
 
                 // Aplicar filtro
@@ -591,12 +476,13 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
+        // Actualizar estado de botones al cambiar selección
         private void dgvTorneos_SelectionChanged(object sender, EventArgs e)
         {
             ActualizarEstadoBotones();
         }
 
-        // Limpiar filtros y restaurar la lista original - VERSIÓN ROBUSTA
+        // Limpiar filtros y restaurar la lista original
         private void btnRefrescar_Click(object sender, EventArgs e)
         {
             try
@@ -609,21 +495,7 @@ namespace TorneoFutSalApp.Vistas
                     dgvTorneos.DataSource = torneosData;
                 }
 
-                // Limpiar selección de forma robusta
                 dgvTorneos.ClearSelection();
-
-                // Asegurarse de que no hay filas seleccionadas
-                foreach (DataGridViewRow row in dgvTorneos.Rows)
-                {
-                    row.Selected = false;
-                }
-
-                // También limpiar selección de celdas individuales
-                if (dgvTorneos.CurrentCell != null)
-                {
-                    dgvTorneos.CurrentCell = null;
-                }
-
                 ActualizarEstadoBotones();
             }
             catch (Exception ex)
@@ -646,7 +518,7 @@ namespace TorneoFutSalApp.Vistas
             var torneoIdCell = dgvTorneos.SelectedRows[0].Cells["TorneoId"];
             var nombreCell = dgvTorneos.SelectedRows[0].Cells["Nombre"];
             
-            if (torneoIdCell.Value == null || nombreCell.Value == null)
+            if (torneoIdCell?.Value == null || nombreCell?.Value == null)
             {
                 MessageBox.Show("Error al obtener información del torneo seleccionado", "Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -654,9 +526,10 @@ namespace TorneoFutSalApp.Vistas
             }
 
             int torneoId = Convert.ToInt32(torneoIdCell.Value);
-            string nombreTorneo = nombreCell.Value.ToString();
+            string? nombreTorneo = nombreCell.Value.ToString();
+            
+            if (string.IsNullOrEmpty(nombreTorneo)) return;
 
-            // MEJORADO: Usar el método refactorizado para obtener información
             int cantidadJornadas = ControladorJornadas.ContarJornadasTorneo(torneoId);
             
             if (cantidadJornadas == 0)
@@ -670,7 +543,6 @@ namespace TorneoFutSalApp.Vistas
             {
                 Cursor.Current = Cursors.WaitCursor;
 
-                // MEJORADO: Mensaje con cantidad específica
                 string mensajeConfirmacion = $"¿Está seguro de eliminar las {cantidadJornadas} jornadas del torneo '{nombreTorneo}'?\n\n" +
                                    "Esta acción eliminará:\n" +
                                    $"• {cantidadJornadas} jornadas del torneo\n" +
@@ -686,7 +558,6 @@ namespace TorneoFutSalApp.Vistas
                     if (resultado)
                     {
                         RefrescarLista();
-                        System.Diagnostics.Debug.WriteLine($"Jornadas eliminadas exitosamente para el torneo {torneoId}");
                     }
                 }
             }
@@ -694,12 +565,43 @@ namespace TorneoFutSalApp.Vistas
             {
                 MessageBox.Show($"Error inesperado al eliminar jornadas: {ex.Message}", "Error",
                                MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"Error en btnEliminarJornadas_Click: {ex}");
             }
             finally
             {
                 Cursor.Current = Cursors.Default;
             }
+        }
+
+        // Solo para compatibilidad con el sistema de refresco
+        public void RefrescarDatos()
+        {
+            RefrescarLista();
+        }
+
+        // Estética del control
+        private void GestionTorneosVista_Load(object sender, EventArgs e)
+        {
+            BordesUtilidad.HacerEsquinasRedondeadas(pnlInformacionVista, 20);
+            BordesUtilidad.HacerEsquinasRedondeadas(pnlTablaDatos, 20);
+            BordesUtilidad.HacerEsquinasRedondeadas(pnlBotones, 20);
+
+            // Fondo del DataGridView
+            dgvTorneos.BackgroundColor = Color.FromArgb(30, 41, 59);
+
+            // Color de celdas
+            dgvTorneos.DefaultCellStyle.BackColor = Color.FromArgb(45, 55, 72);
+            dgvTorneos.DefaultCellStyle.ForeColor = Color.White;
+
+            // Filas alternas
+            dgvTorneos.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(55, 65, 85);
+
+            // Encabezados
+            dgvTorneos.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(71, 85, 105);
+            dgvTorneos.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            dgvTorneos.EnableHeadersVisualStyles = false;
+
+            // bordes de las celdas
+            dgvTorneos.GridColor = Color.FromArgb(100, 116, 139);
         }
     }
 }

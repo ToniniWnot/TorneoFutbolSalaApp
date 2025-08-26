@@ -21,7 +21,7 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error al obtener siguiente ID evento: {ex.Message}");
+                MessageBox.Show("Error al obtener ID de evento: " + ex.Message);
                 return -1;
             }
         }
@@ -44,7 +44,7 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error en ListarTiposEventosSQL: {ex.Message}");
+                MessageBox.Show("Error al listar tipos de eventos: " + ex.Message);
                 throw;
             }
         }
@@ -72,32 +72,26 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error en GuardarEventoSQL: {ex.Message}");
+                MessageBox.Show("Error al guardar evento: " + ex.Message);
                 throw;
             }
         }
 
-        // Listar eventos de un encuentro específico
+        // Listar eventos de un encuentro específico - SIN @
         public DataTable ListarEventosEncuentroSQL(int encuentroId)
         {
             try
             {
                 ConexionBD conexion = new ConexionBD();
-                string sql = @"
-                    SELECT 
-                        ep.EventoId,
-                        ep.Minuto,
-                        te.Nombre as TipoEvento,
-                        j.NombreCompleto as NombreJugador,
-                        e.Nombre as NombreEquipo,
-                        ep.Descripcion,
-                        ep.FechaRegistro
-                    FROM EventosPartido ep
-                    INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                    INNER JOIN Jugadores j ON ep.JugadorId = j.JugadorId
-                    INNER JOIN Equipos e ON j.EquipoId = e.EquipoId
-                    WHERE ep.EncuentroId = " + encuentroId + @"
-                    ORDER BY ep.Minuto ASC, ep.FechaRegistro ASC";
+                string sql = "SELECT ep.EventoId, ep.Minuto, te.Nombre as TipoEvento, " +
+                           "j.NombreCompleto as NombreJugador, e.Nombre as NombreEquipo, " +
+                           "ep.Descripcion, ep.FechaRegistro " +
+                           "FROM EventosPartido ep " +
+                           "INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId " +
+                           "INNER JOIN Jugadores j ON ep.JugadorId = j.JugadorId " +
+                           "INNER JOIN Equipos e ON j.EquipoId = e.EquipoId " +
+                           "WHERE ep.EncuentroId = " + encuentroId + " " +
+                           "ORDER BY ep.Minuto ASC, ep.FechaRegistro ASC";
 
                 SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 SqlDataReader reader = comando.ExecuteReader();
@@ -109,53 +103,49 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error en ListarEventosEncuentroSQL: {ex.Message}");
+                MessageBox.Show("Error al listar eventos del encuentro: " + ex.Message);
                 throw;
             }
         }
 
-        // Obtener estadísticas de jugadores para un encuentro - CORREGIDO
+        // Obtener estadísticas de jugadores para un encuentro 
         public DataTable ObtenerEstadisticasJugadoresSQL(int encuentroId, int equipoId)
         {
             try
             {
                 ConexionBD conexion = new ConexionBD();
-                string sql = @"
-            SELECT 
-                j.JugadorId,
-                j.NombreCompleto,
-                ISNULL(j.NumeroJugador, 0) as NumeroJugador,
-                ISNULL(p.Nombre, 'Sin posición') as Posicion,
-                ISNULL(goles.Total, 0) as Goles,
-                ISNULL(amarillas.Total, 0) as TarjetasAmarillas,
-                ISNULL(rojas.Total, 0) as TarjetasRojas
-            FROM Jugadores j
-            LEFT JOIN Posiciones p ON j.PosicionId = p.PosicionId
-            LEFT JOIN (
-                SELECT ep.JugadorId, COUNT(*) as Total
-                FROM EventosPartido ep
-                INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                WHERE ep.EncuentroId = " + encuentroId + @" AND te.Nombre = 'Gol'
-                GROUP BY ep.JugadorId
-            ) goles ON j.JugadorId = goles.JugadorId
-            LEFT JOIN (
-                SELECT ep.JugadorId, COUNT(*) as Total
-                FROM EventosPartido ep
-                INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                WHERE ep.EncuentroId = " + encuentroId + @" AND te.Nombre = 'Tarjeta Amarilla'
-                GROUP BY ep.JugadorId
-            ) amarillas ON j.JugadorId = amarillas.JugadorId
-            LEFT JOIN (
-                SELECT ep.JugadorId, COUNT(*) as Total
-                FROM EventosPartido ep
-                INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId
-                WHERE ep.EncuentroId = " + encuentroId + @" AND te.Nombre = 'Tarjeta Roja'
-                GROUP BY ep.JugadorId
-            ) rojas ON j.JugadorId = rojas.JugadorId
-            WHERE j.EquipoId = " + equipoId + @" AND j.Activo = 1
-            ORDER BY ISNULL(j.NumeroJugador, 99), j.NombreCompleto";
+                string sql = "SELECT j.JugadorId, j.NombreCompleto, " +
+                           "ISNULL(j.NumeroJugador, 0) as NumeroJugador, " +
+                           "ISNULL(p.Nombre, 'Sin posición') as Posicion, " +
+                           "ISNULL(goles.Total, 0) as Goles, " +
+                           "ISNULL(amarillas.Total, 0) as TarjetasAmarillas, " +
+                           "ISNULL(rojas.Total, 0) as TarjetasRojas " +
+                           "FROM Jugadores j " +
+                           "LEFT JOIN Posiciones p ON j.PosicionId = p.PosicionId " +
+                           "LEFT JOIN ( " +
+                           "    SELECT ep.JugadorId, COUNT(*) as Total " +
+                           "    FROM EventosPartido ep " +
+                           "    INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId " +
+                           "    WHERE ep.EncuentroId = " + encuentroId + " AND te.Nombre = 'Gol' " +
+                           "    GROUP BY ep.JugadorId " +
+                           ") goles ON j.JugadorId = goles.JugadorId " +
+                           "LEFT JOIN ( " +
+                           "    SELECT ep.JugadorId, COUNT(*) as Total " +
+                           "    FROM EventosPartido ep " +
+                           "    INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId " +
+                           "    WHERE ep.EncuentroId = " + encuentroId + " AND te.Nombre = 'Tarjeta Amarilla' " +
+                           "    GROUP BY ep.JugadorId " +
+                           ") amarillas ON j.JugadorId = amarillas.JugadorId " +
+                           "LEFT JOIN ( " +
+                           "    SELECT ep.JugadorId, COUNT(*) as Total " +
+                           "    FROM EventosPartido ep " +
+                           "    INNER JOIN TiposEventos te ON ep.TipoEventoId = te.TipoEventoId " +
+                           "    WHERE ep.EncuentroId = " + encuentroId + " AND te.Nombre = 'Tarjeta Roja' " +
+                           "    GROUP BY ep.JugadorId " +
+                           ") rojas ON j.JugadorId = rojas.JugadorId " +
+                           "WHERE j.EquipoId = " + equipoId + " AND j.Activo = 1 " +
+                           "ORDER BY ISNULL(j.NumeroJugador, 99), j.NombreCompleto";
 
-                System.Diagnostics.Debug.WriteLine($"SQL ObtenerEstadisticasJugadores: {sql}");
 
                 SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 SqlDataReader reader = comando.ExecuteReader();
@@ -163,16 +153,13 @@ namespace TorneoFutSalApp.Estructuras
                 dt.Load(reader);
                 conexion.Desconectar();
 
-                System.Diagnostics.Debug.WriteLine($"Estadísticas obtenidas: {dt.Rows.Count} jugadores");
                 return dt;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error en ObtenerEstadisticasJugadoresSQL: {ex.Message}");
+                MessageBox.Show("Error al obtener estadísticas de jugadores: " + ex.Message);
                 throw;
             }
         }
-
-
     }
 }

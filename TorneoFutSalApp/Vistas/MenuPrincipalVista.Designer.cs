@@ -38,6 +38,10 @@
             sqlCommand1 = new Microsoft.Data.SqlClient.SqlCommand();
             pnlBarraOpciones = new Panel();
             pnlInformacionMenu = new Panel();
+            pnlBoton6 = new Panel();
+            lblReportesYEstadisticas = new Label();
+            lblLogoReportesEstadisticas = new PictureBox();
+            btnEstadisticasYReportes = new PictureBox();
             pnlBoton5 = new Panel();
             label1 = new Label();
             pictureBox6 = new PictureBox();
@@ -72,11 +76,16 @@
             pictureBox5 = new PictureBox();
             btnCerrarSesion = new PictureBox();
             pnlVistasPrincipales = new Panel();
+            gestionReportesEstadisticasVista = new GestionReportesEstadisticasVista();
             gestionEncuentrosVista = new GestionEncuentrosVista();
             gestionJugadoresVista = new GestionJugadoresVista();
             gestionEquiposVista = new GestionEquiposVista();
             gestionTorneosVista = new GestionTorneosVista();
             gestionUsuariosVista = new GestionUsuariosVista();
+            pnlBoton7 = new Panel();
+            lblCargaInicial = new Label();
+            pictureBox7 = new PictureBox();
+            btnCargaInicial = new PictureBox();
             pnlBarraSuperior.SuspendLayout();
             pnlAccionesVentana.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)btnMinimizarVentana).BeginInit();
@@ -85,6 +94,9 @@
             ((System.ComponentModel.ISupportInitialize)ptbAcciones).BeginInit();
             pnlBarraOpciones.SuspendLayout();
             pnlInformacionMenu.SuspendLayout();
+            pnlBoton6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)lblLogoReportesEstadisticas).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)btnEstadisticasYReportes).BeginInit();
             pnlBoton5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnEncuentros).BeginInit();
@@ -109,6 +121,9 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
             ((System.ComponentModel.ISupportInitialize)btnCerrarSesion).BeginInit();
             pnlVistasPrincipales.SuspendLayout();
+            pnlBoton7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)btnCargaInicial).BeginInit();
             SuspendLayout();
             // 
             // pnlBarraSuperior
@@ -212,6 +227,8 @@
             // pnlInformacionMenu
             // 
             pnlInformacionMenu.BackColor = Color.FromArgb(14, 22, 43);
+            pnlInformacionMenu.Controls.Add(pnlBoton7);
+            pnlInformacionMenu.Controls.Add(pnlBoton6);
             pnlInformacionMenu.Controls.Add(pnlBoton5);
             pnlInformacionMenu.Controls.Add(pnlBoton4);
             pnlInformacionMenu.Controls.Add(pnlBoton3);
@@ -224,6 +241,54 @@
             pnlInformacionMenu.TabIndex = 3;
             pnlInformacionMenu.Paint += pnlOpcionesMenu_Paint;
             pnlInformacionMenu.Resize += pnlOpcionesMenu_Resize;
+            // 
+            // pnlBoton6
+            // 
+            pnlBoton6.Controls.Add(lblReportesYEstadisticas);
+            pnlBoton6.Controls.Add(lblLogoReportesEstadisticas);
+            pnlBoton6.Controls.Add(btnEstadisticasYReportes);
+            pnlBoton6.Dock = DockStyle.Top;
+            pnlBoton6.Location = new Point(0, 275);
+            pnlBoton6.Name = "pnlBoton6";
+            pnlBoton6.Size = new Size(280, 47);
+            pnlBoton6.TabIndex = 26;
+            pnlBoton6.Paint += pnlBoton6_Paint;
+            pnlBoton6.Resize += pnlBoton6_Resize;
+            // 
+            // lblReportesYEstadisticas
+            // 
+            lblReportesYEstadisticas.AutoSize = true;
+            lblReportesYEstadisticas.BackColor = Color.FromArgb(21, 31, 51);
+            lblReportesYEstadisticas.Font = new Font("Inter", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblReportesYEstadisticas.ForeColor = Color.FromArgb(193, 203, 216);
+            lblReportesYEstadisticas.Location = new Point(54, 14);
+            lblReportesYEstadisticas.Name = "lblReportesYEstadisticas";
+            lblReportesYEstadisticas.Size = new Size(155, 18);
+            lblReportesYEstadisticas.TabIndex = 16;
+            lblReportesYEstadisticas.Text = "Estádisticas y reportes";
+            // 
+            // lblLogoReportesEstadisticas
+            // 
+            lblLogoReportesEstadisticas.BackColor = Color.FromArgb(21, 31, 51);
+            lblLogoReportesEstadisticas.Image = (Image)resources.GetObject("lblLogoReportesEstadisticas.Image");
+            lblLogoReportesEstadisticas.Location = new Point(24, 11);
+            lblLogoReportesEstadisticas.Name = "lblLogoReportesEstadisticas";
+            lblLogoReportesEstadisticas.Size = new Size(24, 24);
+            lblLogoReportesEstadisticas.SizeMode = PictureBoxSizeMode.StretchImage;
+            lblLogoReportesEstadisticas.TabIndex = 14;
+            lblLogoReportesEstadisticas.TabStop = false;
+            // 
+            // btnEstadisticasYReportes
+            // 
+            btnEstadisticasYReportes.Cursor = Cursors.Hand;
+            btnEstadisticasYReportes.Image = (Image)resources.GetObject("btnEstadisticasYReportes.Image");
+            btnEstadisticasYReportes.Location = new Point(15, 3);
+            btnEstadisticasYReportes.Name = "btnEstadisticasYReportes";
+            btnEstadisticasYReportes.Size = new Size(250, 40);
+            btnEstadisticasYReportes.SizeMode = PictureBoxSizeMode.StretchImage;
+            btnEstadisticasYReportes.TabIndex = 10;
+            btnEstadisticasYReportes.TabStop = false;
+            btnEstadisticasYReportes.Click += btnEstadisticasYReportes_Click;
             // 
             // pnlBoton5
             // 
@@ -623,6 +688,7 @@
             // 
             // pnlVistasPrincipales
             // 
+            pnlVistasPrincipales.Controls.Add(gestionReportesEstadisticasVista);
             pnlVistasPrincipales.Controls.Add(gestionEncuentrosVista);
             pnlVistasPrincipales.Controls.Add(gestionJugadoresVista);
             pnlVistasPrincipales.Controls.Add(gestionEquiposVista);
@@ -633,6 +699,15 @@
             pnlVistasPrincipales.Name = "pnlVistasPrincipales";
             pnlVistasPrincipales.Size = new Size(800, 664);
             pnlVistasPrincipales.TabIndex = 2;
+            // 
+            // gestionReportesEstadisticasVista
+            // 
+            gestionReportesEstadisticasVista.BackColor = Color.FromArgb(15, 23, 42);
+            gestionReportesEstadisticasVista.Location = new Point(0, 0);
+            gestionReportesEstadisticasVista.Name = "gestionReportesEstadisticasVista";
+            gestionReportesEstadisticasVista.Size = new Size(800, 664);
+            gestionReportesEstadisticasVista.TabIndex = 27;
+            gestionReportesEstadisticasVista.Visible = false;
             // 
             // gestionEncuentrosVista
             // 
@@ -682,6 +757,52 @@
             gestionUsuariosVista.TabIndex = 0;
             gestionUsuariosVista.Visible = false;
             // 
+            // pnlBoton7
+            // 
+            pnlBoton7.Controls.Add(lblCargaInicial);
+            pnlBoton7.Controls.Add(pictureBox7);
+            pnlBoton7.Controls.Add(btnCargaInicial);
+            pnlBoton7.Dock = DockStyle.Top;
+            pnlBoton7.Location = new Point(0, 322);
+            pnlBoton7.Name = "pnlBoton7";
+            pnlBoton7.Size = new Size(280, 47);
+            pnlBoton7.TabIndex = 27;
+            // 
+            // lblCargaInicial
+            // 
+            lblCargaInicial.AutoSize = true;
+            lblCargaInicial.BackColor = Color.FromArgb(21, 31, 51);
+            lblCargaInicial.Font = new Font("Inter", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCargaInicial.ForeColor = Color.FromArgb(193, 203, 216);
+            lblCargaInicial.Location = new Point(54, 14);
+            lblCargaInicial.Name = "lblCargaInicial";
+            lblCargaInicial.Size = new Size(90, 18);
+            lblCargaInicial.TabIndex = 16;
+            lblCargaInicial.Text = "Carga Inicial";
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.BackColor = Color.FromArgb(21, 31, 51);
+            pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
+            pictureBox7.Location = new Point(24, 11);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(24, 24);
+            pictureBox7.SizeMode = PictureBoxSizeMode.StretchImage;
+            pictureBox7.TabIndex = 14;
+            pictureBox7.TabStop = false;
+            // 
+            // btnCargaInicial
+            // 
+            btnCargaInicial.Cursor = Cursors.Hand;
+            btnCargaInicial.Image = (Image)resources.GetObject("btnCargaInicial.Image");
+            btnCargaInicial.Location = new Point(15, 3);
+            btnCargaInicial.Name = "btnCargaInicial";
+            btnCargaInicial.Size = new Size(250, 40);
+            btnCargaInicial.SizeMode = PictureBoxSizeMode.StretchImage;
+            btnCargaInicial.TabIndex = 10;
+            btnCargaInicial.TabStop = false;
+            btnCargaInicial.Click += btnCargaInicial_Click;
+            // 
             // MenuPrincipalVista
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -704,6 +825,10 @@
             ((System.ComponentModel.ISupportInitialize)ptbAcciones).EndInit();
             pnlBarraOpciones.ResumeLayout(false);
             pnlInformacionMenu.ResumeLayout(false);
+            pnlBoton6.ResumeLayout(false);
+            pnlBoton6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)lblLogoReportesEstadisticas).EndInit();
+            ((System.ComponentModel.ISupportInitialize)btnEstadisticasYReportes).EndInit();
             pnlBoton5.ResumeLayout(false);
             pnlBoton5.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
@@ -735,6 +860,10 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
             ((System.ComponentModel.ISupportInitialize)btnCerrarSesion).EndInit();
             pnlVistasPrincipales.ResumeLayout(false);
+            pnlBoton7.ResumeLayout(false);
+            pnlBoton7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
+            ((System.ComponentModel.ISupportInitialize)btnCargaInicial).EndInit();
             ResumeLayout(false);
         }
 
@@ -788,5 +917,14 @@
         private PictureBox pictureBox6;
         private PictureBox btnEncuentros;
         private GestionEncuentrosVista gestionEncuentrosVista;
+        private Panel pnlBoton6;
+        private Label lblReportesYEstadisticas;
+        private PictureBox lblLogoReportesEstadisticas;
+        private PictureBox btnEstadisticasYReportes;
+        private GestionReportesEstadisticasVista gestionReportesEstadisticasVista;
+        private Panel pnlBoton7;
+        private Label lblCargaInicial;
+        private PictureBox pictureBox7;
+        private PictureBox btnCargaInicial;
     }
 }

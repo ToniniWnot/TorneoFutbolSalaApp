@@ -44,7 +44,6 @@ namespace TorneoFutSalApp.Vistas
         }
 
         // Método para configurar el ComboBox de equipos
-        // Método para configurar el ComboBox de equipos - MEJORADO
         private void ConfigurarComboBoxEquipos()
         {
             try
@@ -188,6 +187,9 @@ namespace TorneoFutSalApp.Vistas
         {
             try
             {
+                // NUEVO: Reconfigurar posiciones por si hay nuevas después de carga inicial
+                ConfigurarComboBoxPosiciones();
+
                 // Reconfigurar ComboBox de equipos para obtener cambios recientes
                 ConfigurarComboBoxEquipos();
 
@@ -593,6 +595,20 @@ namespace TorneoFutSalApp.Vistas
         private void txtNombreCompleto_TextChanged(object sender, EventArgs e)
         {
             ActualizarEstadoBotones();
+        }
+
+        // Método público para reconfigurar posiciones (necesario después de carga inicial)
+        public void RefrescarPosiciones()
+        {
+            try
+            {
+                ConfigurarComboBoxPosiciones();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al refrescar posiciones: " + ex.Message, "Error",
+                              MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

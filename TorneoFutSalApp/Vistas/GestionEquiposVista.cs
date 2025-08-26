@@ -15,8 +15,8 @@ namespace TorneoFutSalApp.Vistas
 {
     public partial class GestionEquiposVista : UserControl
     {
-        private DataTable equiposTable;
-        private Equipo equipoSeleccionado = null;
+        private DataTable? equiposTable;
+        private Equipo? equipoSeleccionado = null; // CORREGIDO: Agregar ?
         private bool esNuevoEquipo = false;
         private int torneoIdActual = 0;
 
@@ -42,7 +42,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
-        // Método para configurar el ComboBox de torneos - MEJORADO
+        // Método para configurar el ComboBox de torneos - CORREGIDO
         private void ConfigurarComboBoxTorneos()
         {
             try
@@ -55,9 +55,9 @@ namespace TorneoFutSalApp.Vistas
                 }
 
                 // Desconectar temporalmente el evento para evitar disparos durante la reconfiguración
-                cmbTorneos.SelectedIndexChanged -= CmbTorneos_SelectedIndexChanged;
+                cmbTorneos.SelectedIndexChanged -= CmbTorneos_SelectedIndexChanged!; // CORREGIDO: Agregar !
 
-                DataTable torneosTable = ControladorTorneo.ListarTorneos();
+                DataTable? torneosTable = ControladorTorneo.ListarTorneos();
 
                 if (torneosTable != null && torneosTable.Rows.Count > 0)
                 {
@@ -85,7 +85,7 @@ namespace TorneoFutSalApp.Vistas
                     cmbTorneos.DisplayMember = "Nombre";
                     cmbTorneos.ValueMember = "TorneoId";
 
-                    // AGREGADO: Intentar restaurar la selección anterior
+                    // Intentar restaurar la selección anterior
                     bool seleccionRestaurada = false;
                     if (torneoSeleccionadoAntes > 0)
                     {
@@ -125,7 +125,7 @@ namespace TorneoFutSalApp.Vistas
                 }
 
                 // Reconectar el evento
-                cmbTorneos.SelectedIndexChanged += CmbTorneos_SelectedIndexChanged;
+                cmbTorneos.SelectedIndexChanged += CmbTorneos_SelectedIndexChanged!; // CORREGIDO: Agregar !
 
                 System.Diagnostics.Debug.WriteLine($"ComboBox de torneos actualizado. Total: {torneosTable?.Rows.Count ?? 0} torneos");
             }
@@ -135,16 +135,44 @@ namespace TorneoFutSalApp.Vistas
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
 
                 // Reconectar el evento incluso si hay error
-                cmbTorneos.SelectedIndexChanged += CmbTorneos_SelectedIndexChanged;
+                cmbTorneos.SelectedIndexChanged += CmbTorneos_SelectedIndexChanged!; // CORREGIDO: Agregar !
             }
         }
 
-        // Método público para refrescar toda la vista - CORREGIDO
+        // Método para limpiar el formulario - CORREGIDO
+        private void LimpiarFormulario()
+        {
+            txtNombre.Text = "";
+            txtLugarOrigen.Text = "";
+            dtpFechaInscripcion.Value = DateTime.Now;
+            chkActivo.Checked = true;
+            equipoSeleccionado = null; // CORREGIDO: Ahora es nullable
+            esNuevoEquipo = true;
+
+            // Actualizar botones después de limpiar
+            ActualizarEstadoBotones();
+        }
+
+        // CORREGIR el método del evento - FIRMA CORREGIDA
+        private void CmbTorneos_SelectedIndexChanged(object? sender, EventArgs e) // CORREGIDO: object? sender
+        {
+            if (cmbTorneos.SelectedValue != null && int.TryParse(cmbTorneos.SelectedValue.ToString(), out int torneoId))
+            {
+                torneoIdActual = torneoId;
+            }
+
+            // Actualizar botones cada vez que cambie la selección
+            ActualizarEstadoBotones();
+        }
+
+        // Resto de métodos sin cambios... (mantener los métodos originales)
+
+        // Método público para refrescar toda la vista 
         public void RefrescarVista()
         {
             try
             {
-                // AGREGADO: Reconfigurar ComboBox de torneos para obtener cambios recientes
+                // Reconfigurar ComboBox de torneos para obtener cambios recientes
                 ConfigurarComboBoxTorneos();
 
                 // Cargar equipos desde la base de datos
@@ -170,7 +198,7 @@ namespace TorneoFutSalApp.Vistas
             }
         }
 
-        // Método para cargar equipos en el DataGridView - MODIFICADO PARA MOSTRAR TODOS
+        // Método para cargar equipos en el DataGridView 
         private void CargarEquipos()
         {
             try
@@ -231,20 +259,6 @@ namespace TorneoFutSalApp.Vistas
                               MessageBoxButtons.OK,
                               MessageBoxIcon.Error);
             }
-        }
-
-        // Método para limpiar el formulario 
-        private void LimpiarFormulario()
-        {
-            txtNombre.Text = "";
-            txtLugarOrigen.Text = "";
-            dtpFechaInscripcion.Value = DateTime.Now;
-            chkActivo.Checked = true;
-            equipoSeleccionado = null;
-            esNuevoEquipo = true;
-
-            // Actualizar botones después de limpiar
-            ActualizarEstadoBotones();
         }
 
         // Método para actualizar el estado de los botones
@@ -344,7 +358,7 @@ namespace TorneoFutSalApp.Vistas
                 }
                 else
                 {
-                    equipoId = equipoSeleccionado.EquipoId;
+                    equipoId = equipoSeleccionado!.EquipoId; // CORREGIDO: Usar ! porque sabemos que no es null
                 }
 
                 var equipo = new Equipo
@@ -439,18 +453,6 @@ namespace TorneoFutSalApp.Vistas
         private void BtnRefrescar_Click(object sender, EventArgs e)
         {
             RefrescarVista();
-        }
-
-        // Evento de cambio de torneo en el ComboBox 
-        private void CmbTorneos_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            if (cmbTorneos.SelectedValue != null && int.TryParse(cmbTorneos.SelectedValue.ToString(), out int torneoId))
-            {
-                torneoIdActual = torneoId;
-            }
-
-            // Actualizar botones cada vez que cambie la selección
-            ActualizarEstadoBotones();
         }
 
         // Evento de carga de la vista

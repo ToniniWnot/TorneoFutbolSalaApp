@@ -121,6 +121,16 @@ namespace TorneoFutSalApp.Vistas
                 // Guardar el evento
                 if (ControladorEventos.GuardarEvento(evento))
                 {
+                    System.Diagnostics.Debug.WriteLine($"✅ Evento {evento.EventoId} guardado correctamente");
+                    
+                    // NUEVO: Crear sanción automáticamente si es una tarjeta
+                    bool sancionCreada = ControladorEstadisticas.CrearSancionAutomatica(evento.EventoId, evento.TipoEventoId);
+                    
+                    if (sancionCreada)
+                    {
+                        System.Diagnostics.Debug.WriteLine($"🟨 Sanción automática procesada para evento {evento.EventoId}");
+                    }
+                    
                     MessageBox.Show("Evento registrado correctamente", "Éxito",
                                   MessageBoxButtons.OK, MessageBoxIcon.Information);
                     DialogResult = DialogResult.OK;

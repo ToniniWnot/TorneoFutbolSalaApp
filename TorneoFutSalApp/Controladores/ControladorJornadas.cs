@@ -55,7 +55,7 @@ namespace TorneoFutSalApp.Controladores
                 // Generar emparejamientos todos contra todos
                 var emparejamientos = GenerarEmparejamientosTodosContraTodos(equiposIds);
 
-                // NUEVA VALIDACIÓN: Verificar que el fixture completo esté bien construido
+                // Verificar que el fixture completo esté bien construido
                 if (!ValidarFixtureCompleto(emparejamientos, equiposIds))
                 {
                     MessageBox.Show("Error en la generación del fixture. Revise la configuración del torneo.",
@@ -66,7 +66,7 @@ namespace TorneoFutSalApp.Controladores
                 // Obtener árbitros disponibles
                 var arbitros = ObtenerArbitrosDisponibles();
 
-                // CORREGIDO: Obtener configuración automática inteligente
+                // Obtener configuración automática inteligente
                 var configuracion = ObtenerConfiguracionAutomatica(torneoId, emparejamientos.Count);
                 DateTime fechaInicioAutomatica = configuracion.fechaInicio;
                 TimeSpan horaInicioAutomatica = configuracion.horaInicio;
@@ -95,7 +95,7 @@ namespace TorneoFutSalApp.Controladores
                                   MessageBoxButtons.YesNo, MessageBoxIcon.Information) == DialogResult.No)
                     return false;
 
-                // CORREGIDO: Crear jornadas y encuentros CON FECHAS AUTOMÁTICAS
+                // Crear jornadas y encuentros CON FECHAS AUTOMÁTICAS
                 int arbitroIndex = 0;
                 DateTime fechaActualJornada = fechaInicioAutomatica.Date;
                 
@@ -105,16 +105,14 @@ namespace TorneoFutSalApp.Controladores
                     DateTime fechaInicioJornada = fechaActualJornada;
                     DateTime fechaFinJornada = fechaActualJornada;
 
-                    System.Diagnostics.Debug.WriteLine($"Jornada {i + 1}: {fechaInicioJornada:yyyy-MM-dd}");
-
                     var jornada = new Jornada
                     {
                         JornadaId = estructuraJornadas.SiguienteIdJornada(),
                         TorneoId = torneoId,
                         FaseId = faseRegularId,
                         NumeroJornada = i + 1,
-                        FechaInicio = fechaInicioJornada, // AGREGADO: Asignar fecha a la jornada
-                        FechaFin = fechaFinJornada,      // AGREGADO: Asignar fecha a la jornada
+                        FechaInicio = fechaInicioJornada, // Asignar fecha a la jornada
+                        FechaFin = fechaFinJornada,      // Asignar fecha a la jornada
                         EstadoId = 1 // Programada
                     };
 
@@ -125,7 +123,7 @@ namespace TorneoFutSalApp.Controladores
                         return false;
                     }
 
-                    // CORREGIDO: Asignar fechas y horas automáticas a los encuentros
+                    // Asignar fechas y horas automáticas a los encuentros
                     DateTime fechaHoraEncuentro = fechaInicioJornada.Date.Add(horaInicioAutomatica);
                     
                     foreach (var (casa, visita) in emparejamientos[i])
@@ -178,20 +176,12 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
-        // Método para generar jornadas con configuración manual de fechas - CORREGIDO
+        // Método para generar jornadas con configuración manual de fechas 
         public static bool GenerarJornadasConFechas(int torneoId, DateTime fechaInicio, TimeSpan horaInicio, 
                                            int diasEntreJornadas, int minutosEntreEncuentros)
         {
             try
             {
-                // AGREGADO: Depuración de parámetros recibidos
-                System.Diagnostics.Debug.WriteLine($"=== GenerarJornadasConFechas ===");
-                System.Diagnostics.Debug.WriteLine($"TorneoId: {torneoId}");
-                System.Diagnostics.Debug.WriteLine($"FechaInicio: {fechaInicio:yyyy-MM-dd}");
-                System.Diagnostics.Debug.WriteLine($"HoraInicio: {horaInicio}");
-                System.Diagnostics.Debug.WriteLine($"DiasEntreJornadas: {diasEntreJornadas}");
-                System.Diagnostics.Debug.WriteLine($"MinutosEntreEncuentros: {minutosEntreEncuentros}");
-
                 // Verificar que el torneo existe y está en estado "Planificación"
                 if (!ValidarTorneoParaGenerarJornadas(torneoId))
                     return false;
@@ -238,7 +228,7 @@ namespace TorneoFutSalApp.Controladores
                 // Obtener árbitros disponibles
                 var arbitros = ObtenerArbitrosDisponibles();
 
-                // CORREGIDO: Calcular fecha final estimada de forma segura
+                // Calcular fecha final estimada de forma segura
                 DateTime fechaFinalEstimada = fechaInicio.AddDays(diasEntreJornadas * (emparejamientos.Count - 1));
 
                 // Mostrar información del proceso
@@ -263,15 +253,13 @@ namespace TorneoFutSalApp.Controladores
 
                 // Crear jornadas y encuentros con fechas personalizadas
                 int arbitroIndex = 0;
-                DateTime fechaActualJornada = fechaInicio.Date; // CORREGIDO: Asegurar que es solo fecha
+                DateTime fechaActualJornada = fechaInicio.Date; // Asegurar que es solo fecha
                 
                 for (int i = 0; i < emparejamientos.Count; i++)
                 {
-                    // CORREGIDO: Calcular fechas de la jornada de forma segura
+                    // Calcular fechas de la jornada de forma segura
                     DateTime fechaInicioJornada = fechaActualJornada;
                     DateTime fechaFinJornada = fechaActualJornada; // Para futsal, normalmente es el mismo día
-
-                    System.Diagnostics.Debug.WriteLine($"Jornada {i + 1}: {fechaInicioJornada:yyyy-MM-dd}");
 
                     var nuevaJornada = new Jornada
                     {
@@ -291,7 +279,7 @@ namespace TorneoFutSalApp.Controladores
                         return false;
                     }
 
-                    // CORREGIDO: Asignar fechas y horas específicas de forma segura
+                    // Asignar fechas y horas específicas de forma segura
                     DateTime fechaHoraEncuentro = fechaInicioJornada.Date.Add(horaInicio);
                     
                     foreach (var (casa, visita) in emparejamientos[i])
@@ -339,7 +327,6 @@ namespace TorneoFutSalApp.Controladores
             {
                 MessageBox.Show($"Error al generar jornadas con fechas personalizadas: {ex.Message}", "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"Error detallado: {ex}");
                 return false;
             }
         }
@@ -439,35 +426,23 @@ namespace TorneoFutSalApp.Controladores
         {
             try
             {
-                System.Diagnostics.Debug.WriteLine($"=== Iniciando eliminación de jornadas para torneo {torneoId} ===");
-                
                 ConexionBD conexion = new ConexionBD();
                 
-                // PASO 1: Eliminar encuentros primero (por FK constraint)
+                // Eliminar encuentros primero (por FK constraint)
                 string sqlEncuentros = "DELETE e FROM Encuentros e " +
                                      "INNER JOIN Jornadas j ON e.JornadaId = j.JornadaId " +
                                      "WHERE j.TorneoId = " + torneoId;
                 
-                System.Diagnostics.Debug.WriteLine($"SQL Encuentros: {sqlEncuentros}");
-                
                 SqlCommand cmdEncuentros = new SqlCommand(sqlEncuentros, conexion.Conectar());
                 int encuentrosEliminados = cmdEncuentros.ExecuteNonQuery();
                 
-                System.Diagnostics.Debug.WriteLine($"Encuentros eliminados: {encuentrosEliminados}");
-                
-                // PASO 2: Eliminar jornadas después
+                // Eliminar jornadas después
                 string sqlJornadas = "DELETE FROM Jornadas WHERE TorneoId = " + torneoId;
-                
-                System.Diagnostics.Debug.WriteLine($"SQL Jornadas: {sqlJornadas}");
                 
                 SqlCommand cmdJornadas = new SqlCommand(sqlJornadas, conexion.Conectar());
                 int jornadasEliminadas = cmdJornadas.ExecuteNonQuery();
                 
-                System.Diagnostics.Debug.WriteLine($"Jornadas eliminadas: {jornadasEliminadas}");
-                
                 conexion.Desconectar();
-                
-                System.Diagnostics.Debug.WriteLine($"✅ Eliminación completada - Jornadas: {jornadasEliminadas}, Encuentros: {encuentrosEliminados}");
                 
                 return jornadasEliminadas > 0 || encuentrosEliminados > 0; // Exitoso si se eliminó algo
             }
@@ -475,14 +450,12 @@ namespace TorneoFutSalApp.Controladores
             {
                 MessageBox.Show($"Error de base de datos al eliminar jornadas: {sqlEx.Message}", "Error de BD",
                       MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"❌ Error SQL en eliminación: {sqlEx}");
                 return false;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error al eliminar jornadas existentes: {ex.Message}", "Error",
                       MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"❌ Error general en eliminación: {ex}");
                 return false;
             }
         }
@@ -522,16 +495,12 @@ namespace TorneoFutSalApp.Controladores
             var emparejamientos = new List<List<(int, int)>>();
             int n = equiposIds.Count;
 
-            System.Diagnostics.Debug.WriteLine($"=== Generando emparejamientos IDA Y VUELTA ===");
-            System.Diagnostics.Debug.WriteLine($"Equipos: {string.Join(", ", equiposIds)}");
-            System.Diagnostics.Debug.WriteLine($"Cantidad: {n}");
-
             if (n < 2)
             {
                 return emparejamientos;
             }
 
-            // PASO 1: Generar TODOS los enfrentamientos posibles (IDA Y VUELTA)
+            // Generar TODOS los enfrentamientos posibles (IDA Y VUELTA)
             var todosLosEnfrentamientos = new List<(int, int)>();
             
             for (int i = 0; i < n; i++)
@@ -541,14 +510,11 @@ namespace TorneoFutSalApp.Controladores
                     if (i != j) // Un equipo no puede jugar contra sí mismo
                     {
                         todosLosEnfrentamientos.Add((equiposIds[i], equiposIds[j]));
-                        System.Diagnostics.Debug.WriteLine($"Enfrentamiento: {equiposIds[i]} (casa) vs {equiposIds[j]} (visita)");
                     }
                 }
             }
 
-            System.Diagnostics.Debug.WriteLine($"Total enfrentamientos a programar (ida y vuelta): {todosLosEnfrentamientos.Count}");
-
-            // PASO 2: Distribuir enfrentamientos en jornadas
+            // Distribuir enfrentamientos en jornadas
             var enfrentamientosPendientes = new List<(int, int)>(todosLosEnfrentamientos);
             int numeroJornada = 1;
 
@@ -556,8 +522,6 @@ namespace TorneoFutSalApp.Controladores
             {
                 var jornadaActual = new List<(int, int)>();
                 var equiposUsadosEnJornada = new HashSet<int>();
-
-                System.Diagnostics.Debug.WriteLine($"\n--- Armando Jornada {numeroJornada} ---");
 
                 // Tomar enfrentamientos que no tengan equipos repetidos en esta jornada
                 for (int i = enfrentamientosPendientes.Count - 1; i >= 0; i--)
@@ -571,29 +535,20 @@ namespace TorneoFutSalApp.Controladores
                         equiposUsadosEnJornada.Add(equipo1);
                         equiposUsadosEnJornada.Add(equipo2);
                         enfrentamientosPendientes.RemoveAt(i);
-
-                        System.Diagnostics.Debug.WriteLine($"Agregado: {equipo1} (casa) vs {equipo2} (visita)");
                     }
                 }
 
                 if (jornadaActual.Count > 0)
                 {
                     emparejamientos.Add(jornadaActual);
-                    System.Diagnostics.Debug.WriteLine($"Jornada {numeroJornada} completada con {jornadaActual.Count} encuentros");
                     numeroJornada++;
                 }
                 else
                 {
                     // Evitar bucle infinito (esto no debería pasar, pero por seguridad)
-                    System.Diagnostics.Debug.WriteLine("ERROR: No se pudieron asignar más encuentros");
                     break;
                 }
             }
-
-            System.Diagnostics.Debug.WriteLine($"\n=== RESUMEN IDA Y VUELTA ===");
-            System.Diagnostics.Debug.WriteLine($"✅ Total jornadas: {emparejamientos.Count}");
-            System.Diagnostics.Debug.WriteLine($"✅ Total encuentros: {emparejamientos.Sum(j => j.Count)}");
-            System.Diagnostics.Debug.WriteLine($"✅ Cada equipo jugará: {(n - 1) * 2} partidos ({n - 1} como local, {n - 1} como visitante)");
 
             return emparejamientos;
         }
@@ -603,8 +558,6 @@ namespace TorneoFutSalApp.Controladores
         {
             try
             {
-                System.Diagnostics.Debug.WriteLine($"=== Validación IDA Y VUELTA ===");
-                
                 int cantidadEquipos = equiposIds.Count;
                 var partidosEntre = new Dictionary<string, int>();
                 var contadorPorEquipo = new Dictionary<int, int>();
@@ -639,18 +592,14 @@ namespace TorneoFutSalApp.Controladores
                 bool todosBien = true;
                 int partidosEsperadosPorEquipo = (cantidadEquipos - 1) * 2; // Ida y vuelta
                 
-                System.Diagnostics.Debug.WriteLine($"\n=== Estadísticas por Equipo ===");
                 foreach (int equipoId in equiposIds.OrderBy(x => x))
                 {
                     int partidosReales = contadorPorEquipo[equipoId];
                     int vecesLocal = contadorLocal[equipoId];
                     int vecesVisitante = contadorVisitante[equipoId];
                     
-                    System.Diagnostics.Debug.WriteLine($"Equipo {equipoId}: Total={partidosReales}, Local={vecesLocal}, Visitante={vecesVisitante}");
-                    
                     if (partidosReales != partidosEsperadosPorEquipo)
                     {
-                        System.Diagnostics.Debug.WriteLine($"❌ Equipo {equipoId}: {partidosReales} partidos (esperados: {partidosEsperadosPorEquipo})");
                         todosBien = false;
                     }
                     
@@ -660,13 +609,11 @@ namespace TorneoFutSalApp.Controladores
                     
                     if (vecesLocal != partidosEsperadosComoLocal)
                     {
-                        System.Diagnostics.Debug.WriteLine($"❌ Equipo {equipoId}: {vecesLocal} veces local (esperados: {partidosEsperadosComoLocal})");
                         todosBien = false;
                     }
                     
                     if (vecesVisitante != partidosEsperadosComoVisitante)
                     {
-                        System.Diagnostics.Debug.WriteLine($"❌ Equipo {equipoId}: {vecesVisitante} veces visitante (esperados: {partidosEsperadosComoVisitante})");
                         todosBien = false;
                     }
                 }
@@ -674,15 +621,10 @@ namespace TorneoFutSalApp.Controladores
                 // VALIDACIÓN 2: Cada enfrentamiento dirigido debe ocurrir exactamente 1 vez
                 int enfrentamientosEsperados = cantidadEquipos * (cantidadEquipos - 1); // A vs B y B vs A
                 
-                System.Diagnostics.Debug.WriteLine($"\n=== Validación de Enfrentamientos Dirigidos ===");
-                System.Diagnostics.Debug.WriteLine($"Enfrentamientos esperados: {enfrentamientosEsperados}");
-                System.Diagnostics.Debug.WriteLine($"Enfrentamientos reales: {partidosEntre.Count}");
-                
                 foreach (var kvp in partidosEntre.OrderBy(x => x.Key))
                 {
                     if (kvp.Value != 1)
                     {
-                        System.Diagnostics.Debug.WriteLine($"❌ Enfrentamiento {kvp.Key}: {kvp.Value} veces (esperado: 1)");
                         todosBien = false;
                     }
                     else
@@ -693,12 +635,10 @@ namespace TorneoFutSalApp.Controladores
 
                 if (partidosEntre.Count != enfrentamientosEsperados)
                 {
-                    System.Diagnostics.Debug.WriteLine($"❌ Total enfrentamientos: {partidosEntre.Count} (esperados: {enfrentamientosEsperados})");
                     todosBien = false;
                 }
 
                 // VALIDACIÓN 3: Verificar que existen ambas direcciones para cada par
-                System.Diagnostics.Debug.WriteLine($"\n=== Verificando Ida y Vuelta ===");
                 for (int i = 0; i < equiposIds.Count; i++)
                 {
                     for (int j = 0; j < equiposIds.Count; j++)
@@ -736,7 +676,6 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"❌ Error en validación: {ex.Message}");
                 MessageBox.Show($"Error al validar fixture: {ex.Message}",
                       "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
@@ -860,17 +799,10 @@ namespace TorneoFutSalApp.Controladores
                 horaInicio = new TimeSpan(15, 0, 0); // 3:00 PM
                 minutosEntreEncuentros = 90; // 90 minutos
 
-                System.Diagnostics.Debug.WriteLine($"Configuración automática calculada:");
-                System.Diagnostics.Debug.WriteLine($"- Fecha inicio: {fechaInicio:yyyy-MM-dd}");
-                System.Diagnostics.Debug.WriteLine($"- Hora inicio: {horaInicio}");
-                System.Diagnostics.Debug.WriteLine($"- Días entre jornadas: {diasEntreJornadas}");
-                System.Diagnostics.Debug.WriteLine($"- Minutos entre encuentros: {minutosEntreEncuentros}");
-
                 return (fechaInicio, horaInicio, diasEntreJornadas, minutosEntreEncuentros);
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error obteniendo configuración automática: {ex.Message}");
                 
                 // Valores por defecto en caso de error
                 return (DateTime.Today.AddDays(7), new TimeSpan(15, 0, 0), 7, 90);
@@ -882,8 +814,6 @@ namespace TorneoFutSalApp.Controladores
         {
             try
             {
-                System.Diagnostics.Debug.WriteLine($"=== Eliminando jornadas del torneo {torneoId} ===");
-
                 // Verificar que el torneo existe
                 if (!ValidarTorneoParaEliminarJornadas(torneoId))
                     return false;
@@ -917,13 +847,11 @@ namespace TorneoFutSalApp.Controladores
                 {
                     MessageBox.Show($"Se eliminaron exitosamente {info.totalJornadas} jornadas y {info.totalEncuentros} encuentros", 
                                   "Eliminación completada", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    System.Diagnostics.Debug.WriteLine($"✅ Eliminación exitosa del torneo {torneoId}");
                 }
                 else
                 {
                     MessageBox.Show("Error al eliminar las jornadas. Algunos registros podrían no haberse eliminado", 
                                   "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    System.Diagnostics.Debug.WriteLine($"❌ Error en eliminación del torneo {torneoId}");
                 }
 
                 return resultado;
@@ -932,7 +860,6 @@ namespace TorneoFutSalApp.Controladores
             {
                 MessageBox.Show($"Error al eliminar jornadas: {ex.Message}", "Error",
                               MessageBoxButtons.OK, MessageBoxIcon.Error);
-                System.Diagnostics.Debug.WriteLine($"❌ Error en EliminarTodasLasJornadasTorneo: {ex}");
                 return false;
             }
         }
@@ -1032,7 +959,6 @@ namespace TorneoFutSalApp.Controladores
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error obteniendo información de jornadas: {ex.Message}");
                 return (0, 0, "Error");
             }
         }

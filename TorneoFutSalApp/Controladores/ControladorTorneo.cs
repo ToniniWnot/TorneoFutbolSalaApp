@@ -13,6 +13,7 @@ namespace TorneoFutSalApp.Controladores
         private static readonly EstructuraCategorias estructuraCategorias = new EstructuraCategorias();
         private static readonly EstructuraEstados estructuraEstados = new EstructuraEstados();
 
+        // Métodos para listar torneos
         public static DataTable ListarTorneos()
         {
             try
@@ -26,6 +27,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para obtener un torneo por ID
         public static Torneo ObtenerTorneo(int torneoId)
         {
             try
@@ -39,7 +41,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
-        // CORREGIDO: Método de guardado mejorado
+        // Método de guardado mejorado
         public static bool GuardarTorneo(Torneo torneo)
         {
             try
@@ -58,7 +60,7 @@ namespace TorneoFutSalApp.Controladores
                     return false;
                 }
 
-                // CORREGIDO: Asignar ID si es nuevo torneo
+                // Asignar ID si es nuevo torneo
                 if (torneo.TorneoId == 0)
                 {
                     torneo.TorneoId = estructuraTorneos.SiguienteIdTorneo();
@@ -73,6 +75,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para eliminar un torneo
         public static bool EliminarTorneo(int torneoId)
         {
             try
@@ -86,6 +89,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para obtener el siguiente ID disponible
         public static int ObtenerSiguienteId()
         {
             try
@@ -99,6 +103,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Métodos para manejar categorías
         public static DataTable ListarCategoriasEtarias()
         {
             try
@@ -112,6 +117,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para listar categorías de género
         public static DataTable ListarCategoriasGenero()
         {
             try
@@ -125,7 +131,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
-        // NUEVO: Métodos para manejar estados
+        // Métodos para manejar estados
         public static DataTable ListarEstadosTorneo()
         {
             try
@@ -139,6 +145,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Métodos para obtener nombre e ID de estado
         public static string ObtenerNombreEstado(int estadoId)
         {
             try
@@ -152,6 +159,7 @@ namespace TorneoFutSalApp.Controladores
             }
         }
 
+        // Método para obtener ID de estado por nombre
         public static int ObtenerIdEstado(string nombreEstado)
         {
             try

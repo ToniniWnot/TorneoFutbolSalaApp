@@ -28,17 +28,12 @@ namespace TorneoFutSalApp.Estructuras
             }
         }
 
-        // Guardar jornada en la base de datos - CORREGIDO PARA TIPO DATE
+        // Guardar jornada en la base de datos 
         public bool GuardarJornada(Jornada jornada)
         {
             try
             {
-                // DEPURACIÓN
-                System.Diagnostics.Debug.WriteLine($"=== GuardarJornada ===");
-                System.Diagnostics.Debug.WriteLine($"FechaInicio: {jornada.FechaInicio}");
-                System.Diagnostics.Debug.WriteLine($"FechaFin: {jornada.FechaFin}");
-
-                // CORREGIDO: Para columnas DATE, usar solo el formato de fecha sin hora
+                // Para columnas DATE, usar solo el formato de fecha sin hora
                 string fechaInicioStr = jornada.FechaInicio.HasValue ? 
                     "'" + jornada.FechaInicio.Value.ToString("yyyy-MM-dd") + "'" : "NULL";
                 
@@ -49,30 +44,26 @@ namespace TorneoFutSalApp.Estructuras
                            jornada.JornadaId + ", " + jornada.TorneoId + ", " + jornada.FaseId + ", " + jornada.NumeroJornada + ", " +
                            fechaInicioStr + ", " + fechaFinStr + ", " + jornada.EstadoId + ")";
 
-                System.Diagnostics.Debug.WriteLine($"SQL: {sql}");
-
                 ConexionBD conexion = new ConexionBD();
                 SqlCommand comando = new SqlCommand(sql, conexion.Conectar());
                 int result = comando.ExecuteNonQuery();
                 conexion.Desconectar();
                 
-                System.Diagnostics.Debug.WriteLine($"Resultado: {result > 0}");
                 return result > 0;
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error al guardar jornada: " + ex.Message);
-                System.Diagnostics.Debug.WriteLine($"Error detallado: {ex}");
                 return false;
             }
         }
 
-        // Actualizar jornada existente - CORREGIDO PARA TIPO DATE
+        // Actualizar jornada existente
         public bool ActualizarJornada(Jornada jornada)
         {
             try
             {
-                // CORREGIDO: Para columnas DATE, usar solo el formato de fecha sin hora
+                // Para columnas DATE, usar solo el formato de fecha sin hora
                 string fechaInicioStr = jornada.FechaInicio.HasValue ? 
                     "'" + jornada.FechaInicio.Value.ToString("yyyy-MM-dd") + "'" : "NULL";
                 
@@ -110,13 +101,11 @@ namespace TorneoFutSalApp.Estructuras
                 int count = Convert.ToInt32(comando.ExecuteScalar());
                 conexion.Desconectar();
                 
-                System.Diagnostics.Debug.WriteLine($"Torneo {torneoId} tiene {count} jornadas");
-                
                 return count > 0;
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error verificando jornadas del torneo {torneoId}: {ex.Message}");
+                MessageBox.Show("Error al verificar jornadas del torneo: " + ex.Message);
                 return false;
             }
         }
@@ -137,7 +126,7 @@ namespace TorneoFutSalApp.Estructuras
             }
             catch (Exception ex)
             {
-                System.Diagnostics.Debug.WriteLine($"Error contando jornadas del torneo {torneoId}: {ex.Message}");
+                MessageBox.Show("Error al contar jornadas del torneo: " + ex.Message);
                 return 0;
             }
         }

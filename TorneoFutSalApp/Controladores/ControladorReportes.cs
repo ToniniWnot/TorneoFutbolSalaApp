@@ -128,5 +128,95 @@ namespace TorneoFutSalApp.Controladores
                 return null;
             }
         }
+
+        // Método para obtener total de goles de un torneo
+        public static int ObtenerTotalGolesTorneo(int torneoId)
+        {
+            try
+            {
+                return estructuraReportes.ObtenerTotalGolesDelTorneo(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener total de goles del torneo: " + ex.Message);
+                return 0;
+            }
+        }
+
+        // Método para obtener total de encuentros finalizados
+        public static int ObtenerTotalEncuentrosFinalizados(int torneoId)
+        {
+            try
+            {
+                return estructuraReportes.ObtenerTotalEncuentrosFinalizados(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener total de encuentros finalizados: " + ex.Message);
+                return 0;
+            }
+        }
+
+        // Método para diagnosticar datos del torneo
+        public static DataTable DiagnosticarDatosTorneo(int torneoId)
+        {
+            try
+            {
+                return estructuraReportes.DiagnosticarDatosTorneoSQL(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al diagnosticar datos del torneo: " + ex.Message);
+                return null;
+            }
+        }
+
+        // Método para obtener encuentros detallados
+        public static DataTable ObtenerEncuentrosDetallados(int torneoId)
+        {
+            try
+            {
+                return estructuraReportes.ObtenerEncuentrosDetalladosSQL(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al obtener encuentros detallados: " + ex.Message);
+                return null;
+            }
+        }
+
+        // Método para verificar integridad de datos
+        public static bool VerificarIntegridadDatos(int torneoId)
+        {
+            try
+            {
+                return estructuraReportes.VerificarIntegridadDatosTorneoSQL(torneoId);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al verificar integridad: " + ex.Message);
+                return false;
+            }
+        }
+
+        // Método para actualizar completamente las estadísticas de un torneo
+        public static bool ActualizarEstadisticasCompletas(int torneoId)
+        {
+            try
+            {
+                // 1. Recalcular estadísticas
+                bool recalculoExitoso = ControladorEstadisticas.RecalcularEstadisticasTorneo(torneoId);
+                
+                // 2. Verificar integridad
+                bool integridadCorrecta = VerificarIntegridadDatos(torneoId);
+                
+                return recalculoExitoso && integridadCorrecta;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al actualizar estadísticas completas: " + ex.Message);
+                return false;
+            }
+        }
     }
 }

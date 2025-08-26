@@ -8,6 +8,8 @@ namespace TorneoFutSalApp.Modelos
 {
     public class Jornada
     {
+
+        // Atributos 
         private int jornadaId;
         private int torneoId;
         private int faseId;
@@ -35,6 +37,7 @@ namespace TorneoFutSalApp.Modelos
             EstadoId = estadoId;
         }
 
+        // Propiedades
         public int JornadaId { get => jornadaId; set => jornadaId = value; }
         public int TorneoId { get => torneoId; set => torneoId = value; }
         public int FaseId { get => faseId; set => faseId = value; }

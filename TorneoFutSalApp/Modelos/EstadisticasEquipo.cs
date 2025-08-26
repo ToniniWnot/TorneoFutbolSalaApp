@@ -8,6 +8,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class EstadisticasEquipo
     {
+        // Atributos / Propiedades
         public int Posicion { get; set; }
         public string NombreEquipo { get; set; }
         public int PartidosJugados { get; set; }

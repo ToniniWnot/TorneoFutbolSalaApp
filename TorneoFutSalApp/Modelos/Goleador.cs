@@ -8,6 +8,7 @@ namespace TorneoFutSalApp.Modelos
 {
     public class Goleador
     {
+        // Atributos / Propiedades
         public int Posicion { get; set; }
         public string Cedula { get; set; }
         public string NombreJugador { get; set; }
